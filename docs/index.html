@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Micro-Tools Hub — Browser-Local Markdown, CSV &amp; Actor Toolkit</title>
+  <meta name="description" content="Free zero-upload browser tools: clean HTML/text to LLM-ready Markdown & token chunks, scrub & mask CSV tables offline, and generate Apify + n8n Actor payloads." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdf4;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: #94a3b8; }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    textarea { min-height: 240px; resize: vertical; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .row > * { flex: 1 1 140px; }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      background: var(--accent-soft);
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      max-height: 280px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { background: #f1f5f9; position: sticky; top: 0; }
+    .cta-box {
+      margin-top: 22px;
+      padding: 18px 22px;
+      border-radius: var(--radius);
+      background: var(--teal-soft);
+      border: 1px solid #bbf7d0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .cta-box h3 { margin: 0 0 4px; font-size: 1rem; color: #065f46; }
+    .cta-box p { margin: 0; font-size: 0.9rem; color: #047857; }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    @media (max-width: 860px) {
+      .links-grid { grid-template-columns: 1fr; }
+    }
+    .mini-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .mini-card a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .mini-card p { margin: 6px 0 0; font-size: 0.86rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1 data-i18n="title">AI Micro-Tools Hub</h1>
+        <p data-i18n="subtitle">100% browser-local utilities — clean Markdown, scrub CSV data, and generate Apify / n8n configs without uploading files.</p>
+      </div>
+      <div class="top-actions">
+        <button id="langBtn" class="btn" type="button">中文 / EN</button>
+        <a class="btn" href="https://zhangperry.github.io/ai-automation-radar/" target="_blank" rel="noopener" data-i18n="radarLink">Daily AI Radar</a>
+        <a class="btn btn-primary" href="https://apify.com/huanxi12301/ai-feed-cleaner" target="_blank" rel="noopener" data-i18n="apifyProfile">Apify Cloud APIs</a>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="md" data-i18n="tabMd">1. HTML / Text → AI Markdown</button>
+      <button class="tab-btn" type="button" data-tab="csv" data-i18n="tabCsv">2. CSV Cleaner &amp; Masking</button>
+      <button class="tab-btn" type="button" data-tab="actor" data-i18n="tabActor">3. Apify / n8n Input Builder</button>
+    </div>
+
+    <!-- Tool 1 -->
+    <section id="panel-md" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="mdInTitle">Paste Raw HTML or Messy Text</h2>
+          <textarea id="mdInput" placeholder="Paste article HTML or noisy notes here..."></textarea>
+          <div class="row">
+            <div>
+              <label for="chunkSize" data-i18n="chunkLabel">Chunk Limit (chars, 0 = full)</label>
+              <select id="chunkSize">
+                <option value="0">0 (Full output)</option>
+                <option value="2000">2,000 chars</option>
+                <option value="4000" selected>4,000 chars</option>
+                <option value="8000">8,000 chars</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-end;">
+              <button id="btnRunMd" class="btn btn-primary" type="button" data-i18n="btnConvert">Clean &amp; Split</button>
+              <button id="btnSampleMd" class="btn" type="button" data-i18n="btnSample">Sample</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="mdOutTitle">LLM-Ready Markdown Output</h2>
+          <div class="stats" id="mdStats">
+            <span class="pill">0 chars</span>
+            <span class="pill">~0 tokens</span>
+            <span class="pill">0 chunks</span>
+          </div>
+          <textarea id="mdOutput" readonly></textarea>
+          <div class="row">
+            <button id="btnCopyMd" class="btn" type="button" data-i18n="btnCopy">Copy Markdown</button>
+            <button id="btnDownloadMd" class="btn btn-teal" type="button" data-i18n="btnDownloadMd">Download .md</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tool 2 -->
+    <section id="panel-csv" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="csvInTitle">Local CSV Cleaner (Zero Server Upload)</h2>
+          <input id="csvFile" type="file" accept=".csv,.txt" />
+          <textarea id="csvInput" placeholder="name,phone,amount&#10;Alice,13812345678, $98.00 &#10;Alice,13812345678, $98.00 "></textarea>
+          <div class="row">
+            <label style="display:flex;align-items:center;gap:6px;">
+              <input id="maskPii" type="checkbox" checked style="width:auto;" />
+              <span data-i18n="maskLabel">Mask phone/email (138****5678)</span>
+            </label>
+            <button id="btnRunCsv" class="btn btn-primary" type="button" data-i18n="btnScrubCsv">Deduplicate &amp; Scrub</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="csvOutTitle">Cleaned Table Preview</h2>
+          <div class="stats" id="csvStats">
+            <span class="pill">0 rows</span>
+            <span class="pill">0 duplicates removed</span>
+          </div>
+          <div class="table-wrap" id="csvPreview"></div>
+          <div class="row">
+            <button id="btnDownloadCsv" class="btn btn-teal" type="button" data-i18n="btnDownloadCsv">Download UTF-8 CSV</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tool 3 -->
+    <section id="panel-actor" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="actorInTitle">Configure Apify / n8n Actor Payload</h2>
+          <div>
+            <label for="actorSelect" data-i18n="actorSelectLabel">Select Actor</label>
+            <select id="actorSelect">
+              <option value="huanxi12301/ai-feed-cleaner">AI Feed &amp; Web Cleaner ($1.90 / 1k pages)</option>
+              <option value="huanxi12301/github-velocity-radar">GitHub Velocity Radar ($3.90 / 1k repos)</option>
+              <option value="huanxi12301/llms-txt-sitemap-bundler">llms.txt &amp; Sitemap Bundler ($2.40 / 1k docs)</option>
+            </select>
+          </div>
+          <div>
+            <label for="actorTarget" data-i18n="actorTargetLabel">Target URL / Slug / Feed</label>
+            <input id="actorTarget" type="text" value="https://docs.apify.com/" />
+          </div>
+          <div>
+            <label for="actorMax" data-i18n="actorMaxLabel">Max Items</label>
+            <input id="actorMax" type="number" min="1" max="500" value="25" />
+          </div>
+          <button id="btnBuildActor" class="btn btn-primary" type="button" data-i18n="btnBuildPayload">Generate JSON &amp; Endpoint</button>
+        </div>
+        <div class="card">
+          <h2 data-i18n="actorOutTitle">Ready-to-Paste Payload &amp; Endpoint</h2>
+          <textarea id="actorOutput" readonly></textarea>
+          <div class="row">
+            <button id="btnCopyActor" class="btn" type="button" data-i18n="btnCopy">Copy Payload</button>
+            <a id="actorStoreLink" class="btn btn-teal" href="https://apify.com/huanxi12301/ai-feed-cleaner" target="_blank" rel="noopener" data-i18n="openActorBtn">Open in Apify Store</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-box">
+      <div>
+        <h3 data-i18n="ctaTitle">Need Scheduled Batch Runs, n8n Automation, or Offline Windows Packs?</h3>
+        <p data-i18n="ctaDesc">Run cloud schedules via Apify Pay-Per-Event (from $1.33/1k items on Business tier) or check our zero-Docker Windows utilities.</p>
+      </div>
+      <a class="btn btn-teal" href="https://github.com/ZhangPerry/apify-ai-actors" target="_blank" rel="noopener" data-i18n="ctaBtn">View Open Templates &amp; Docs</a>
+    </div>
+
+    <div class="links-grid">
+      <div class="mini-card">
+        <a href="https://apify.com/huanxi12301/ai-feed-cleaner" target="_blank" rel="noopener">AI Feed &amp; Web Cleaner</a>
+        <p>Turn RSS feeds &amp; articles into clean Markdown + JSON for RAG &amp; n8n.</p>
+      </div>
+      <div class="mini-card">
+        <a href="https://apify.com/huanxi12301/github-velocity-radar" target="_blank" rel="noopener">GitHub Velocity Radar</a>
+        <p>Track surging repos, releases, and high-frequency issue pain points.</p>
+      </div>
+      <div class="mini-card">
+        <a href="https://apify.com/huanxi12301/llms-txt-sitemap-bundler" target="_blank" rel="noopener">llms.txt &amp; Sitemap Bundler</a>
+        <p>Bundle docs from /llms.txt &amp; sitemaps into token-bounded chunks.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        title: "AI Micro-Tools Hub",
+        subtitle: "100% browser-local utilities — clean Markdown, scrub CSV data, and generate Apify / n8n configs without uploading files.",
+        radarLink: "Daily AI Radar",
+        apifyProfile: "Apify Cloud APIs",
+        tabMd: "1. HTML / Text -> AI Markdown",
+        tabCsv: "2. CSV Cleaner & Masking",
+        tabActor: "3. Apify / n8n Input Builder",
+        mdInTitle: "Paste Raw HTML or Messy Text",
+        chunkLabel: "Chunk Limit (chars, 0 = full)",
+        btnConvert: "Clean & Split",
+        btnSample: "Sample",
+        mdOutTitle: "LLM-Ready Markdown Output",
+        btnCopy: "Copy Output",
+        btnDownloadMd: "Download .md",
+        csvInTitle: "Local CSV Cleaner (Zero Server Upload)",
+        maskLabel: "Mask phone/email (138****5678)",
+        btnScrubCsv: "Deduplicate & Scrub",
+        csvOutTitle: "Cleaned Table Preview",
+        btnDownloadCsv: "Download UTF-8 CSV",
+        actorInTitle: "Configure Apify / n8n Actor Payload",
+        actorSelectLabel: "Select Actor",
+        actorTargetLabel: "Target URL / Repo Slug",
+        actorMaxLabel: "Max Items",
+        btnBuildPayload: "Generate JSON & Endpoint",
+        actorOutTitle: "Ready-to-Paste Payload & Endpoint",
+        openActorBtn: "Open in Apify Store",
+        ctaTitle: "Need Scheduled Batch Runs, n8n Automation, or Offline Windows Packs?",
+        ctaDesc: "Run cloud schedules via Apify Pay-Per-Event (from $1.33/1k items on Business tier) or check our zero-Docker Windows utilities.",
+        ctaBtn: "View Open Templates & Docs"
+      },
+      zh: {
+        title: "AI 效率微工具站（纯本地免上传）",
+        subtitle: "浏览器本地零上传：HTML/杂乱文本转 AI 分块 Markdown、CSV 去重打码清洗、Apify 与 n8n 接口参数一键生成。",
+        radarLink: "每日 AI 情报雷达",
+        apifyProfile: "Apify 云端接口",
+        tabMd: "1. 网页/文本转 AI Markdown",
+        tabCsv: "2. CSV 本地去重与打码",
+        tabActor: "3. Apify / n8n 参数生成",
+        mdInTitle: "粘贴原始 HTML 或杂乱正文",
+        chunkLabel: "每块最大字符数（0 为不分块）",
+        btnConvert: "一键清洗与分块",
+        btnSample: "填入示例",
+        mdOutTitle: "可直接喂给 AI 的 Markdown 结果",
+        btnCopy: "复制结果",
+        btnDownloadMd: "下载 .md 文件",
+        csvInTitle: "本地 CSV 清洗器（文件不出浏览器）",
+        maskLabel: "自动打码手机号/邮箱（138****5678）",
+        btnScrubCsv: "一键去重清洗",
+        csvOutTitle: "清洗后表格预览",
+        btnDownloadCsv: "导出 UTF-8-BOM CSV",
+        actorInTitle: "配置 Apify / n8n 组件参数",
+        actorSelectLabel: "选择组件",
+        actorTargetLabel: "目标网址 / 仓库名（owner/repo）",
+        actorMaxLabel: "最大条数",
+        btnBuildPayload: "生成 JSON 与调用地址",
+        actorOutTitle: "可直接粘贴的请求体与接口",
+        openActorBtn: "前往 Apify 商店运行",
+        ctaTitle: "需要全自动定时采集、n8n 工作流模板或离线批量工具？",
+        ctaDesc: "云端批量抓取出自 Apify Pay-Per-Event（Business 折后低至 $1.33 / 千条），也欢迎查看开源模板仓。",
+        ctaBtn: "查看开源模板与指南"
+      }
+    };
+
+    let currentLang = "en";
+    let lastCleanCsvText = "";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      applyLang(currentLang === "en" ? "zh" : "en");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function htmlToMarkdown(raw) {
+      let text = String(raw || "");
+      text = text.replace(/<script[\s\S]*?<\/script>/gi, "");
+      text = text.replace(/<style[\s\S]*?<\/style>/gi, "");
+      text = text.replace(/<(h[1-6])[^>]*>([\s\S]*?)<\/\1>/gi, (_, h, inner) => {
+        const level = "#".repeat(Number(h[1]));
+        return "\n\n" + level + " " + inner.replace(/<[^>]+>/g, "").trim() + "\n\n";
+      });
+      text = text.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, "\n- $1");
+      text = text.replace(/<(p|div|br|tr)[^>]*>/gi, "\n");
+      text = text.replace(/<a[^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, "[$2]($1)");
+      text = text.replace(/<[^>]+>/g, "");
+      const decoded = document.createElement("textarea");
+      decoded.innerHTML = text;
+      return decoded.value
+        .replace(/\r\n/g, "\n")
+        .replace(/[ \t]+\n/g, "\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    }
+
+    function splitChunks(md, maxChars) {
+      if (!maxChars || md.length <= maxChars) return md ? [md] : [];
+      const chunks = [];
+      let idx = 0;
+      while (idx < md.length) {
+        chunks.push(md.slice(idx, idx + maxChars));
+        idx += maxChars;
+      }
+      return chunks;
+    }
+
+    function runMdCleaner() {
+      const raw = document.getElementById("mdInput").value;
+      const limit = Number(document.getElementById("chunkSize").value) || 0;
+      const md = htmlToMarkdown(raw);
+      const chunks = splitChunks(md, limit);
+      const tokens = Math.ceil(md.length / 4);
+      const out = chunks.length > 1
+        ? chunks.map((c, i) => `<!-- Chunk ${i + 1}/${chunks.length} -->\n${c}`).join("\n\n---\n\n")
+        : md;
+      document.getElementById("mdOutput").value = out;
+      document.getElementById("mdStats").innerHTML =
+        `<span class="pill">${md.length} chars</span>` +
+        `<span class="pill">~${tokens} tokens</span>` +
+        `<span class="pill">${chunks.length} chunks</span>`;
+    }
+
+    document.getElementById("btnRunMd").addEventListener("click", runMdCleaner);
+    document.getElementById("btnSampleMd").addEventListener("click", () => {
+      document.getElementById("mdInput").value =
+        "<article><h1>Q4 Product Launch Notes</h1><p>Automate daily <a href='https://apify.com/huanxi12301/ai-feed-cleaner'>AI feeds</a> &amp; docs cleanly.</p><ul><li>Strip scripts and boilerplate</li><li>Estimate LLM token budget</li></ul></article>";
+      runMdCleaner();
+    });
+    document.getElementById("btnCopyMd").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("mdOutput").value);
+    });
+    document.getElementById("btnDownloadMd").addEventListener("click", () => {
+      const blob = new Blob([document.getElementById("mdOutput").value], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "cleaned_ai_context.md";
+      a.click();
+    });
+
+    function parseCsvLine(line) {
+      const cells = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          cells.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      cells.push(cur.trim());
+      return cells;
+    }
+
+    function maskCell(val) {
+      let s = String(val || "").replace(/^[$￥]\s*/, "");
+      s = s.replace(/\b(1[3-9]\d)\d{4}(\d{4})\b/g, "$1****$2");
+      s = s.replace(/([A-Za-z0-9._%+-]{2})[A-Za-z0-9._%+-]*(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, "$1***$2");
+      return s;
+    }
+
+    function runCsvCleaner() {
+      const raw = document.getElementById("csvInput").value.trim();
+      const mask = document.getElementById("maskPii").checked;
+      if (!raw) return;
+      const lines = raw.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      const header = parseCsvLine(lines[0]);
+      const seen = new Set();
+      const cleanRows = [];
+      let dupCount = 0;
+      for (let i = 1; i < lines.length; i++) {
+        const row = parseCsvLine(lines[i]).map((c) => (mask ? maskCell(c) : c.trim()));
+        const key = row.join("\u0001");
+        if (seen.has(key)) { dupCount++; continue; }
+        seen.add(key);
+        cleanRows.push(row);
+      }
+      const escCsv = (c) => `"${String(c).replace(/"/g, '""')}"`;
+      lastCleanCsvText = [header.map(escCsv).join(","), ...cleanRows.map((r) => r.map(escCsv).join(","))].join("\n");
+      document.getElementById("csvStats").innerHTML =
+        `<span class="pill">${cleanRows.length} rows</span><span class="pill">${dupCount} duplicates removed</span>`;
+      const thHtml = header.map((h) => `<th>${escapeHtml(h)}</th>`).join("");
+      const bodyHtml = cleanRows.slice(0, 50).map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("");
+      document.getElementById("csvPreview").innerHTML = `<table><thead><tr>${thHtml}</tr></thead><tbody>${bodyHtml}</tbody></table>`;
+    }
+
+    document.getElementById("csvFile").addEventListener("change", (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("csvInput").value = String(reader.result || "");
+        runCsvCleaner();
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById("btnRunCsv").addEventListener("click", runCsvCleaner);
+    document.getElementById("btnDownloadCsv").addEventListener("click", () => {
+      const blob = new Blob(["\uFEFF" + lastCleanCsvText], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "cleaned_data.csv";
+      a.click();
+    });
+
+    function buildActorPayload() {
+      const actor = document.getElementById("actorSelect").value;
+      const target = document.getElementById("actorTarget").value.trim();
+      const maxItems = Math.max(1, Number(document.getElementById("actorMax").value) || 25);
+      let inputObj = {};
+      if (actor.endsWith("ai-feed-cleaner")) {
+        inputObj = { pageUrls: [target || "https://docs.apify.com/"], maxPages: maxItems, fastMode: true, outputFormat: "markdown_and_json" };
+      } else if (actor.endsWith("github-velocity-radar")) {
+        inputObj = target.includes("/") && !target.startsWith("http")
+          ? { repositories: [target], lookbackDays: 14, includePainPoints: true }
+          : { searchQuery: target || "mcp server", maxSearchRepos: Math.min(maxItems, 20), lookbackDays: 14 };
+      } else {
+        inputObj = { startUrl: target || "https://docs.apify.com/", maxDocs: maxItems, outputMode: "per_doc_items" };
+      }
+      const slugForUrl = actor.split("/")[1];
+      document.getElementById("actorStoreLink").href = `https://apify.com/huanxi12301/${slugForUrl}`;
+      const apiEndpoint = `https://api.apify.com/v2/acts/${actor.replace("/", "~")}/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN`;
+      document.getElementById("actorOutput").value =
+        `// Actor Input JSON (paste into Apify Console or n8n @apify/n8n-nodes-apify)\n` +
+        JSON.stringify(inputObj, null, 2) +
+        `\n\n// Sync Dataset Endpoint\nPOST ${apiEndpoint}`;
+    }
+
+    document.getElementById("btnBuildActor").addEventListener("click", buildActorPayload);
+    document.getElementById("actorSelect").addEventListener("change", buildActorPayload);
+    document.getElementById("btnCopyActor").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("actorOutput").value);
+    });
+
+    buildActorPayload();
+  </script>
+</body>
+</html>
