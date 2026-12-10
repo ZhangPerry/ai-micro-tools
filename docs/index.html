@@ -202,7 +202,7 @@
     .cta-box p { margin: 0; font-size: 0.9rem; color: #047857; }
     .links-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
@@ -232,6 +232,7 @@
       </div>
       <div class="top-actions">
         <button id="langBtn" class="btn" type="button">中文 / EN</button>
+        <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/lbgmihclkieahahhjjedjdgbdpejncmn" target="_blank" rel="noopener" data-i18n="edgeAddonLink">Edge Add-on (Free)</a>
         <a class="btn" href="https://zhangperry.github.io/ai-automation-radar/" target="_blank" rel="noopener" data-i18n="radarLink">Daily AI Radar</a>
         <a class="btn btn-primary" href="https://apify.com/huanxi12301/ai-feed-cleaner" target="_blank" rel="noopener" data-i18n="apifyProfile">Apify Cloud APIs</a>
       </div>
@@ -241,6 +242,7 @@
       <button class="tab-btn active" type="button" data-tab="md" data-i18n="tabMd">1. HTML / Text → AI Markdown</button>
       <button class="tab-btn" type="button" data-tab="csv" data-i18n="tabCsv">2. CSV Cleaner &amp; Masking</button>
       <button class="tab-btn" type="button" data-tab="actor" data-i18n="tabActor">3. Apify / n8n Input Builder</button>
+      <button class="tab-btn" type="button" data-tab="graph" data-i18n="tabGraph">4. Code / SQL → LLM Graph</button>
     </div>
 
     <!-- Tool 1 -->
@@ -344,6 +346,35 @@
       </div>
     </section>
 
+    <!-- Tool 4 -->
+    <section id="panel-graph" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="graphInTitle">Select Local Code / SQL Files or Paste Blocks</h2>
+          <input id="graphFiles" type="file" multiple accept=".py,.ts,.tsx,.js,.jsx,.sql,.md,.json,.yaml,.yml,.txt,.html,.css" />
+          <textarea id="graphInput" placeholder="--- FILE: app/schema.sql ---&#10;CREATE TABLE users (id INT PRIMARY KEY);"></textarea>
+          <div class="row">
+            <button id="btnRunGraph" class="btn btn-primary" type="button" data-i18n="btnRunGraph">Package Context &amp; Graph</button>
+            <button id="btnSampleGraph" class="btn" type="button" data-i18n="btnSample">Sample</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="graphOutTitle">LLM XML Bundle &amp; Mermaid Graph</h2>
+          <div class="stats" id="graphStats">
+            <span class="pill">0 files</span>
+            <span class="pill">0 lines</span>
+            <span class="pill">~0 tokens</span>
+            <span class="pill">0 links</span>
+          </div>
+          <textarea id="graphOutput" readonly></textarea>
+          <div class="row">
+            <button id="btnCopyGraph" class="btn" type="button" data-i18n="btnCopy">Copy Output</button>
+            <button id="btnDownloadGraph" class="btn btn-teal" type="button" data-i18n="btnDownloadMd">Download .md</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="cta-box">
       <div>
         <h3 data-i18n="ctaTitle">Need Scheduled Batch Runs, n8n Automation, or Offline Windows Packs?</h3>
@@ -365,6 +396,10 @@
         <a href="https://apify.com/huanxi12301/llms-txt-sitemap-bundler" target="_blank" rel="noopener">llms.txt &amp; Sitemap Bundler</a>
         <p>Bundle docs from /llms.txt &amp; sitemaps into token-bounded chunks.</p>
       </div>
+      <div class="mini-card">
+        <a href="https://microsoftedge.microsoft.com/addons/detail/lbgmihclkieahahhjjedjdgbdpejncmn" target="_blank" rel="noopener" data-i18n="edgeCardTitle">Edge Add-on: AI Markdown Clipper</a>
+        <p data-i18n="edgeCardDesc">One-click clean web pages to LLM-ready Markdown inside Microsoft Edge (Free).</p>
+      </div>
     </div>
   </div>
 
@@ -374,10 +409,17 @@
         title: "AI Micro-Tools Hub",
         subtitle: "100% browser-local utilities — clean Markdown, scrub CSV data, and generate Apify / n8n configs without uploading files.",
         radarLink: "Daily AI Radar",
+        edgeAddonLink: "Edge Add-on (Free)",
         apifyProfile: "Apify Cloud APIs",
         tabMd: "1. HTML / Text -> AI Markdown",
         tabCsv: "2. CSV Cleaner & Masking",
         tabActor: "3. Apify / n8n Input Builder",
+        tabGraph: "4. Code / SQL -> LLM Graph",
+        graphInTitle: "Select Local Code / SQL Files or Paste Blocks",
+        btnRunGraph: "Package Context & Graph",
+        graphOutTitle: "LLM XML Bundle & Mermaid Graph",
+        edgeCardTitle: "Edge Add-on: AI Markdown Clipper",
+        edgeCardDesc: "One-click clean web pages to LLM-ready Markdown inside Microsoft Edge (Free).",
         mdInTitle: "Paste Raw HTML or Messy Text",
         chunkLabel: "Chunk Limit (chars, 0 = full)",
         btnConvert: "Clean & Split",
@@ -405,10 +447,17 @@
         title: "AI 效率微工具站（纯本地免上传）",
         subtitle: "浏览器本地零上传：HTML/杂乱文本转 AI 分块 Markdown、CSV 去重打码清洗、Apify 与 n8n 接口参数一键生成。",
         radarLink: "每日 AI 情报雷达",
+        edgeAddonLink: "Edge 免费扩展",
         apifyProfile: "Apify 云端接口",
         tabMd: "1. 网页/文本转 AI Markdown",
         tabCsv: "2. CSV 本地去重与打码",
         tabActor: "3. Apify / n8n 参数生成",
+        tabGraph: "4. 代码/SQL 转 AI 图谱包",
+        graphInTitle: "多选本地代码/SQL 文件或粘贴文件块",
+        btnRunGraph: "一键打包上下文与关系图",
+        graphOutTitle: "AI XML 上下文包与 Mermaid 关系图",
+        edgeCardTitle: "微软 Edge 免费扩展：AI Markdown Clipper",
+        edgeCardDesc: "一键将任意网页正文洗成大模型友好 Markdown（官网免费安装）。",
         mdInTitle: "粘贴原始 HTML 或杂乱正文",
         chunkLabel: "每块最大字符数（0 为不分块）",
         btnConvert: "一键清洗与分块",
@@ -631,6 +680,103 @@
     document.getElementById("actorSelect").addEventListener("change", buildActorPayload);
     document.getElementById("btnCopyActor").addEventListener("click", () => {
       navigator.clipboard?.writeText(document.getElementById("actorOutput").value);
+    });
+
+    function parseGraphBlocks(rawText) {
+      const text = rawText.replace(/\r\n/g, "\n").trim();
+      if (!text) return [];
+      const markerRe = /^---\s*FILE:\s*(.+?)\s*---\s*$/gm;
+      const matches = [...text.matchAll(markerRe)];
+      if (matches.length === 0) {
+        return [{ path: "snippet.txt", content: text }];
+      }
+      const blocks = [];
+      for (let i = 0; i < matches.length; i++) {
+        const start = matches[i].index + matches[i][0].length;
+        const end = i + 1 < matches.length ? matches[i + 1].index : text.length;
+        blocks.push({ path: matches[i][1].trim(), content: text.slice(start, end).trim() });
+      }
+      return blocks;
+    }
+
+    function sanitizeMermaidId(name) {
+      return "n_" + String(name).replace(/[^a-zA-Z0-9_]/g, "_");
+    }
+
+    function buildGraphBundle() {
+      const blocks = parseGraphBlocks(document.getElementById("graphInput").value);
+      const edges = new Set();
+      let totalLines = 0;
+
+      for (const blk of blocks) {
+        const lines = blk.content ? blk.content.split("\n") : [];
+        totalLines += lines.length;
+        const srcId = sanitizeMermaidId(blk.path);
+        const srcLabel = blk.path.replace(/"/g, "'");
+
+        for (const line of lines) {
+          const pyMatch = line.match(/^\s*(?:from|import)\s+([a-zA-Z0-9_.]+)/);
+          if (pyMatch) {
+            const mod = pyMatch[1].split(".")[0];
+            edges.add(`  ${srcId}["${srcLabel}"] --> ${sanitizeMermaidId(mod)}["${mod}"]`);
+          }
+          const jsMatch = line.match(/^\s*import\s+.*?from\s+["']([^"']+)["']/);
+          if (jsMatch) {
+            const mod = jsMatch[1].replace(/"/g, "'");
+            edges.add(`  ${srcId}["${srcLabel}"] --> ${sanitizeMermaidId(mod)}["${mod}"]`);
+          }
+          const sqlFk = line.match(/REFERENCES\s+([`"\[]?[a-zA-Z0-9_.]+[`"\]]?)/i);
+          if (sqlFk) {
+            const tbl = sqlFk[1].replace(/[`"\[\]]/g, "");
+            edges.add(`  ${srcId}["${srcLabel}"] -->|FK| ${sanitizeMermaidId(tbl)}["${tbl}"]`);
+          }
+        }
+      }
+
+      const mermaidLines = ["```mermaid", "graph LR"];
+      if (edges.size > 0) {
+        mermaidLines.push(...edges);
+      } else if (blocks.length > 0) {
+        for (const blk of blocks) {
+          mermaidLines.push(`  ${sanitizeMermaidId(blk.path)}["${blk.path.replace(/"/g, "'")}"]`);
+        }
+      }
+      mermaidLines.push("```");
+
+      const xmlParts = blocks.map((b) => `<file path="${b.path.replace(/"/g, "&quot;")}">\n${b.content}\n</file>`).join("\n\n");
+      const out = `# Codebase & Schema Graph Bundle\n\n## Dependency & Relation Graph\n${mermaidLines.join("\n")}\n\n## Packaged Context\n<codebase_bundle files="${blocks.length}">\n${xmlParts}\n</codebase_bundle>`;
+      document.getElementById("graphOutput").value = out;
+      const tokens = Math.ceil(out.length / 4);
+      document.getElementById("graphStats").innerHTML =
+        `<span class="pill">${escapeHtml(blocks.length)} files</span>` +
+        `<span class="pill">${escapeHtml(totalLines)} lines</span>` +
+        `<span class="pill">~${escapeHtml(tokens)} tokens</span>` +
+        `<span class="pill">${escapeHtml(edges.size)} links</span>`;
+    }
+
+    document.getElementById("graphFiles").addEventListener("change", async (ev) => {
+      const files = Array.from(ev.target.files || []).slice(0, 30);
+      if (files.length === 0) return;
+      const parts = await Promise.all(files.map((f) => f.text().then((txt) => `--- FILE: ${f.webkitRelativePath || f.name} ---\n${txt}`)));
+      document.getElementById("graphInput").value = parts.join("\n\n");
+      buildGraphBundle();
+    });
+    document.getElementById("btnRunGraph").addEventListener("click", buildGraphBundle);
+    document.getElementById("btnSampleGraph").addEventListener("click", () => {
+      document.getElementById("graphInput").value =
+        "--- FILE: db/schema.sql ---\nCREATE TABLE users (id INT PRIMARY KEY, email TEXT);\nCREATE TABLE orders (id INT PRIMARY KEY, user_id INT REFERENCES users(id));\n\n--- FILE: app/pipeline.py ---\nimport json\nfrom db_client import fetch_orders\n\ndef summarize(rows):\n    return json.dumps({\"count\": len(rows)})\n";
+      buildGraphBundle();
+    });
+    document.getElementById("btnCopyGraph").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("graphOutput").value);
+    });
+    document.getElementById("btnDownloadGraph").addEventListener("click", () => {
+      const text = document.getElementById("graphOutput").value;
+      const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "codebase_graph_bundle.md";
+      a.click();
     });
 
     buildActorPayload();
