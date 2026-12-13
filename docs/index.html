@@ -233,6 +233,7 @@
       <div class="top-actions">
         <button id="langBtn" class="btn" type="button">中文 / EN</button>
         <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/lbgmihclkieahahhjjedjdgbdpejncmn" target="_blank" rel="noopener" data-i18n="edgeAddonLink">Edge Add-on (Free)</a>
+        <a class="btn" href="https://payhip.com/b/lKh1G" target="_blank" rel="noopener" data-i18n="trackerLink">2026 Profit Tracker ($24)</a>
         <a class="btn" href="https://payhip.com/b/vapWJ" target="_blank" rel="noopener" data-i18n="plannerLink">2027 iPad Planner (Free Trial)</a>
         <a class="btn" href="https://www.fiverr.com/s/NedlWbZ" target="_blank" rel="noopener" data-i18n="fiverrLink">Custom Automation (Fiverr)</a>
         <a class="btn btn-primary" href="https://apify.com/huanxi12301/ai-feed-cleaner" target="_blank" rel="noopener" data-i18n="apifyProfile">Apify Cloud APIs</a>
@@ -244,6 +245,7 @@
       <button class="tab-btn" type="button" data-tab="csv" data-i18n="tabCsv">2. CSV Cleaner &amp; Masking</button>
       <button class="tab-btn" type="button" data-tab="actor" data-i18n="tabActor">3. Apify / n8n Input Builder</button>
       <button class="tab-btn" type="button" data-tab="graph" data-i18n="tabGraph">4. Code / SQL → LLM Graph</button>
+      <button class="tab-btn" type="button" data-tab="fees" data-i18n="tabFees">5. 2026 Creator Fee Calc</button>
     </div>
 
     <!-- Tool 1 -->
@@ -376,6 +378,38 @@
       </div>
     </section>
 
+    <!-- Tool 5 -->
+    <section id="panel-fees" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="feesInTitle">2026 Creator Fee &amp; Take-Home Simulator</h2>
+          <div>
+            <label for="feePrice" data-i18n="feePriceLabel">Product / Service Price (USD)</label>
+            <input id="feePrice" type="number" min="1" max="10000" step="0.5" value="24" />
+          </div>
+          <div>
+            <label for="feeOrders" data-i18n="feeOrdersLabel">Monthly Sales Volume (Orders / mo)</label>
+            <input id="feeOrders" type="number" min="1" max="5000" step="1" value="50" />
+          </div>
+          <button id="btnRunFees" class="btn btn-primary" type="button" data-i18n="btnCalcFees">Compare 2026 Platform Fees</button>
+          <p style="margin:4px 0 0;font-size:0.84rem;color:var(--muted);" data-i18n="feesNote">
+            Includes verified 2026 rates: Payhip Free/Plus/Pro + PayPal (3.49% + $0.49), Etsy US ($0.20 + 6.5% + 3% + $0.25 &amp; $100-capped 15% Offsite Ads), Gumroad Direct/Discover, and Fiverr 20%.
+          </p>
+          <div class="row" style="margin-top:auto;">
+            <a class="btn btn-teal" href="https://payhip.com/b/lKh1G" target="_blank" rel="noopener" data-i18n="feesBuyBtn">Get Full 6-Tab Excel &amp; Google Sheets Tracker ($24)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="feesOutTitle">Net Monthly Take-Home Ranking</h2>
+          <div class="stats" id="feesStats">
+            <span class="pill">Gross: $1,200.00</span>
+            <span class="pill">Best: Payhip Plus</span>
+          </div>
+          <div class="table-wrap" id="feesPreview"></div>
+        </div>
+      </div>
+    </section>
+
     <div class="cta-box">
       <div>
         <h3 data-i18n="ctaTitle">Need Scheduled Batch Runs, n8n Automation, or Offline Windows Packs?</h3>
@@ -402,8 +436,12 @@
         <p data-i18n="edgeCardDesc">One-click clean web pages to LLM-ready Markdown inside Microsoft Edge (Free).</p>
       </div>
       <div class="mini-card">
+        <a href="https://payhip.com/b/lKh1G" target="_blank" rel="noopener" data-i18n="trackerCardTitle">2026 Creator Profit &amp; Fee Tracker ($24)</a>
+        <p data-i18n="trackerCardDesc">6-tab Excel &amp; Google Sheets workbook comparing Etsy, Gumroad, Payhip &amp; Fiverr fees with live break-even charts (DEMO + BLANK).</p>
+      </div>
+      <div class="mini-card">
         <a href="https://payhip.com/b/2L8pK" target="_blank" rel="noopener" data-i18n="plannerCardTitle">2027 Hyperlinked iPad Digital Planner ($9.90)</a>
-        <p data-i18n="plannerCardDesc">438-page 4:3 PDF with 10,736 clickable links + 24 bonus transparent stickers. <a href="https://payhip.com/b/vapWJ" target="_blank" rel="noopener">Try Jan 2027 Free</a>.</p>
+        <p data-i18n="plannerCardDesc">438-page 4:3 PDF with 10,736 clickable links + 24 bonus transparent stickers (Use code PLANNER2 for $2 OFF). <a href="https://payhip.com/b/vapWJ" target="_blank" rel="noopener">Try Jan 2027 Free</a>.</p>
       </div>
       <div class="mini-card">
         <a href="https://www.fiverr.com/s/NedlWbZ" target="_blank" rel="noopener" data-i18n="fiverrCardTitle">Hire Me: Custom Data &amp; Python Automation</a>
@@ -424,17 +462,28 @@
         radarLink: "Daily AI Radar",
         radarCardDesc: "Daily curated AI & automation open-source releases with RSS feed.",
         edgeAddonLink: "Edge Add-on (Free)",
+        trackerLink: "2026 Profit Tracker ($24)",
         plannerLink: "2027 iPad Planner (Free Trial)",
         fiverrLink: "Custom Automation (Fiverr)",
         apifyProfile: "Apify Cloud APIs",
+        trackerCardTitle: "2026 Creator Profit & Fee Tracker ($24)",
+        trackerCardDesc: "6-tab Excel & Google Sheets workbook comparing Etsy, Gumroad, Payhip & Fiverr fees with live break-even charts (DEMO + BLANK).",
         plannerCardTitle: "2027 Hyperlinked iPad Digital Planner ($9.90)",
-        plannerCardDesc: "438-page 4:3 PDF with 10,736 clickable links + 24 transparent stickers (Free Jan trial available).",
+        plannerCardDesc: "438-page 4:3 PDF with 10,736 clickable links + 24 transparent stickers (Code PLANNER2 for $2 OFF; Free Jan trial available).",
         fiverrCardTitle: "Hire Me: Custom Data & Python Automation",
         fiverrCardDesc: "Messy Excel/CSV cleaning, RAG Markdown prep, or n8n workflows delivered async on Fiverr (from $35).",
         tabMd: "1. HTML / Text -> AI Markdown",
         tabCsv: "2. CSV Cleaner & Masking",
         tabActor: "3. Apify / n8n Input Builder",
         tabGraph: "4. Code / SQL -> LLM Graph",
+        tabFees: "5. 2026 Creator Fee Calc",
+        feesInTitle: "2026 Creator Fee & Take-Home Simulator",
+        feePriceLabel: "Product / Service Price (USD)",
+        feeOrdersLabel: "Monthly Sales Volume (Orders / mo)",
+        btnCalcFees: "Compare 2026 Platform Fees",
+        feesNote: "Includes verified 2026 rates: Payhip Free/Plus/Pro + PayPal (3.49% + $0.49), Etsy US ($0.20 + 6.5% + 3% + $0.25 & $100-capped 15% Offsite Ads), Gumroad Direct/Discover, and Fiverr 20%.",
+        feesBuyBtn: "Get Full 6-Tab Excel & Google Sheets Tracker ($24)",
+        feesOutTitle: "Net Monthly Take-Home Ranking",
         graphInTitle: "Select Local Code / SQL Files or Paste Blocks",
         btnRunGraph: "Package Context & Graph",
         graphOutTitle: "LLM XML Bundle & Mermaid Graph",
@@ -469,17 +518,28 @@
         radarLink: "每日 AI 情报雷达",
         radarCardDesc: "每日自动跟踪开源 AI 与自动化高增长项目，附带 RSS 订阅源。",
         edgeAddonLink: "Edge 免费扩展",
+        trackerLink: "2026 创作者利润表（$24）",
         plannerLink: "2027 iPad 电子手账（免费试用）",
         fiverrLink: "定制数据与自动化（Fiverr）",
         apifyProfile: "Apify 云端接口",
+        trackerCardTitle: "2026 四平台创作者利润与抽佣核算表（$24）",
+        trackerCardDesc: "6 表联动 Excel + Google Sheets 模板，实测对比 Etsy / Gumroad / Payhip / Fiverr 真实到手利润（含示例版与空白版）。",
         plannerCardTitle: "2027 全超链接 iPad 电子手账（$9.90 完整包）",
-        plannerCardDesc: "438 页 4:3 高清 PDF 内置 10,736 个可点击跳转 + 24 张透明贴纸（支持免费领 1 月试用版）。",
+        plannerCardDesc: "438 页 4:3 高清 PDF 内置 10,736 个可点击跳转 + 24 张透明贴纸（结账输 PLANNER2 立减 $2；支持免费领 1 月试用版）。",
         fiverrCardTitle: "定制数据清洗与 Python / n8n 自动化服务",
         fiverrCardDesc: "Excel/CSV 杂乱表格清洗、复杂文档转 AI 知识库与定制工作流（Fiverr 担保交付，$35 起）。",
         tabMd: "1. 网页/文本转 AI Markdown",
         tabCsv: "2. CSV 本地去重与打码",
         tabActor: "3. Apify / n8n 参数生成",
         tabGraph: "4. 代码/SQL 转 AI 图谱包",
+        tabFees: "5. 2026 四平台抽佣试算",
+        feesInTitle: "2026 海外创作者多平台抽佣与净到手模拟器",
+        feePriceLabel: "单品或服务售价（美元 USD）",
+        feeOrdersLabel: "预估月成交单数（单/月）",
+        btnCalcFees: "一键对比 2026 平台抽佣",
+        feesNote: "内置 2026 核验费率：Payhip Free/Plus/Pro + PayPal（3.49%+$0.49）、Etsy 美国站（含 $100 封顶 15% 站外广告）、Gumroad 直销/发现页与 Fiverr 20%。",
+        feesBuyBtn: "获取完整 6 表 Excel & Google Sheets 核算模板（$24）",
+        feesOutTitle: "月净到手收入排行榜",
         graphInTitle: "多选本地代码/SQL 文件或粘贴文件块",
         btnRunGraph: "一键打包上下文与关系图",
         graphOutTitle: "AI XML 上下文包与 Mermaid 关系图",
@@ -806,7 +866,47 @@
       a.click();
     });
 
+    function calcCreatorFees() {
+      const price = Math.max(1, Number(document.getElementById("feePrice").value) || 24);
+      const orders = Math.max(1, Math.round(Number(document.getElementById("feeOrders").value) || 50));
+      const gross = price * orders;
+      const models = [
+        { name: "Payhip Plus ($29/mo)", perOrder: price * 0.0549 + 0.49, fixedMo: 29 },
+        { name: "Payhip Free ($0/mo)", perOrder: price * 0.0849 + 0.49, fixedMo: 0 },
+        { name: "Payhip Pro ($99/mo)", perOrder: price * 0.0349 + 0.49, fixedMo: 99 },
+        { name: "Etsy US (Organic)", perOrder: price * 0.095 + 0.45, fixedMo: 0 },
+        { name: "Etsy US (15% Offsite Ads)", perOrder: price * 0.095 + 0.45 + Math.min(100, price * 0.15), fixedMo: 0 },
+        { name: "Gumroad Direct", perOrder: price * 0.129 + 0.80, fixedMo: 0 },
+        { name: "Gumroad Discover", perOrder: price * 0.329 + 0.30, fixedMo: 0 },
+        { name: "Fiverr (20% Flat)", perOrder: price * 0.20, fixedMo: 0 }
+      ];
+      const rows = models.map((m) => {
+        const totalFees = m.perOrder * orders + m.fixedMo;
+        const net = gross - totalFees;
+        const effPct = (totalFees / gross) * 100;
+        return { name: m.name, totalFees, net, effPct };
+      }).sort((a, b) => b.net - a.net);
+
+      const best = rows[0];
+      const worst = rows[rows.length - 1];
+      document.getElementById("feesStats").innerHTML =
+        `<span class="pill">Gross: $${gross.toFixed(2)}</span>` +
+        `<span class="pill">Best: ${escapeHtml(best.name)} ($${best.net.toFixed(2)})</span>` +
+        `<span class="pill">Spread: +$${(best.net - worst.net).toFixed(2)}/mo</span>`;
+
+      const bodyHtml = rows.map((r, i) =>
+        `<tr><td>${i === 0 ? "★ " : ""}${escapeHtml(r.name)}</td><td>$${r.totalFees.toFixed(2)}</td><td>${r.effPct.toFixed(1)}%</td><td><strong>$${r.net.toFixed(2)}</strong></td></tr>`
+      ).join("");
+      document.getElementById("feesPreview").innerHTML =
+        `<table><thead><tr><th>Platform</th><th>Total Fees</th><th>Eff. Rate</th><th>Net Take-Home</th></tr></thead><tbody>${bodyHtml}</tbody></table>`;
+    }
+
+    document.getElementById("btnRunFees").addEventListener("click", calcCreatorFees);
+    document.getElementById("feePrice").addEventListener("input", calcCreatorFees);
+    document.getElementById("feeOrders").addEventListener("input", calcCreatorFees);
+
     buildActorPayload();
+    calcCreatorFees();
   </script>
 </body>
 </html>
