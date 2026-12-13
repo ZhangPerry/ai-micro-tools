@@ -1,6 +1,10 @@
-﻿# AI Micro-Tools Hub
+# AI Micro-Tools Hub (by PerryZ)
 
-Browser-local utilities for cleaning HTML/text into LLM-ready Markdown, scrubbing & masking CSV tables offline, and generating Apify / n8n Actor payloads.
+100% browser-local developer utilities — clean HTML/text into token-chunked LLM Markdown, deduplicate & mask CSV PII offline, bundle codebase dependency graphs, and build n8n/Apify payloads with zero server uploads.
 
-- Live Hub: https://zhangperry.github.io/ai-micro-tools/
-- Companion Daily AI Radar: https://zhangperry.github.io/ai-automation-radar/
+- **Live Toolkit**: https://zhangperry.github.io/ai-micro-tools/
+- **Companion Daily AI & MCP Radar**: https://zhangperry.github.io/ai-automation-radar/
+- **Microsoft Edge Add-on**: https://microsoftedge.microsoft.com/addons/detail/lbgmihclkieahahhjjedjdgbdpejncmn
+- **Custom Turnkey n8n / Python / AI Agent Builds**: https://www.fiverr.com/s/YLeB4Da
+
+Released under the [MIT License](./LICENSE).
