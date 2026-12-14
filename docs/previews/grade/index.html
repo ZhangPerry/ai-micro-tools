@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,"><title>Grade · Interactive concept by PerryZ</title>
+<style>*{box-sizing:border-box}html{font-family:"Segoe UI",Arial,sans-serif;line-height:1.48;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:86px}
+:root{--bg:#f6f8f8;--paper:#fff;--line:#dbe1e7;--ink:#172535;--muted:#586578;--brand:#1553ca;--fade:#e9f1ff;--on:#fff;--mono:Consolas,"Courier New",monospace;--radius:19px}
+body,p,h1,h2,h3,pre,dl,dd,ul,ol{margin:0}body{font-size:16px}p{color:var(--muted)}main,div,section,article,aside,header,footer,figure,button{min-width:0}figure{margin:0}
+svg{vertical-align:middle;max-width:100%;height:auto}h1,h2,h3{font-weight:650;line-height:1.09;letter-spacing:-.045em}
+h1{font-size:clamp(42px,4vw,65px);letter-spacing:-.06em;text-wrap:balance}
+h2{font-size:clamp(23px,2.2vw,34px)}h3{font-size:19px;line-height:1.27;letter-spacing:-.025em}
+small,.quiet{color:var(--muted);font-size:13px}button,a{font-family:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:none;background:none;font-size:15px;padding:0}button:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:4px}button:active{transform:translateY(1px)}
+button:hover,.buy:hover{filter:brightness(1.1)}
+.frame{width:min(88%,1240px);margin:auto}
+.row,.between,.inline,.top-inner,.trail,footer,.btn,.buy,.mark,.tag,.reset,.statrow,.stage{display:flex;align-items:center;gap:12px}
+.between,.top-inner,footer,.statrow{justify-content:space-between}
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-inner{min-height:65px;padding-block:9px}
+.mark{font-size:13px;font-weight:540;line-height:1.5;color:var(--muted)}
+.mark svg{width:38px;flex:none;background:#fff;border-radius:50%;padding:2px}
+.reset{min-height:36px;border:1px solid var(--line);border-radius:30px;padding:7px 14px;gap:7px;font-weight:600;font-size:13px;flex:none}
+.reset svg{width:15px;flex:none}.reset:hover{border-color:var(--brand)}
+.trail{list-style:none;padding:0;gap:22px;flex-wrap:wrap}
+.trail li{font-size:13px;color:var(--muted);white-space:nowrap;display:inline-flex;gap:7px;align-items:center;line-height:1.35}
+.trail i{border:1px solid var(--line);display:grid;place-items:center;min-width:23px;height:23px;border-radius:50%;font:12px var(--mono);background:var(--paper)}
+.trail li[aria-current],.trail .ok{color:var(--ink);font-weight:600}
+.trail .ok i,.trail [aria-current] i{background:var(--brand);border-color:var(--brand);color:var(--on)}
+#demo{padding-block:clamp(31px,5vh,64px)}
+#demo>section{animation:appear .24s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+.tag,.kicker,.micro,.cap{font:600 11px/1.45 var(--mono);letter-spacing:.095em;text-transform:uppercase}
+.kicker{color:var(--brand);margin-bottom:15px}.micro,.cap{color:var(--muted)}
+.tag{border-radius:30px;background:var(--fade);color:var(--brand);display:inline-flex;gap:7px;padding:6px 11px;white-space:nowrap;letter-spacing:.045em}
+.box{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:26px;box-shadow:0 18px 32px -32px #10182750}
+.mono,code,pre{font-family:var(--mono);font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.btn,.buy{background:var(--brand);color:var(--on);font-weight:650;justify-content:center;border-radius:11px;padding:14px 21px;min-height:48px;line-height:1.3}
+.btn{font-size:16px}.btn svg{width:18px;flex:none}.buy{font-size:14px}
+.btn.full{width:100%}.sub{font-size:17px;line-height:1.55;margin-top:16px;max-width:55ch;text-wrap:pretty}
+.bar{height:8px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;background:var(--brand);height:100%;border-radius:10px}
+.rule{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.muted{color:var(--muted)}.strong{color:var(--brand)}.big{font-size:clamp(29px,3vw,48px);font-weight:650;letter-spacing:-.055em;line-height:1.18;font-variant-numeric:tabular-nums}
+.soft{background:var(--fade);color:var(--brand);border-radius:12px;padding:16px}
+.space{margin-top:20px}.gap{margin-top:12px}.grid2,.grid3,.split{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.split{align-items:center;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6%}
+footer{padding:21px 0 26px;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+footer .origin{font-size:13px;color:var(--muted)}footer .links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.flag{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media(max-width:1100px){.frame{width:92%}.box{padding:20px}.split{gap:3%}.trail{gap:14px}.sub{font-size:16px}.trail li{font-size:12px}footer .links{gap:16px}}
+@media(max-width:850px){.frame{width:min(92%,700px)}.split{grid-template-columns:1fr;gap:21px}.top-inner{gap:12px}.mark{font-size:12px;gap:9px}.sub{max-width:60ch}.trail{gap:14px}.grid2,.grid3{gap:10px}footer{flex-direction:column-reverse;align-items:start}.top-inner{min-height:61px}#demo{padding-block:26px}.kicker{margin-bottom:11px}}
+@media(max-width:570px){.frame{width:91%}.mark{font-size:11px;line-height:1.38}.mark svg{width:30px}.reset{font-size:12px;gap:6px;padding:7px 11px}.top-inner{min-height:62px;gap:7px}.box{padding:16px;border-radius:15px}.btn{font-size:15px;min-height:46px;padding:13px 14px}#demo{padding-block:22px}.trail{gap:10px;row-gap:7px}.trail li{font-size:12px;gap:5px}.trail i{min-width:20px;height:20px;font-size:11px}.tag,.micro,.cap,.kicker{font-size:10px}.tag{padding:5px 8px}.sub{font-size:15px;margin-top:12px}h1{font-size:clamp(35px,9.6vw,46px)}h2{font-size:23px}.space{margin-top:16px}.row,.between{gap:8px}.quiet,small{font-size:12px}footer .links{width:100%;align-items:stretch;flex-direction:column-reverse;gap:12px}.flag{text-align:center;font-size:14px}footer .origin{text-align:center;font-size:12px;width:100%}.mono,code,pre{font-size:12px}.soft{padding:12px}}
+@media(max-width:360px){.reset svg{display:none}.trail{gap:8px}.trail li{font-size:11px}.mark{font-size:10.5px}.mark svg{width:26px}.box{padding:13px}.big{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--bg:#f0f2f7;--ink:#1a2a47;--brand:#2049af;--on:white;--fade:#e1eafb;--line:#d5ddea;--muted:#55667e;--radius:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:26px}.hd h1{font:500 clamp(37px,4vw,58px)/1.12 Georgia;letter-spacing:-.05em}
+.books{display:grid;grid-template-columns:1.03fr .97fr;gap:17px}.client{display:flex;align-items:center;gap:13px;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:11px;width:100%;text-align:left;font-weight:620}
+.client:not(:disabled):hover{border-color:var(--brand)}.client>span:last-child{margin-left:auto;color:var(--brand);font:14px var(--mono)}.star{background:#183a91;color:#fff;width:41px;height:41px;font-size:25px;display:grid;place-content:center;border-radius:10px}
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.week div{text-align:center;border-radius:8px;background:#eef2fa;padding:14px 3px;font-size:13px;color:var(--muted)}.week strong{display:block;color:var(--ink);font-size:19px;font-weight:650}
+.statrow{font-size:15px;padding:8px 0}.receipt{position:relative;overflow:hidden}.banner{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.readout{margin-top:22px;animation:paper .3s ease-out}@keyframes paper{from{transform:translateX(25px);opacity:.2}to{transform:none;opacity:1}}
+.backdrop{background:#1e366e;color:white;border-radius:11px;padding:24px}.backdrop small{color:#c7d3ef}.backdrop .big{display:block;margin:10px 0}.backdrop .bar{background:#6478a2}.backdrop .bar i{background:#c2f8cb}
+.ledger{font:14px/2 var(--mono);color:var(--muted);margin-top:24px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.emptyPaper{margin-top:28px;display:grid;gap:12px}.emptyPaper i{height:10px;border-radius:4px;background:#e6ebf5}.emptyPaper i:nth-child(2){width:65%}.emptyPaper i:last-child{width:84%}
+@media(max-width:850px){.books{grid-template-columns:1fr}.hd{gap:15px;margin-bottom:16px}.week div{padding:8px 2px}.client{padding:10px;gap:8px}.star{height:32px;width:32px}.backdrop{padding:17px}.readout{margin-top:13px}.emptyPaper{display:none}.statrow{font-size:14px}.client>span:last-child{font-size:12px}}</style></head>
+<body><header class="top"><div class="frame top-inner"><div class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#152b27"><circle cx="13" cy="16" r="11"/><circle cx="51" cy="16" r="11"/><path fill="white" stroke="#152b27" stroke-width="4" d="M32 9C17 9 5 20 5 38c0 24 54 24 54 0C59 20 47 9 32 9Z"/><ellipse cx="20" cy="32" rx="8" ry="10" transform="rotate(32 20 32)"/><ellipse cx="44" cy="32" rx="8" ry="10" transform="rotate(-32 44 32)"/><circle cx="22" cy="30" r="2.5" fill="white"/><circle cx="42" cy="30" r="2.5" fill="white"/><path d="M26 42c0-3 12-3 12 0l-6 5z"/></g></svg><span>Concept preview by PerryZ · Synthetic sample data — not live product data · no login · no backend</span></div>
+<button id="reset" class="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>Reset</button></div></header>
+<main class="frame" id="demo" data-stage="0"><section><div class="hd"><div><div class="kicker">Grade / Service economics</div><h1>From hours to <i class="strong">gross profit.</i></h1></div><ol class="trail" aria-label="Steps"><li><i>1</i>Log time</li><li><i>2</i>Invoice</li><li><i>3</i>Margin</li></ol></div>
+<div class="books"><article class="box"><div class="banner"><h3>Project time</h3><span class="micro">Week 42</span></div><div id="client" class="space"></div><div id="hours"></div><div id="cmd" class="space"></div></article><article id="paper" class="box receipt"></article></div><p class="quiet space">Fictional account and payment. No invoice is created or sent.</p></section></main>
+<div id="announce" class="sr" role="status"></div>
+<footer class="frame"><span class="origin">Independent concept for Grade · Not affiliated</span><div class="links"><a class="flag" rel="noopener noreferrer" href="https://zhangperry.github.io/ai-micro-tools/saas-playground/">Flagship Demo + 30s Video</a><a class="buy" rel="noopener noreferrer" href="https://payhip.com/b/S2DnK">Book $295 Turnkey Build · 24h</a></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),many=s=>[...document.querySelectorAll(s)];
+const arrow='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
+const labels=["Log time","Invoice","Margin"];
+let stage=0,timer=0;
+function stream(id,s){clearInterval(timer);const e=$(id);if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.textContent=s;return}let n=0;const next=()=>{n+=5;e.textContent=s.slice(0,n);if(n>=s.length)clearInterval(timer)};timer=setInterval(next,22);next()}
+function act(txt,key='next',cls='btn'){return '<button class="'+cls+'" data-act="'+key+'">'+txt+' '+arrow+'</button>'}
+function update(n){
+ clearInterval(timer);stage=n;$('demo').dataset.stage=n;
+ many('.trail li').forEach((li,i)=>{li.classList.toggle('ok',i<n);if(i===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');li.querySelector('i').textContent=i<n?'✓':String(i+1)});
+ paint(n);$('announce').textContent=n?labels[n-1]+' complete. '+(n===3?'Sample complete.':labels[n]+' is next.'):'Preview reset.';
+}
+function moveTo(id){let e=$(id);if(!e||innerWidth>850)return;const r=e.getBoundingClientRect();if(r.bottom>innerHeight-8||r.top<70)e.scrollIntoView({behavior:'instant',block:'center'})}
+const times=[2,1,3,2,0],qty=times.reduce((x,y)=>x+y),rate=120,cost=74.4;
+const total=qty*rate,profit=qty*(rate-cost),margin=Math.round(100*profit/total);
+function pair(a,b){return '<div class="statrow"><span>'+a+'</span><strong>'+b+'</strong></div>'}
+function paint(n){
+ $('client').innerHTML='<button class="client" '+(n?'disabled':'data-act="next"')+'><span class="star">✦</span><b>Northstar IT</b><span>8h @ $120</span></button>';
+ $('hours').innerHTML=n?'<p class="space">Cloud migration · Billable hours</p><div class="week gap">'+times.map((t,i)=>'<div>'+['Mon','Tue','Wed','Thu','Fri'][i]+'<strong>'+t+'h</strong></div>').join('')+'</div><div class="rule">'+pair('Hourly rate','$120')+pair('Direct cost per hour','$74.40')+'</div>':'<div class="soft space"><h3>One week of service</h3><p class="gap">Choose Northstar IT to load eight billable hours, then see how time becomes a draft invoice.</p></div>';
+ $('cmd').innerHTML=n?act(n===1?'Approve &amp; invoice':n===2?'View profitability':'Start over',n===3?'restart':'next','btn full'):'<p class="quiet">Select the account above to start.</p>';
+ $('paper').innerHTML='<div class="banner"><h3>'+(n===3?'Project profitability':'Invoice preview')+'</h3><span class="tag">'+['Sample','Time loaded','Draft','Paid in 6 days'][n]+'</span></div>'+(n<2?'<div class="emptyPaper"><i></i><i></i><i></i></div><p class="space">'+(n?'Time captured. Approve to see the invoice draft.':'A draft will appear here once the hours are approved.')+'</p>':'<div class="readout">'+(n===2?'<div class="ledger">INV-104 · NORTHSTAR IT<br>8 hours × $120 / hour</div><div class="big gap">$'+total+'</div>'+pair('Gross margin',margin+'%'):'<div class="backdrop"><small>Gross profit · '+margin+'% margin</small><b class="big">$'+profit.toFixed(2)+'</b><div class="bar"><i style="width:'+margin+'%"></i></div></div>')+pair('Direct cost','$'+(qty*cost).toFixed(2))+(n===3?pair('Revenue','$960')+pair('Utilization · 8h of 10h','80%'):'<p class="quiet gap">Preview only · Nothing has been billed.</p>')+'</div>');
+ if(n>=2&&innerWidth<700)moveTo('paper');else if(n>=2&&innerWidth<=850)window.scrollTo(0,0)
+}
+$('demo').addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b)return;const key=b.dataset.act;if(key==='restart'){start();return}if(typeof handle==='function'&&handle(key))return;if(stage<3)update(stage+1)});
+function start(){if(typeof resetState==='function')resetState();update(0);window.scrollTo(0,0)}
+$('reset').onclick=start;start();
+</script></body></html>
