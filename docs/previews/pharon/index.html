@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Decoy alert lab · Pharon concept by PerryZ</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}html{font-family:"Segoe UI",Arial,sans-serif;line-height:1.5;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}body{margin:0}body,main,header,footer,div,article,section{min-width:0}h1,h2,h3,p,pre,figure{margin:0}h1,h2,h3,b,strong{font-weight:650}h1{font-size:clamp(49px,4.6vw,72px);letter-spacing:-.065em;line-height:1.03;text-wrap:balance}h1 em{display:block;color:var(--accent);font:italic 1.03em/1.07 Georgia,serif;letter-spacing:-.06em}h2{font-size:23px;letter-spacing:-.045em;line-height:1.19}p{color:var(--dim);font-size:15px}svg{max-width:100%;vertical-align:middle}button,a,input,select,textarea{font:inherit;color:inherit;touch-action:manipulation}button,select{cursor:pointer}a{text-decoration:none}button{background:none;border:0;padding:0}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:not(:disabled):active{transform:translateY(1px)}[hidden]{display:none!important}
+:root{--m:Consolas,"Courier New",monospace;--rad:20px;--bg:#f5f6f8;--paper:white;--ink:#162234;--dim:#566679;--line:#dce2e8;--accent:#244dda;--on:white;--tint:#eaf1ff;--dark:#142238;--soft:#a0b1ca}
+.wrap{width:min(88%,1240px);margin:0 auto}.flex,.bar,header,footer,.brand,.action,.choice,.steps,.mini,.panelTop,.below{display:flex;align-items:center;gap:12px}.bar,.panelTop,.below,header,footer{justify-content:space-between}
+header{min-height:82px;border-bottom:1px solid var(--line);font-size:14px}.brand{gap:14px}.brand>svg{width:40px;height:40px;flex-shrink:0}.brand>span{color:var(--dim)}.brand strong,.brand b{color:var(--ink)}
+.reset{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 16px;font-weight:600;font-size:13px;white-space:nowrap}.reset svg{width:16px;height:16px}
+main{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:6%;padding:clamp(42px,6.4vh,80px) 0}
+.kicker,.mono,.small,.num,code,.tag,.meta,pre{font-family:var(--m)}.kicker,.small,.tag,.meta{font-weight:600;font-size:11px;letter-spacing:.11em;line-height:1.5;text-transform:uppercase}
+.kicker{display:flex;gap:10px;align-items:center;color:var(--accent);margin-bottom:18px}.kicker:before{content:"";width:26px;height:2px;background:currentColor}.small,.meta{color:var(--dim)}
+.deck{max-width:42ch;font-size:17px;line-height:1.58;margin-top:17px;text-wrap:pretty}
+.action,.secondary{min-height:49px;border-radius:11px;padding:13px 19px;font-size:15px;font-weight:650;justify-content:center;transition:background .2s,filter .2s;line-height:1.3}
+.action{width:100%;background:var(--accent);color:var(--on);margin-top:20px}.action svg{width:18px;height:18px;flex:none}.action:not(:disabled):hover,.cta:hover{filter:brightness(1.12)}
+.secondary{border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:40px;padding:10px 15px;font-size:13px}.secondary:hover,.reset:hover{border-color:var(--accent)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:26px;box-shadow:0 22px 45px -34px #07132b38}
+.panelTop{gap:10px;margin-bottom:21px}.panelTop strong{font-size:17px;letter-spacing:-.02em}.tag{color:var(--accent);background:var(--tint);border-radius:99px;padding:5px 10px;font-size:10px;white-space:nowrap}
+.controls{margin-top:27px}.choice{margin-top:10px;gap:6px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.choice button{flex:1;min-width:0;padding:10px 6px;border-radius:8px;font-size:14px;font-weight:590;line-height:1.4;transition:background .18s}
+.choice button:hover{background:var(--tint)}.choice button[aria-pressed=true]{background:var(--tint);color:var(--accent);box-shadow:0 1px 3px #14183413}
+.mini{margin-top:13px;color:var(--dim);font-size:13px;gap:8px}.mini:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.steps{gap:16px;flex-wrap:wrap;margin-top:22px}.steps span{font:12px var(--m);color:var(--dim)}.steps .done{color:var(--accent);font-weight:bold}
+.log{font:13px/1.55 var(--m);overflow-wrap:anywhere}.log div{padding:5px 0;animation:come .22s ease}.log div:before{content:"✓";color:var(--accent);margin-right:10px}.log .wait{opacity:.65}.log .wait:before{content:"·"}
+@keyframes come{from{transform:translateY(5px);opacity:0}to{transform:translateY(0);opacity:1}}
+.smallnote{font-size:13px;line-height:1.5;color:var(--dim)}
+footer{padding:23px 0 25px;border-top:1px solid var(--line);flex-wrap:wrap;gap:18px}
+footer p{font-size:13px;line-height:1.7}footer p span{display:block;font-size:12px}
+.cta{display:flex;align-items:center;gap:23px;justify-content:space-between;background:var(--accent);color:var(--on);max-width:435px;padding:14px 19px;border-radius:13px;line-height:1.38;font-size:15px;font-weight:610}
+.cta b{font-size:25px;font-weight:400}.back{display:inline-block;color:var(--accent);font-size:14px;font-weight:620;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:22px}.flow div{border-top:3px solid var(--line);padding-top:10px;line-height:1.4;font-size:13px;color:var(--dim)}.flow .active{border-color:var(--accent);color:var(--ink)}.flow b{display:block;font:12px var(--m);color:var(--accent)}
+@media(min-width:1550px){main{padding-block:90px}}
+@media(max-width:1050px){.wrap{width:92%}main{gap:3%;grid-template-columns:.85fr 1.15fr}.box{padding:20px}.deck{font-size:16px}.choice button{font-size:13px}footer .cta{max-width:380px}h1{font-size:48px}}
+@media(max-width:850px){main{display:block;padding:30px 0}.wrap{width:min(92%,680px)}.lead{margin:0 0 23px}.deck{max-width:64ch}.controls{margin-top:20px}.cta,footer .cta{max-width:none;width:100%}header{min-height:68px}.kicker{margin-bottom:12px}h1{font-size:clamp(38px,7.1vw,52px)}h1 em{display:inline}.deck{margin-top:11px}.action{margin-top:15px}footer{flex-direction:column;align-items:stretch;gap:14px}footer .cta{order:-1}.brand{gap:8px}.brand b{white-space:nowrap}}
+@media(max-width:560px){.wrap{width:91%}header{min-height:66px;font-size:12px;gap:8px}.brand{line-height:1.45}.brand>svg{width:31px;height:31px}.brand>span{max-width:210px}.byline{display:block}.reset{padding:9px 12px}.reset svg{width:14px}.deck{font-size:15px;line-height:1.47}main{padding:25px 0}.lead{margin-bottom:17px}.box{padding:16px;border-radius:16px}.kicker{font-size:10px;letter-spacing:.07em}.panelTop{margin-bottom:15px}.panelTop strong{font-size:16px}.choice{gap:3px;padding:3px}.choice button{font-size:13px;padding:10px 3px}.steps{gap:10px}.steps span,.smallnote{font-size:12px}.cta{font-size:14px;gap:12px}.meta,.small{font-size:10px}.flow div{font-size:12px}footer p{font-size:12px}.log{font-size:12px}h2{font-size:21px}.action{min-height:46px}.tag{letter-spacing:.045em;font-size:10px}}
+@media(max-width:375px){.reset svg{display:none}header{font-size:11px}.brand>span{max-width:178px}.choice button{font-size:12px}.box{padding:13px}h1{font-size:36px}.cta{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--bg:#f8f6f1;--paper:#fffdfa;--ink:#271d18;--dim:#695950;--line:#ddd6cb;--accent:#a93711;--on:#fff;--tint:#ffeadb}
+h1 em{font:inherit}.targets{display:grid;gap:8px;margin-top:12px}
+.targets button{display:flex;align-items:center;gap:12px;padding:12px 16px;font:600 15px var(--m);color:var(--ink);border:1px solid #dbd3c7;border-radius:10px;background:#fffcf7}
+.targets button:before{content:'';width:11px;height:11px;border-radius:50%;border:1px solid #9b938a}.targets button[aria-pressed=true]{color:var(--accent);border-color:#b14421;background:#fff0e3}.targets button[aria-pressed=true]:before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px #fff}
+.targets small{margin-left:auto;font:13px var(--s);color:var(--dim)}#console{background:#1f2024;color:#fff8ee;box-shadow:0 22px 40px -27px #402c2760;overflow:hidden}
+#console .tag{background:#3a3632;color:#ffd1ab}#console .small{color:#c6bfba}
+.net{background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 23px),repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 23px),#28292f;padding:12px;border-radius:13px;display:grid;gap:7px}
+.net svg{width:100%;height:auto;max-height:135px}
+.path{display:flex;justify-content:center;align-items:center;gap:10px;color:#ffab73;font:15px var(--m)}
+#trace{stroke-dasharray:8 7}#console.busy #trace{animation:dash .55s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-30}}
+.log{min-height:113px;margin:14px 0;color:#efece9}#lines div:before{color:#ffa56d}
+#save{display:flex;justify-content:center;background:#ffaf7e;color:#361e12;width:100%;border:0}
+#save:disabled{background:#37383f;color:#ced0da;opacity:1}
+@media(max-width:550px){h1{font-size:38px}.targets{gap:5px;margin-top:7px}.targets button{padding:9px 12px}.controls{margin-top:15px}.net{padding:7px}.log{min-height:78px}.targets small{font-size:12px}.path{font-size:13px}}</style></head>
+<body><div class="wrap">
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 64 64"><g fill="#102b25"><circle cx="13" cy="16" r="11"/><circle cx="51" cy="16" r="11"/><path fill="#fefff9" stroke="#102b25" stroke-width="4" d="M32 9C17 9 5 20 5 38c0 24 54 24 54 0C59 20 47 9 32 9Z"/><ellipse cx="20" cy="32" rx="8" ry="10" transform="rotate(32 20 32)"/><ellipse cx="44" cy="32" rx="8" ry="10" transform="rotate(-32 44 32)"/><circle cx="22" cy="30" r="2.6" fill="white"/><circle cx="42" cy="30" r="2.6" fill="white"/><path d="M26 42c0-3 12-3 12 0l-6 5z"/></g></svg><span>Concept preview for <strong>Pharon</strong> <span class="byline">· Built by <b>PerryZ</b></span></span></div>
+<button id="reset" class="reset"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2 5M4 4v8h8"/></svg>Reset</button></header>
+<main><section class="lead"><div class="kicker">06 / Decoy alerts</div><h1>A quiet endpoint. <em>One clear signal.</em></h1>
+<p class="deck">Choose a fictional decoy. Follow a simulated AI probe from the first touch to an exportable alert.</p>
+<div class="controls"><span class="small">Synthetic target</span><div id="targets" class="targets" role="group" aria-label="Synthetic decoys">
+<button data-key="admin">/admin<small>Admin panel</small></button>
+<button data-key="key">/api/keys<small>API route</small></button>
+<button data-key="file">/backup.sql<small>Archive</small></button></div>
+<button class="action" id="trigger">Trigger decoy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><p class="mini">Offline replay. No endpoint is contacted.</p></div></section>
+<article class="box" id="console"><div class="panelTop"><strong>Incident trace</strong><span class="tag" id="state"></span></div>
+<div class="net"><svg viewBox="0 0 480 130" role="img" aria-label="Synthetic probe, decoy and alert">
+<path d="M76 52H404" stroke="#695448" stroke-width="2"/><path id="trace" d="M76 52H404" stroke="#f79256" fill="none" stroke-width="2"/>
+<g fill="#252428" stroke="#ffa76f" stroke-width="2"><circle cx="70" cy="52" r="28"/><rect x="201" y="20" width="78" height="64" rx="15"/><circle id="bell" cx="410" cy="52" r="28"/></g>
+<g stroke="#ffae78" stroke-width="2.5" stroke-linejoin="round" fill="none"><path d="M56 44h28v18H56zM63 52h3m8 0h3M70 44v-7M222 45h36v20h-36zm0 0 18 11 18-11M230 38h20M410 36l16 28h-32zM410 46v9m0 3v2"/></g>
+<g fill="#fff2e8" text-anchor="middle" font-family="Consolas,monospace" font-size="16"><text x="70" y="111">Probe</text><text x="240" y="111">Decoy</text><text x="410" y="111">Alert</text></g></svg>
+<div class="path" id="path"></div></div>
+<div id="lines" class="log" aria-live="polite"></div><button id="save" class="secondary" disabled>Export alert JSON ↓</button></article></main>
+<footer><div><p>Interactive concept preview · Synthetic sample data · Built by PerryZ<span>Independent design study. Not affiliated with Pharon.</span></p><a class="back" href="https://zhangperry.github.io/ai-micro-tools/saas-playground/" rel="noopener noreferrer">Explore the complete playground →</a></div>
+<a class="cta" href="https://payhip.com/b/S2DnK" rel="noopener noreferrer"><span>Want the full 3-step embeddable demo + 30s silent 1080p video shipped in 24h (US$295)?</span><b aria-hidden="true">↗</b></a></footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const all=s=>Array.from(document.querySelectorAll(s));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer;
+function cancel(){clearTimeout(timer)}
+function mark(id,key){all('#'+id+' [data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)))}
+function bind(id,handler){all('#'+id+' [data-key]').forEach(b=>b.addEventListener('click',()=>handler(b.dataset.key)))}
+function series(items,step,done,ms=270){cancel();let i=0;const next=()=>{step(items[i],i++);if(i===items.length){done();return}timer=setTimeout(next,reduced?12:ms)};next()}
+function line(area,txt){const n=document.createElement('div');n.textContent=txt;$(area).append(n)}
+function reveal(id){const n=$(id);if(innerWidth<=850&&n.getBoundingClientRect().bottom>innerHeight+2)n.scrollIntoView({behavior:reduced?'instant':'smooth',block:'nearest'})}
+const items={admin:'/admin',key:'/api/keys',file:'/backup.sql'};let key,data;
+function pick(k){cancel();key=k;mark('targets',k);data=null;$('path').textContent='sample.invalid'+items[k];$('save').disabled=true;$('trigger').disabled=false;$('state').textContent='Standby';$('console').classList.remove('busy');$('bell').setAttribute('fill','#252428');$('lines').innerHTML='<div class="wait">Choose a sample and trigger the decoy.</div>'}
+bind('targets',pick);
+$('trigger').onclick=()=>{pick(key);$('lines').replaceChildren();$('console').classList.add('busy');$('trigger').disabled=true;$('state').textContent='Replaying';reveal('console');
+const target=items[key];const events=['Synthetic probe observed','Decoy returned a mock response','Alert created for '+target,'Review access to the sample resource'];
+data={synthetic:true,label:'Synthetic alert · PerryZ',source:'sample.invalid',path:target,alert_id:'DEMO-'+key.toUpperCase(),severity:'illustrative high',response:'Synthetic content only',next_step:'Review the sample resource owner and access history.',network_requests:0,timeline:[]};
+series(events,(msg,i)=>{const at=i*300;data.timeline.push({offset_ms:at,detail:msg});line('lines','+'+(at/1000).toFixed(1)+'s  '+msg);if(i===2)$('bell').setAttribute('fill','#823b20')},()=>{$('console').classList.remove('busy');$('state').textContent='Alert ready';$('save').disabled=false;$('trigger').disabled=false;reveal('save')},300)};
+$('save').onclick=()=>{if(!data||data.timeline.length!==4)return;const a=document.createElement('a');a.download='PerryZ-sample-'+key+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+function init(){pick('admin')}
+$('reset').onclick=()=>{cancel();init()};init();
+</script></body></html>

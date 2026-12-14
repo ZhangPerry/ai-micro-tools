@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Capture a process · AutoDoc concept by PerryZ</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}html{font-family:"Segoe UI",Arial,sans-serif;line-height:1.5;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}body{margin:0}body,main,header,footer,div,article,section{min-width:0}h1,h2,h3,p,pre,figure{margin:0}h1,h2,h3,b,strong{font-weight:650}h1{font-size:clamp(49px,4.6vw,72px);letter-spacing:-.065em;line-height:1.03;text-wrap:balance}h1 em{display:block;color:var(--accent);font:italic 1.03em/1.07 Georgia,serif;letter-spacing:-.06em}h2{font-size:23px;letter-spacing:-.045em;line-height:1.19}p{color:var(--dim);font-size:15px}svg{max-width:100%;vertical-align:middle}button,a,input,select,textarea{font:inherit;color:inherit;touch-action:manipulation}button,select{cursor:pointer}a{text-decoration:none}button{background:none;border:0;padding:0}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:not(:disabled):active{transform:translateY(1px)}[hidden]{display:none!important}
+:root{--m:Consolas,"Courier New",monospace;--rad:20px;--bg:#f5f6f8;--paper:white;--ink:#162234;--dim:#566679;--line:#dce2e8;--accent:#244dda;--on:white;--tint:#eaf1ff;--dark:#142238;--soft:#a0b1ca}
+.wrap{width:min(88%,1240px);margin:0 auto}.flex,.bar,header,footer,.brand,.action,.choice,.steps,.mini,.panelTop,.below{display:flex;align-items:center;gap:12px}.bar,.panelTop,.below,header,footer{justify-content:space-between}
+header{min-height:82px;border-bottom:1px solid var(--line);font-size:14px}.brand{gap:14px}.brand>svg{width:40px;height:40px;flex-shrink:0}.brand>span{color:var(--dim)}.brand strong,.brand b{color:var(--ink)}
+.reset{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 16px;font-weight:600;font-size:13px;white-space:nowrap}.reset svg{width:16px;height:16px}
+main{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:6%;padding:clamp(42px,6.4vh,80px) 0}
+.kicker,.mono,.small,.num,code,.tag,.meta,pre{font-family:var(--m)}.kicker,.small,.tag,.meta{font-weight:600;font-size:11px;letter-spacing:.11em;line-height:1.5;text-transform:uppercase}
+.kicker{display:flex;gap:10px;align-items:center;color:var(--accent);margin-bottom:18px}.kicker:before{content:"";width:26px;height:2px;background:currentColor}.small,.meta{color:var(--dim)}
+.deck{max-width:42ch;font-size:17px;line-height:1.58;margin-top:17px;text-wrap:pretty}
+.action,.secondary{min-height:49px;border-radius:11px;padding:13px 19px;font-size:15px;font-weight:650;justify-content:center;transition:background .2s,filter .2s;line-height:1.3}
+.action{width:100%;background:var(--accent);color:var(--on);margin-top:20px}.action svg{width:18px;height:18px;flex:none}.action:not(:disabled):hover,.cta:hover{filter:brightness(1.12)}
+.secondary{border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:40px;padding:10px 15px;font-size:13px}.secondary:hover,.reset:hover{border-color:var(--accent)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:26px;box-shadow:0 22px 45px -34px #07132b38}
+.panelTop{gap:10px;margin-bottom:21px}.panelTop strong{font-size:17px;letter-spacing:-.02em}.tag{color:var(--accent);background:var(--tint);border-radius:99px;padding:5px 10px;font-size:10px;white-space:nowrap}
+.controls{margin-top:27px}.choice{margin-top:10px;gap:6px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.choice button{flex:1;min-width:0;padding:10px 6px;border-radius:8px;font-size:14px;font-weight:590;line-height:1.4;transition:background .18s}
+.choice button:hover{background:var(--tint)}.choice button[aria-pressed=true]{background:var(--tint);color:var(--accent);box-shadow:0 1px 3px #14183413}
+.mini{margin-top:13px;color:var(--dim);font-size:13px;gap:8px}.mini:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.steps{gap:16px;flex-wrap:wrap;margin-top:22px}.steps span{font:12px var(--m);color:var(--dim)}.steps .done{color:var(--accent);font-weight:bold}
+.log{font:13px/1.55 var(--m);overflow-wrap:anywhere}.log div{padding:5px 0;animation:come .22s ease}.log div:before{content:"✓";color:var(--accent);margin-right:10px}.log .wait{opacity:.65}.log .wait:before{content:"·"}
+@keyframes come{from{transform:translateY(5px);opacity:0}to{transform:translateY(0);opacity:1}}
+.smallnote{font-size:13px;line-height:1.5;color:var(--dim)}
+footer{padding:23px 0 25px;border-top:1px solid var(--line);flex-wrap:wrap;gap:18px}
+footer p{font-size:13px;line-height:1.7}footer p span{display:block;font-size:12px}
+.cta{display:flex;align-items:center;gap:23px;justify-content:space-between;background:var(--accent);color:var(--on);max-width:435px;padding:14px 19px;border-radius:13px;line-height:1.38;font-size:15px;font-weight:610}
+.cta b{font-size:25px;font-weight:400}.back{display:inline-block;color:var(--accent);font-size:14px;font-weight:620;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:22px}.flow div{border-top:3px solid var(--line);padding-top:10px;line-height:1.4;font-size:13px;color:var(--dim)}.flow .active{border-color:var(--accent);color:var(--ink)}.flow b{display:block;font:12px var(--m);color:var(--accent)}
+@media(min-width:1550px){main{padding-block:90px}}
+@media(max-width:1050px){.wrap{width:92%}main{gap:3%;grid-template-columns:.85fr 1.15fr}.box{padding:20px}.deck{font-size:16px}.choice button{font-size:13px}footer .cta{max-width:380px}h1{font-size:48px}}
+@media(max-width:850px){main{display:block;padding:30px 0}.wrap{width:min(92%,680px)}.lead{margin:0 0 23px}.deck{max-width:64ch}.controls{margin-top:20px}.cta,footer .cta{max-width:none;width:100%}header{min-height:68px}.kicker{margin-bottom:12px}h1{font-size:clamp(38px,7.1vw,52px)}h1 em{display:inline}.deck{margin-top:11px}.action{margin-top:15px}footer{flex-direction:column;align-items:stretch;gap:14px}footer .cta{order:-1}.brand{gap:8px}.brand b{white-space:nowrap}}
+@media(max-width:560px){.wrap{width:91%}header{min-height:66px;font-size:12px;gap:8px}.brand{line-height:1.45}.brand>svg{width:31px;height:31px}.brand>span{max-width:210px}.byline{display:block}.reset{padding:9px 12px}.reset svg{width:14px}.deck{font-size:15px;line-height:1.47}main{padding:25px 0}.lead{margin-bottom:17px}.box{padding:16px;border-radius:16px}.kicker{font-size:10px;letter-spacing:.07em}.panelTop{margin-bottom:15px}.panelTop strong{font-size:16px}.choice{gap:3px;padding:3px}.choice button{font-size:13px;padding:10px 3px}.steps{gap:10px}.steps span,.smallnote{font-size:12px}.cta{font-size:14px;gap:12px}.meta,.small{font-size:10px}.flow div{font-size:12px}footer p{font-size:12px}.log{font-size:12px}h2{font-size:21px}.action{min-height:46px}.tag{letter-spacing:.045em;font-size:10px}}
+@media(max-width:375px){.reset svg{display:none}header{font-size:11px}.brand>span{max-width:178px}.choice button{font-size:12px}.box{padding:13px}h1{font-size:36px}.cta{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--bg:#f5f5f1;--ink:#202b30;--line:#d4dbd6;--dim:#556466;--accent:#135d54;--on:white;--tint:#e0f2ec}
+main{display:block;padding:36px 0}
+.headline{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:26px}.headline h1{font-size:clamp(42px,4.3vw,68px);font-family:Georgia,serif;font-weight:400}.headline em{display:inline}.headline p{max-width:36ch;font-size:16px}.headline .kicker{margin-bottom:12px}
+.workspace{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+.win{border:1px solid #d5dbd5;border-radius:18px;overflow:hidden;background:#e5eae6;display:flex;flex-direction:column}.chrome{padding:14px 22px;background:#273632;color:#eafaf1;font-size:13px}.record{background:#ff785c;width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:7px}
+.sheet{margin:21px;background:white;border-radius:12px;padding:24px;flex:1;box-shadow:0 9px 13px -10px #15393820}.sheet .bar{flex-wrap:wrap}
+.sheet strong{font-size:18px;letter-spacing:-.04em}.amount{font:39px Georgia;margin-top:18px;line-height:1.2;letter-spacing:-.045em}
+.fine{border-top:1px dashed #ced7d2;margin:16px 0 18px;padding:12px 0 0;color:#495952;font-size:14px}
+#workbar{display:grid;grid-template-columns:1.2fr 1fr .82fr;gap:13px}
+#workbar button{position:relative;padding:12px 4px;font-size:14px;border:1px solid var(--line);border-radius:7px;font-weight:600}
+#workbar button.current{background:#edf6ee;color:#135d54;border-color:#f4e9dc;outline:2px solid #d34031;outline-offset:3px}
+#workbar button.current:after{position:absolute;content:attr(data-number);background:#c62b1f;color:white;width:19px;height:19px;right:1px;top:-14px;border-radius:50%;font:12px/19px var(--m)}
+#workbar button:focus-visible{box-shadow:0 0 0 2px #242a36}
+#workbar button.captured:before{content:'✓ ';color:#00785b}
+#workbar button.captured{opacity:1;color:#347667}
+#hint{margin-top:19px;color:#566967;font-size:13px;line-height:1.4}
+#docs{display:flex;flex-direction:column}
+#rows{display:grid;gap:12px;flex:1}.row{display:flex;gap:13px;align-items:center;padding:10px 12px;border-radius:10px;background:#f3f5f2;min-height:62px}
+.row b{color:#65786b;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;border:1px dashed #a9b7ae;font:12px var(--m);flex:none}.row.live b{color:#fff;background:var(--accent);border-color:transparent}.row label{flex:1;min-width:0}
+.row textarea{display:block;width:100%;resize:vertical;min-height:46px;height:52px;border:none;background:transparent;font-size:14px;padding:4px 2px;line-height:1.42}
+.row span{font-size:14px;color:#61716b}
+#pdf{margin-top:20px}dialog{width:min(94%,570px);border:1px solid var(--line);border-radius:18px;color:var(--ink);padding:26px;max-height:89dvh}dialog::backdrop{background:#15201ebe}.page{position:relative;border:1px solid var(--line);padding:28px 25px;overflow:hidden;margin-top:23px;min-height:330px}
+.page h2{font-family:Georgia;font-size:30px;font-weight:400}.page li{padding-block:14px;overflow-wrap:anywhere;white-space:pre-wrap;border-bottom:1px solid #e3e7e4}.page ol{padding-left:24px}
+.water{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-31deg);font:bold clamp(54px,10vw,107px) var(--m);color:#ad352122;pointer-events:none}
+@media(max-width:950px){.workspace{grid-template-columns:1fr}.headline{display:block}.headline p{margin-top:13px;max-width:56ch}}
+@media(max-width:550px){.headline h1{font-size:38px}.headline p{font-size:14px}.headline{margin-bottom:16px}main{padding:22px 0}.workspace{gap:14px}.sheet{margin:10px;padding:16px}.chrome{padding:11px 15px}#workbar{gap:10px}#workbar button{font-size:12px;padding:10px 3px}.amount{font-size:29px;margin-top:10px}.sheet strong{font-size:15px}.fine{margin-top:11px;padding-top:8px;font-size:13px}.row{min-height:43px;padding:7px 9px}#rows{gap:7px}dialog{padding:14px}.page{padding:20px 16px}.panelTop{margin-bottom:12px}}</style></head>
+<body><div class="wrap">
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 64 64"><g fill="#102b25"><circle cx="13" cy="16" r="11"/><circle cx="51" cy="16" r="11"/><path fill="#fefff9" stroke="#102b25" stroke-width="4" d="M32 9C17 9 5 20 5 38c0 24 54 24 54 0C59 20 47 9 32 9Z"/><ellipse cx="20" cy="32" rx="8" ry="10" transform="rotate(32 20 32)"/><ellipse cx="44" cy="32" rx="8" ry="10" transform="rotate(-32 44 32)"/><circle cx="22" cy="30" r="2.6" fill="white"/><circle cx="42" cy="30" r="2.6" fill="white"/><path d="M26 42c0-3 12-3 12 0l-6 5z"/></g></svg><span>Concept preview for <strong>AutoDoc</strong> <span class="byline">· Built by <b>PerryZ</b></span></span></div>
+<button id="reset" class="reset"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2 5M4 4v8h8"/></svg>Reset</button></header>
+<main><div class="headline"><section><div class="kicker">04 / Process capture</div><h1>Three clicks. <em>One guide.</em></h1></section><p>Follow the red frame in a sample invoice app. Each action becomes an editable step in your procedure.</p></div>
+<div class="workspace"><section class="win"><div class="bar chrome"><span><i class="record"></i> Sample application</span><span class="mono">Invoices</span></div>
+<div class="sheet"><div class="bar"><strong>Invoice workspace</strong><span class="tag" id="status">Ready</span></div>
+<div class="amount" id="amount">$0.00</div><p id="invoice" class="smallnote">No active invoice</p>
+<div class="bar fine"><span>Sample service</span><span>4 × $120.00</span></div>
+<div id="workbar"><button id="create" data-number="1">New Invoice</button><button id="approve" data-number="2">Approve</button><button id="export" data-number="3">Export</button></div>
+<p id="hint" role="status"></p></div></section>
+<section class="box" id="docs"><div class="panelTop"><strong>Invoice approval SOP</strong><span class="tag" id="total"></span></div><div id="rows"></div>
+<button class="action" id="pdf" disabled>Preview PDF export <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></section></div>
+<dialog id="modal"><div class="bar"><strong>PDF preview</strong><button id="close" class="secondary">Close</button></div>
+<div class="page"><span class="water">SAMPLE</span><div class="small">PerryZ / Example procedure</div><h2>Invoice approval</h2><ol id="steps"></ol><p class="smallnote">Illustrative preview · No invoice was issued.</p></div></dialog></main>
+<footer><div><p>Interactive concept preview · Synthetic sample data · Built by PerryZ<span>Independent design study. Not affiliated with AutoDoc.</span></p><a class="back" href="https://zhangperry.github.io/ai-micro-tools/saas-playground/" rel="noopener noreferrer">Explore the complete playground →</a></div>
+<a class="cta" href="https://payhip.com/b/S2DnK" rel="noopener noreferrer"><span>Want the full 3-step embeddable demo + 30s silent 1080p video shipped in 24h (US$295)?</span><b aria-hidden="true">↗</b></a></footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const all=s=>Array.from(document.querySelectorAll(s));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer;
+function cancel(){clearTimeout(timer)}
+function mark(id,key){all('#'+id+' [data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)))}
+function bind(id,handler){all('#'+id+' [data-key]').forEach(b=>b.addEventListener('click',()=>handler(b.dataset.key)))}
+function series(items,step,done,ms=270){cancel();let i=0;const next=()=>{step(items[i],i++);if(i===items.length){done();return}timer=setTimeout(next,reduced?12:ms)};next()}
+function line(area,txt){const n=document.createElement('div');n.textContent=txt;$(area).append(n)}
+function reveal(id){const n=$(id);if(innerWidth<=850&&n.getBoundingClientRect().bottom>innerHeight+2)n.scrollIntoView({behavior:reduced?'instant':'smooth',block:'nearest'})}
+const labels=['New Invoice','Approve','Export'],copy=['Choose New Invoice to create the $480.00 draft.','Check the draft amount and choose Approve.','Select Export to prepare a copy of the approved invoice.'];
+const buttons=all('#workbar button');let step=0;
+function draw(){
+ buttons.forEach((b,i)=>{b.disabled=i!==step;b.classList.toggle('current',i===Math.min(step,2));b.classList.toggle('captured',i<step)});
+ $('amount').textContent=step?'$480.00':'$0.00';$('invoice').textContent=step?'INV-104 · Sample only':'No active invoice';$('status').textContent=['Ready','Draft','Approved','Exported'][step];$('total').textContent=step+' / 3 captured';$('pdf').disabled=step!==3;
+ $('hint').textContent=step===3?'Three steps captured. Edit any line, then preview the PDF.':'Next · '+labels[step];
+}
+buttons.forEach((b,i)=>b.onclick=()=>{if(i!==step)return;const row=$('rows').children[i],area=document.createElement('textarea');
+ area.value=copy[i];area.maxLength=220;area.setAttribute('aria-label','Edit step '+(i+1));row.lastElementChild.replaceWith(area);row.classList.add('live');step++;draw();if(step===3)reveal('docs')});
+$('pdf').onclick=()=>{if(step!==3)return;$('steps').replaceChildren(...all('#rows textarea').map(a=>{const li=document.createElement('li');li.textContent=a.value.trim()||'Step description pending';return li}));$('modal').showModal()};
+$('close').onclick=()=>$('modal').close();
+function init(){step=0;$('modal').close();$('rows').replaceChildren(...labels.map((s,i)=>{const row=document.createElement('div');row.className='row';row.innerHTML='<b>'+(i+1)+'</b><span>Waiting for '+s+'</span>';return row}));draw()}
+$('reset').onclick=()=>{cancel();init()};init();
+</script></body></html>

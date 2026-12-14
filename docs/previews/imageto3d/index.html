@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>From silhouette to mesh · Image to 3D Models concept by PerryZ</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}html{font-family:"Segoe UI",Arial,sans-serif;line-height:1.5;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}body{margin:0}body,main,header,footer,div,article,section{min-width:0}h1,h2,h3,p,pre,figure{margin:0}h1,h2,h3,b,strong{font-weight:650}h1{font-size:clamp(49px,4.6vw,72px);letter-spacing:-.065em;line-height:1.03;text-wrap:balance}h1 em{display:block;color:var(--accent);font:italic 1.03em/1.07 Georgia,serif;letter-spacing:-.06em}h2{font-size:23px;letter-spacing:-.045em;line-height:1.19}p{color:var(--dim);font-size:15px}svg{max-width:100%;vertical-align:middle}button,a,input,select,textarea{font:inherit;color:inherit;touch-action:manipulation}button,select{cursor:pointer}a{text-decoration:none}button{background:none;border:0;padding:0}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:not(:disabled):active{transform:translateY(1px)}[hidden]{display:none!important}
+:root{--m:Consolas,"Courier New",monospace;--rad:20px;--bg:#f5f6f8;--paper:white;--ink:#162234;--dim:#566679;--line:#dce2e8;--accent:#244dda;--on:white;--tint:#eaf1ff;--dark:#142238;--soft:#a0b1ca}
+.wrap{width:min(88%,1240px);margin:0 auto}.flex,.bar,header,footer,.brand,.action,.choice,.steps,.mini,.panelTop,.below{display:flex;align-items:center;gap:12px}.bar,.panelTop,.below,header,footer{justify-content:space-between}
+header{min-height:82px;border-bottom:1px solid var(--line);font-size:14px}.brand{gap:14px}.brand>svg{width:40px;height:40px;flex-shrink:0}.brand>span{color:var(--dim)}.brand strong,.brand b{color:var(--ink)}
+.reset{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 16px;font-weight:600;font-size:13px;white-space:nowrap}.reset svg{width:16px;height:16px}
+main{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:6%;padding:clamp(42px,6.4vh,80px) 0}
+.kicker,.mono,.small,.num,code,.tag,.meta,pre{font-family:var(--m)}.kicker,.small,.tag,.meta{font-weight:600;font-size:11px;letter-spacing:.11em;line-height:1.5;text-transform:uppercase}
+.kicker{display:flex;gap:10px;align-items:center;color:var(--accent);margin-bottom:18px}.kicker:before{content:"";width:26px;height:2px;background:currentColor}.small,.meta{color:var(--dim)}
+.deck{max-width:42ch;font-size:17px;line-height:1.58;margin-top:17px;text-wrap:pretty}
+.action,.secondary{min-height:49px;border-radius:11px;padding:13px 19px;font-size:15px;font-weight:650;justify-content:center;transition:background .2s,filter .2s;line-height:1.3}
+.action{width:100%;background:var(--accent);color:var(--on);margin-top:20px}.action svg{width:18px;height:18px;flex:none}.action:not(:disabled):hover,.cta:hover{filter:brightness(1.12)}
+.secondary{border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:40px;padding:10px 15px;font-size:13px}.secondary:hover,.reset:hover{border-color:var(--accent)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:26px;box-shadow:0 22px 45px -34px #07132b38}
+.panelTop{gap:10px;margin-bottom:21px}.panelTop strong{font-size:17px;letter-spacing:-.02em}.tag{color:var(--accent);background:var(--tint);border-radius:99px;padding:5px 10px;font-size:10px;white-space:nowrap}
+.controls{margin-top:27px}.choice{margin-top:10px;gap:6px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.choice button{flex:1;min-width:0;padding:10px 6px;border-radius:8px;font-size:14px;font-weight:590;line-height:1.4;transition:background .18s}
+.choice button:hover{background:var(--tint)}.choice button[aria-pressed=true]{background:var(--tint);color:var(--accent);box-shadow:0 1px 3px #14183413}
+.mini{margin-top:13px;color:var(--dim);font-size:13px;gap:8px}.mini:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.steps{gap:16px;flex-wrap:wrap;margin-top:22px}.steps span{font:12px var(--m);color:var(--dim)}.steps .done{color:var(--accent);font-weight:bold}
+.log{font:13px/1.55 var(--m);overflow-wrap:anywhere}.log div{padding:5px 0;animation:come .22s ease}.log div:before{content:"✓";color:var(--accent);margin-right:10px}.log .wait{opacity:.65}.log .wait:before{content:"·"}
+@keyframes come{from{transform:translateY(5px);opacity:0}to{transform:translateY(0);opacity:1}}
+.smallnote{font-size:13px;line-height:1.5;color:var(--dim)}
+footer{padding:23px 0 25px;border-top:1px solid var(--line);flex-wrap:wrap;gap:18px}
+footer p{font-size:13px;line-height:1.7}footer p span{display:block;font-size:12px}
+.cta{display:flex;align-items:center;gap:23px;justify-content:space-between;background:var(--accent);color:var(--on);max-width:435px;padding:14px 19px;border-radius:13px;line-height:1.38;font-size:15px;font-weight:610}
+.cta b{font-size:25px;font-weight:400}.back{display:inline-block;color:var(--accent);font-size:14px;font-weight:620;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:22px}.flow div{border-top:3px solid var(--line);padding-top:10px;line-height:1.4;font-size:13px;color:var(--dim)}.flow .active{border-color:var(--accent);color:var(--ink)}.flow b{display:block;font:12px var(--m);color:var(--accent)}
+@media(min-width:1550px){main{padding-block:90px}}
+@media(max-width:1050px){.wrap{width:92%}main{gap:3%;grid-template-columns:.85fr 1.15fr}.box{padding:20px}.deck{font-size:16px}.choice button{font-size:13px}footer .cta{max-width:380px}h1{font-size:48px}}
+@media(max-width:850px){main{display:block;padding:30px 0}.wrap{width:min(92%,680px)}.lead{margin:0 0 23px}.deck{max-width:64ch}.controls{margin-top:20px}.cta,footer .cta{max-width:none;width:100%}header{min-height:68px}.kicker{margin-bottom:12px}h1{font-size:clamp(38px,7.1vw,52px)}h1 em{display:inline}.deck{margin-top:11px}.action{margin-top:15px}footer{flex-direction:column;align-items:stretch;gap:14px}footer .cta{order:-1}.brand{gap:8px}.brand b{white-space:nowrap}}
+@media(max-width:560px){.wrap{width:91%}header{min-height:66px;font-size:12px;gap:8px}.brand{line-height:1.45}.brand>svg{width:31px;height:31px}.brand>span{max-width:210px}.byline{display:block}.reset{padding:9px 12px}.reset svg{width:14px}.deck{font-size:15px;line-height:1.47}main{padding:25px 0}.lead{margin-bottom:17px}.box{padding:16px;border-radius:16px}.kicker{font-size:10px;letter-spacing:.07em}.panelTop{margin-bottom:15px}.panelTop strong{font-size:16px}.choice{gap:3px;padding:3px}.choice button{font-size:13px;padding:10px 3px}.steps{gap:10px}.steps span,.smallnote{font-size:12px}.cta{font-size:14px;gap:12px}.meta,.small{font-size:10px}.flow div{font-size:12px}footer p{font-size:12px}.log{font-size:12px}h2{font-size:21px}.action{min-height:46px}.tag{letter-spacing:.045em;font-size:10px}}
+@media(max-width:375px){.reset svg{display:none}header{font-size:11px}.brand>span{max-width:178px}.choice button{font-size:12px}.box{padding:13px}h1{font-size:36px}.cta{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--bg:#f6f0e7;--paper:#fffcf5;--ink:#352524;--dim:#695856;--accent:#a23920;--on:#fff8e9;--tint:#ffe0c9;--line:#dcd0c4}
+main{grid-template-columns:.84fr 1.16fr;gap:6%}
+h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}
+.objects{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:11px}
+.objects button{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 7px 9px;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}
+.objects button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent);background:#ffeadb}
+.objects svg{width:100%;height:82px}
+.viewport{background:#271f27;border:1px solid #342b31;position:relative;color:#fff8ee;overflow:hidden;border-radius:23px;isolation:isolate;box-shadow:0 25px 42px -26px #59362973}
+.viewport:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e5ddd70a 1px,transparent 1px),linear-gradient(#e5ddd70a 1px,transparent 1px),radial-gradient(ellipse at center,#56444b,transparent 74%);background-size:30px 30px,30px 30px,100% 100%;z-index:-1}
+.viewport .bar{padding:18px 22px}.viewport .small{color:#dbc9c6;font-size:11px}
+#mode,#turn{text-align:center;padding:8px 12px;border-radius:8px;background:#ffffff12;color:white;border:1px solid #ffffff35;font:13px var(--m)}
+canvas{width:100%;height:clamp(270px,41vh,410px);display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.bottom{background:#110b1333;font-size:13px;color:#eee2de}
+#count{color:#ffc7a1;font:13px var(--m)}
+#mode[aria-pressed=true]{color:#ffc197;border-color:#f4a070}
+#tip{font-size:12px}
+@media(max-width:850px){.objects svg{height:58px}.objects button{padding:7px}.controls{margin-top:15px}.flow{margin-top:14px}.viewport .bar{padding:12px 14px}canvas{height:285px}.deck{margin-top:9px}.viewport{border-radius:16px}.bottom{flex-wrap:wrap}.viewport .small{font-size:10px}}
+@media(max-width:480px){canvas{height:225px}.objects svg{height:48px}.objects{margin-top:6px;gap:8px}#tip{font-size:11px}.bottom{gap:6px}#turn,#mode{padding:7px;font-size:12px}#count{font-size:12px}}</style></head>
+<body><div class="wrap">
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 64 64"><g fill="#102b25"><circle cx="13" cy="16" r="11"/><circle cx="51" cy="16" r="11"/><path fill="#fefff9" stroke="#102b25" stroke-width="4" d="M32 9C17 9 5 20 5 38c0 24 54 24 54 0C59 20 47 9 32 9Z"/><ellipse cx="20" cy="32" rx="8" ry="10" transform="rotate(32 20 32)"/><ellipse cx="44" cy="32" rx="8" ry="10" transform="rotate(-32 44 32)"/><circle cx="22" cy="30" r="2.6" fill="white"/><circle cx="42" cy="30" r="2.6" fill="white"/><path d="M26 42c0-3 12-3 12 0l-6 5z"/></g></svg><span>Concept preview for <strong>Image to 3D Models</strong> <span class="byline">· Built by <b>PerryZ</b></span></span></div>
+<button id="reset" class="reset"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2 5M4 4v8h8"/></svg>Reset</button></header>
+<main><section class="lead"><div class="kicker">03 / Form study</div><h1>Start with a shape. <em>Give it a spin.</em></h1><p class="deck">Choose a sketch and explore its preset mesh. No upload or AI generation takes place.</p>
+<p class="mini">Concept demo · Synthetic preview mesh</p><div class="controls"><div class="small">Input sketch</div><div id="objects" class="objects" role="group" aria-label="Input sketch">
+<button data-key="vessel"><svg viewBox="0 0 100 92" aria-hidden="true"><path fill="#d65d37" d="M37 8h26l-3 19 20 23-9 31H29l-9-31 20-23z"/><path fill="#ffb078" d="M37 8h12v19L39 51l3 30H29l-9-31 20-23z"/><path fill="#8c2916" d="M63 8l-3 19 20 23-9 31H55l9-30-10-24V8z"/><ellipse cx="50" cy="8" rx="13" ry="3" fill="#542220"/></svg>Vessel</button>
+<button data-key="ring"><svg viewBox="0 0 100 92" aria-hidden="true"><circle cx="50" cy="46" r="28" fill="none" stroke="#6154a7" stroke-width="22"/><path d="M22 46a28 28 0 0 1 56 0" stroke="#aba0f2" fill="none" stroke-width="22"/><path d="M50 18a28 28 0 0 1 28 28" fill="none" stroke="#8377db" stroke-width="22"/></svg>Ring</button>
+<button data-key="crystal"><svg viewBox="0 0 100 92" aria-hidden="true"><path fill="#1f897b" d="M50 3 80 27 74 64 50 89 21 62 17 26Z"/><path fill="#80cbb7" d="M50 3 45 29 44 66 21 62 17 26Z"/><path fill="#0e5755" d="M80 27 74 64 50 89 60 63 63 27Z"/><path fill="#b0e7d6" d="M50 3 45 29 17 26Z"/></svg>Crystal</button></div>
+<button class="action" id="run">Simulate GLB pipeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<div class="flow" id="phases" aria-live="polite"><div><b>01</b>Segment</div><div><b>02</b>Mesh</div><div><b>03</b>UV map</div></div></div></section>
+<article class="viewport" id="view"><div class="bar"><span class="small" id="label"></span><button id="mode" aria-pressed="false">Wireframe</button></div>
+<canvas id="model" tabindex="0" aria-label="Interactive mesh. Drag or use arrow keys to rotate."></canvas>
+<div class="bar bottom"><span id="count"></span><span id="tip">Drag to rotate</span><button id="turn" aria-label="Rotate 45 degrees">Rotate 45°</button></div></article>
+</main>
+<footer><div><p>Interactive concept preview · Synthetic sample data · Built by PerryZ<span>Independent design study. Not affiliated with Image to 3D Models.</span></p><a class="back" href="https://zhangperry.github.io/ai-micro-tools/saas-playground/" rel="noopener noreferrer">Explore the complete playground →</a></div>
+<a class="cta" href="https://payhip.com/b/S2DnK" rel="noopener noreferrer"><span>Want the full 3-step embeddable demo + 30s silent 1080p video shipped in 24h (US$295)?</span><b aria-hidden="true">↗</b></a></footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const all=s=>Array.from(document.querySelectorAll(s));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer;
+function cancel(){clearTimeout(timer)}
+function mark(id,key){all('#'+id+' [data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)))}
+function bind(id,handler){all('#'+id+' [data-key]').forEach(b=>b.addEventListener('click',()=>handler(b.dataset.key)))}
+function series(items,step,done,ms=270){cancel();let i=0;const next=()=>{step(items[i],i++);if(i===items.length){done();return}timer=setTimeout(next,reduced?12:ms)};next()}
+function line(area,txt){const n=document.createElement('div');n.textContent=txt;$(area).append(n)}
+function reveal(id){const n=$(id);if(innerWidth<=850&&n.getBoundingClientRect().bottom>innerHeight+2)n.scrollIntoView({behavior:reduced?'instant':'smooth',block:'nearest'})}
+const can=$('model'),ctx=can.getContext('2d');
+let shape,faces,spin,tilt,wire,drag,phase='Sketch study';
+const rgb={vessel:[245,132,85],ring:[158,144,245],crystal:[94,204,179]};
+function mesh(key){
+ const loops=[],tris=[];
+ const N=key==='ring'?36:key==='vessel'?18:7;
+ if(key==='ring'){
+  for(let i=0;i<=14;i++){let a=i*Math.PI/7;loops.push([.79+.29*Math.cos(a),.29*Math.sin(a)])}
+ }else if(key==='vessel')loops.push([0,-.97],[.56,-.97],[.77,-.3],[.8,-.07],[.3,.52],[.34,.94],[.26,.94],[.22,.45],[0,.4]);
+ else loops.push([0,-1.14],[.6,-.54],[.73,.54],[0,1.14]);
+ const V=(i,j)=>{let [r,y]=loops[i],u=j*2*Math.PI/N+(key==='crystal'?i*.24:0);let v=[r*Math.cos(u),y,r*Math.sin(u)];return key==='ring'?[v[0],v[2],v[1]]:v};
+ for(let i=0;i<loops.length-1;i++)for(let j=0;j<N;j++){
+  let a=V(i,j),b=V(i+1,j),c=V(i+1,j+1),d=V(i,j+1);
+  if(loops[i+1][0])tris.push([a,b,c]);if(loops[i][0])tris.push([a,c,d]);
+ }
+ return tris
+}
+function paint(){
+ const w=can.clientWidth,h=can.clientHeight;if(!w||!h)return;
+ const d=Math.min(2,devicePixelRatio||1);if(can.width!==Math.round(w*d)||can.height!==Math.round(h*d)){can.width=Math.round(w*d);can.height=Math.round(h*d)}
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+ const scale=Math.min(w*.35,h*.39),a=Math.cos(spin),b=Math.sin(spin),c=Math.cos(tilt),e=Math.sin(tilt);
+ function rot(v){const [x,y,z]=v,t=z*a-x*b;return [x*a+z*b,y*c-t*e,t*c+y*e]}
+ const sh=ctx.createRadialGradient(w/2,h*.91,0,w/2,h*.91,scale*.87);sh.addColorStop(0,'#120b13ac');sh.addColorStop(1,'#100e1400');ctx.save();ctx.translate(0,h*.91);ctx.scale(1,.16);ctx.translate(0,-h*.91);ctx.fillStyle=sh;ctx.fillRect(0,0,w,h*2);ctx.restore();
+ const pieces=faces.map(f=>f.map(rot)).sort((p,q)=>(p[0][2]+p[1][2]+p[2][2])-(q[0][2]+q[1][2]+q[2][2]));
+ for(const f of pieces){
+  const [p,q,r]=f,u=q.map((x,i)=>x-p[i]),v=r.map((x,i)=>x-p[i]);
+  const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],norm=Math.hypot(...n)||1;
+  if(n[2]<0)n.forEach((x,i)=>n[i]=-x);
+  const light=.43+.72*Math.max(0,(-.47*n[0]+.69*n[1]+.57*n[2])/norm);
+  let col=rgb[shape].map(x=>Math.min(255,Math.round(x*light+Math.max(0,light-1)*96)));
+  ctx.beginPath();f.forEach(([x,y,z],i)=>{const k=scale*4.8/(4.8-z);ctx[i?'lineTo':'moveTo'](w/2+x*k,h*.5-y*k)});ctx.closePath();
+  ctx.fillStyle=wire?'#312937':'rgb('+col.join(',')+')';ctx.fill();ctx.lineWidth=wire?.91:.62;ctx.strokeStyle=wire?'#f6e3c8':ctx.fillStyle;ctx.stroke();
+ }
+ can.dataset.yaw=spin.toFixed(4);can.dataset.pitch=tilt.toFixed(4)
+}
+function show(){ $('label').textContent=shape+' / '+phase;$('count').textContent=faces.length.toLocaleString('en-US')+' triangles';$('mode').textContent=wire?'Shaded':'Wireframe';$('mode').setAttribute('aria-pressed',wire);paint()}
+function choose(k){cancel();shape=k;faces=mesh(k);spin=k==='ring'?.59:.42;tilt=.28;wire=false;phase='Sketch study';drag=null;mark('objects',k);$('run').disabled=false;all('#phases div').forEach(el=>el.classList.remove('active'));show()}
+bind('objects',choose);
+$('run').onclick=()=>{choose(shape);$('run').disabled=true;reveal('view');series(['Segmenting','Meshing','Unwrapping','Mesh ready'],(s,i)=>{phase=s;spin+=.28;if(i<3)all('#phases div')[i].classList.add('active');show()},()=>{$('run').disabled=false},280)};
+$('mode').onclick=()=>{wire=!wire;show()};$('turn').onclick=()=>{spin+=Math.PI/4;paint()};
+can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+can.onpointermove=e=>{if(!drag)return;spin+=(e.clientX-drag[0])*.014;tilt+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];paint()};
+can.onlostpointercapture=can.onpointercancel=can.onpointerup=()=>{drag=null};
+can.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();spin+=e.key==='ArrowRight'?.24:e.key==='ArrowLeft'?-.24:0;tilt+=e.key==='ArrowDown'?.24:e.key==='ArrowUp'?-.24:0;paint()};
+new ResizeObserver(()=>{if(faces)paint()}).observe(can);
+function init(){choose('vessel')}
+$('reset').onclick=()=>{cancel();init()};init();
+</script></body></html>

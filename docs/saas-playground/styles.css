@@ -42,7 +42,7 @@ li svg{width:15px}
 .bar{height:68px;padding:0 28px;gap:11px;letter-spacing:-.02em;border-bottom:1px solid #e6eae4}
 .appmark{display:flex;gap:2px;align-items:center;transform:rotate(28deg);width:24px}
 .appmark i{width:5px;background:#177655;height:19px;border-radius:4px}.appmark i:nth-child(2){height:26px}.appmark i:first-child{height:13px}
-.stepno{margin-left:auto;letter-spacing:.03em;color:#5b7265}
+.stepno{margin-left:auto;white-space:nowrap;letter-spacing:.03em;color:#5b7265}
 #reset{width:33px;height:33px;display:grid;place-items:center;background:#f1f5ee;border-radius:50%;margin-left:4px}
 #reset:hover{background:#ddebd8}#reset svg{width:17px}
 .panel{display:flex;flex-direction:column;padding:24px 28px 29px;min-height:382px;animation:rise .36s ease-out}

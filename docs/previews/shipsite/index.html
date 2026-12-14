@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Template to preview · ShipSite concept by PerryZ</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}html{font-family:"Segoe UI",Arial,sans-serif;line-height:1.5;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}body{margin:0}body,main,header,footer,div,article,section{min-width:0}h1,h2,h3,p,pre,figure{margin:0}h1,h2,h3,b,strong{font-weight:650}h1{font-size:clamp(49px,4.6vw,72px);letter-spacing:-.065em;line-height:1.03;text-wrap:balance}h1 em{display:block;color:var(--accent);font:italic 1.03em/1.07 Georgia,serif;letter-spacing:-.06em}h2{font-size:23px;letter-spacing:-.045em;line-height:1.19}p{color:var(--dim);font-size:15px}svg{max-width:100%;vertical-align:middle}button,a,input,select,textarea{font:inherit;color:inherit;touch-action:manipulation}button,select{cursor:pointer}a{text-decoration:none}button{background:none;border:0;padding:0}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:not(:disabled):active{transform:translateY(1px)}[hidden]{display:none!important}
+:root{--m:Consolas,"Courier New",monospace;--rad:20px;--bg:#f5f6f8;--paper:white;--ink:#162234;--dim:#566679;--line:#dce2e8;--accent:#244dda;--on:white;--tint:#eaf1ff;--dark:#142238;--soft:#a0b1ca}
+.wrap{width:min(88%,1240px);margin:0 auto}.flex,.bar,header,footer,.brand,.action,.choice,.steps,.mini,.panelTop,.below{display:flex;align-items:center;gap:12px}.bar,.panelTop,.below,header,footer{justify-content:space-between}
+header{min-height:82px;border-bottom:1px solid var(--line);font-size:14px}.brand{gap:14px}.brand>svg{width:40px;height:40px;flex-shrink:0}.brand>span{color:var(--dim)}.brand strong,.brand b{color:var(--ink)}
+.reset{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 16px;font-weight:600;font-size:13px;white-space:nowrap}.reset svg{width:16px;height:16px}
+main{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:6%;padding:clamp(42px,6.4vh,80px) 0}
+.kicker,.mono,.small,.num,code,.tag,.meta,pre{font-family:var(--m)}.kicker,.small,.tag,.meta{font-weight:600;font-size:11px;letter-spacing:.11em;line-height:1.5;text-transform:uppercase}
+.kicker{display:flex;gap:10px;align-items:center;color:var(--accent);margin-bottom:18px}.kicker:before{content:"";width:26px;height:2px;background:currentColor}.small,.meta{color:var(--dim)}
+.deck{max-width:42ch;font-size:17px;line-height:1.58;margin-top:17px;text-wrap:pretty}
+.action,.secondary{min-height:49px;border-radius:11px;padding:13px 19px;font-size:15px;font-weight:650;justify-content:center;transition:background .2s,filter .2s;line-height:1.3}
+.action{width:100%;background:var(--accent);color:var(--on);margin-top:20px}.action svg{width:18px;height:18px;flex:none}.action:not(:disabled):hover,.cta:hover{filter:brightness(1.12)}
+.secondary{border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:40px;padding:10px 15px;font-size:13px}.secondary:hover,.reset:hover{border-color:var(--accent)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:26px;box-shadow:0 22px 45px -34px #07132b38}
+.panelTop{gap:10px;margin-bottom:21px}.panelTop strong{font-size:17px;letter-spacing:-.02em}.tag{color:var(--accent);background:var(--tint);border-radius:99px;padding:5px 10px;font-size:10px;white-space:nowrap}
+.controls{margin-top:27px}.choice{margin-top:10px;gap:6px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.choice button{flex:1;min-width:0;padding:10px 6px;border-radius:8px;font-size:14px;font-weight:590;line-height:1.4;transition:background .18s}
+.choice button:hover{background:var(--tint)}.choice button[aria-pressed=true]{background:var(--tint);color:var(--accent);box-shadow:0 1px 3px #14183413}
+.mini{margin-top:13px;color:var(--dim);font-size:13px;gap:8px}.mini:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.steps{gap:16px;flex-wrap:wrap;margin-top:22px}.steps span{font:12px var(--m);color:var(--dim)}.steps .done{color:var(--accent);font-weight:bold}
+.log{font:13px/1.55 var(--m);overflow-wrap:anywhere}.log div{padding:5px 0;animation:come .22s ease}.log div:before{content:"✓";color:var(--accent);margin-right:10px}.log .wait{opacity:.65}.log .wait:before{content:"·"}
+@keyframes come{from{transform:translateY(5px);opacity:0}to{transform:translateY(0);opacity:1}}
+.smallnote{font-size:13px;line-height:1.5;color:var(--dim)}
+footer{padding:23px 0 25px;border-top:1px solid var(--line);flex-wrap:wrap;gap:18px}
+footer p{font-size:13px;line-height:1.7}footer p span{display:block;font-size:12px}
+.cta{display:flex;align-items:center;gap:23px;justify-content:space-between;background:var(--accent);color:var(--on);max-width:435px;padding:14px 19px;border-radius:13px;line-height:1.38;font-size:15px;font-weight:610}
+.cta b{font-size:25px;font-weight:400}.back{display:inline-block;color:var(--accent);font-size:14px;font-weight:620;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:22px}.flow div{border-top:3px solid var(--line);padding-top:10px;line-height:1.4;font-size:13px;color:var(--dim)}.flow .active{border-color:var(--accent);color:var(--ink)}.flow b{display:block;font:12px var(--m);color:var(--accent)}
+@media(min-width:1550px){main{padding-block:90px}}
+@media(max-width:1050px){.wrap{width:92%}main{gap:3%;grid-template-columns:.85fr 1.15fr}.box{padding:20px}.deck{font-size:16px}.choice button{font-size:13px}footer .cta{max-width:380px}h1{font-size:48px}}
+@media(max-width:850px){main{display:block;padding:30px 0}.wrap{width:min(92%,680px)}.lead{margin:0 0 23px}.deck{max-width:64ch}.controls{margin-top:20px}.cta,footer .cta{max-width:none;width:100%}header{min-height:68px}.kicker{margin-bottom:12px}h1{font-size:clamp(38px,7.1vw,52px)}h1 em{display:inline}.deck{margin-top:11px}.action{margin-top:15px}footer{flex-direction:column;align-items:stretch;gap:14px}footer .cta{order:-1}.brand{gap:8px}.brand b{white-space:nowrap}}
+@media(max-width:560px){.wrap{width:91%}header{min-height:66px;font-size:12px;gap:8px}.brand{line-height:1.45}.brand>svg{width:31px;height:31px}.brand>span{max-width:210px}.byline{display:block}.reset{padding:9px 12px}.reset svg{width:14px}.deck{font-size:15px;line-height:1.47}main{padding:25px 0}.lead{margin-bottom:17px}.box{padding:16px;border-radius:16px}.kicker{font-size:10px;letter-spacing:.07em}.panelTop{margin-bottom:15px}.panelTop strong{font-size:16px}.choice{gap:3px;padding:3px}.choice button{font-size:13px;padding:10px 3px}.steps{gap:10px}.steps span,.smallnote{font-size:12px}.cta{font-size:14px;gap:12px}.meta,.small{font-size:10px}.flow div{font-size:12px}footer p{font-size:12px}.log{font-size:12px}h2{font-size:21px}.action{min-height:46px}.tag{letter-spacing:.045em;font-size:10px}}
+@media(max-width:375px){.reset svg{display:none}header{font-size:11px}.brand>span{max-width:178px}.choice button{font-size:12px}.box{padding:13px}h1{font-size:36px}.cta{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--ink:#f5f7ff;--line:#313648;--paper:#1b1e2c;--bg:#10121d;--dim:#b2b8cb;--accent:#b9fa81;--on:#192217;--tint:#293832}
+body{background:radial-gradient(ellipse at 75% 32%,#202841,transparent 52%)}
+h1 em{font-family:inherit;letter-spacing:inherit;font-weight:650;font-style:normal}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:10px 0}
+.choices button{background:var(--paper);padding:12px 11px;border:1px solid var(--line);border-radius:12px;color:var(--dim);font-size:14px;line-height:1.25}
+.choices button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#20312d}
+.choices svg{display:block;width:100%;max-height:55px;margin-bottom:9px}
+.studio{padding:0;overflow:hidden;background:#151824;border-color:#454b60}
+.browser{padding:15px 21px;background:#202433;border-bottom:1px solid var(--line);color:var(--dim);font:12px var(--m)}
+.lights{display:flex;gap:5px}.lights i{width:9px;height:9px;border-radius:50%;background:#ff9282}.lights i+i{background:#efbe6d}.lights i:last-child{background:#97dc91}
+.editor{display:grid;grid-template-columns:.87fr 1.3fr;min-height:187px}
+.editor section,.out{padding:21px}
+.editor section+section{border-left:1px solid var(--line)}
+pre{font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;color:#d7cbff;margin-top:11px}
+#tree{color:#dbe1ed}.out{background:#0d1018;border-top:1px solid var(--line);min-height:177px}
+#lines{margin-top:8px}.out .tag{letter-spacing:0}.out .secondary{color:var(--on);background:var(--accent)}.out .secondary:disabled{background:var(--paper);color:var(--dim)}
+#preview{padding:23px;min-height:187px;color:#19202c;background:#f4f3ec}
+#preview h2{font:42px/1 Georgia;letter-spacing:-.045em;margin:12px 0}#preview p{color:#344558}
+#preview .small{color:#3c5075}.fake button:focus-visible{outline-color:#223046}.fake{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.fake button{font-size:13px;border:1px solid #aaaeb0;padding:7px 13px;border-radius:6px}.fake button[aria-pressed=true]{color:#fff;background:#262c46}
+@media(max-width:1000px){.editor section,.out{padding:15px}pre{font-size:12px}}@media(max-width:520px){.choices svg{height:35px}.choices button{padding:8px 4px}.choices{gap:6px}pre{font-size:11px;letter-spacing:-.025em}.editor section{padding:11px 9px}.editor{grid-template-columns:1fr 1.12fr;min-height:150px}.browser{padding:12px}.out{padding:13px}.out .secondary{font-size:12px;min-height:34px;padding:7px 11px}#preview h2{font-size:32px}}</style></head>
+<body><div class="wrap">
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 64 64"><g fill="#102b25"><circle cx="13" cy="16" r="11"/><circle cx="51" cy="16" r="11"/><path fill="#fefff9" stroke="#102b25" stroke-width="4" d="M32 9C17 9 5 20 5 38c0 24 54 24 54 0C59 20 47 9 32 9Z"/><ellipse cx="20" cy="32" rx="8" ry="10" transform="rotate(32 20 32)"/><ellipse cx="44" cy="32" rx="8" ry="10" transform="rotate(-32 44 32)"/><circle cx="22" cy="30" r="2.6" fill="white"/><circle cx="42" cy="30" r="2.6" fill="white"/><path d="M26 42c0-3 12-3 12 0l-6 5z"/></g></svg><span>Concept preview for <strong>ShipSite</strong> <span class="byline">· Built by <b>PerryZ</b></span></span></div>
+<button id="reset" class="reset"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2 5M4 4v8h8"/></svg>Reset</button></header>
+<main><section class="lead"><div class="kicker">01 / Static hosting</div><h1>Pick a layout. <em>Watch it ship.</em></h1><p class="deck">See how an agent could assemble a static site, from the first file to a working preview.</p>
+<div class="controls"><div class="small">Choose a template</div>
+<div id="templates" class="choices" role="group" aria-label="Template">
+<button data-key="docs"><svg viewBox="0 0 96 58" fill="currentColor" aria-hidden="true"><path opacity=".25" d="M2 3h92v52H2z"/><path d="M9 10h20v38H9zM36 12h35v6H36zM36 26h49v3H36zM36 34h40v3H36zM36 42h28v3H36z"/></svg>Docs</button>
+<button data-key="landing"><svg viewBox="0 0 96 58" fill="currentColor" aria-hidden="true"><rect opacity=".25" x="2" y="3" width="92" height="52"/><path d="M9 10h20v4H9zM63 10h22v4H63zM22 22h52v6H22zM32 34h32v3H32zM38 43h20v5H38z"/></svg>Landing</button>
+<button data-key="portfolio"><svg viewBox="0 0 96 58" fill="currentColor" aria-hidden="true"><rect opacity=".25" x="2" y="3" width="92" height="52"/><path d="M9 10h40v6H9zM9 22h22v26H9zM37 22h22v26H37zM65 22h22v26H65z"/></svg>Portfolio</button></div>
+<button class="action" id="build">Run agent build <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><p class="mini">Simulated build. No files are deployed.</p></div></section>
+<article class="box studio" id="studio"><div class="browser bar"><span class="lights"><i></i><i></i><i></i></span><span id="address"></span><span>LOCAL</span></div>
+<section class="editor" id="editor"><section><span class="small">Project files</span><pre id="tree"></pre></section><section><span class="small">shipsite.json</span><pre id="config"></pre></section></section>
+<section id="preview" hidden><div class="small" id="previewType"></div><h2 id="previewName"></h2><p id="previewLead"></p><div class="fake" id="previewParts"></div><p id="snippet" style="font-size:13px;margin-top:12px"></p></section>
+<section class="out"><div class="bar"><span class="tag" id="status"></span><button class="secondary" disabled id="open">Open preview</button></div><div id="lines" class="log" aria-live="polite"></div></section></article></main>
+<footer><div><p>Interactive concept preview · Synthetic sample data · Built by PerryZ<span>Independent design study. Not affiliated with ShipSite.</span></p><a class="back" href="https://zhangperry.github.io/ai-micro-tools/saas-playground/" rel="noopener noreferrer">Explore the complete playground →</a></div>
+<a class="cta" href="https://payhip.com/b/S2DnK" rel="noopener noreferrer"><span>Want the full 3-step embeddable demo + 30s silent 1080p video shipped in 24h (US$295)?</span><b aria-hidden="true">↗</b></a></footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const all=s=>Array.from(document.querySelectorAll(s));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer;
+function cancel(){clearTimeout(timer)}
+function mark(id,key){all('#'+id+' [data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)))}
+function bind(id,handler){all('#'+id+' [data-key]').forEach(b=>b.addEventListener('click',()=>handler(b.dataset.key)))}
+function series(items,step,done,ms=270){cancel();let i=0;const next=()=>{step(items[i],i++);if(i===items.length){done();return}timer=setTimeout(next,reduced?12:ms)};next()}
+function line(area,txt){const n=document.createElement('div');n.textContent=txt;$(area).append(n)}
+function reveal(id){const n=$(id);if(innerWidth<=850&&n.getBoundingClientRect().bottom>innerHeight+2)n.scrollIntoView({behavior:reduced?'instant':'smooth',block:'nearest'})}
+const excerpts={docs:['Create your first map with a sample route.','Follow the trail from the station to the lake.','Version 1.2 adds route labels.'],landing:['Bring open notes into one place.','Group updates by owner and due date.','Compare individual and shared workspaces.'],portfolio:['01 / Ceramic studies in clay and stone.','02 / Light and form in a reading room.','03 / Explorations in print and paper.']};const templates={
+ docs:['guide.html','docs.css','The Atlas guide','Everything you need for your first map.','Quick start|Routes|Changelog','#e3edff'],
+ landing:['features.html','landing.css','Less busywork.','Bring your project notes into one shared view.','Overview|Features|Pricing','#eaf5ce'],
+ portfolio:['work.html','gallery.css','Selected work','A collection of objects, spaces and studies.','Objects|Spaces|Studies','#ffe2d4']
+};
+let key;
+function choose(k){cancel();key=k;mark('templates',k);const t=templates[k];$('editor').hidden=false;$('preview').hidden=true;$('address').textContent=k+'.example /';$('tree').textContent=k+'/\n├ index.html\n├ '+t[0]+'\n└ '+t[1];$('config').textContent=JSON.stringify({cleanUrls:true,redirects:[{from:'/start',to:'/'+t[0].split('.')[0]}]},null,1);$('status').textContent='Ready to build';$('lines').innerHTML='<div class="wait">Sample project ready</div>';$('build').disabled=false;$('open').disabled=true;$('open').textContent='Open preview'}
+$('build').onclick=()=>{choose(key);$('build').disabled=true;$('status').textContent='Building';$('lines').replaceChildren();reveal('studio');series(['Stage '+key+' files','Bundle HTML and CSS','Simulate edge deployment','Preview ready locally'],t=>line('lines',t),()=>{$('open').disabled=false;$('status').textContent='Preview ready';$('build').disabled=false})};
+$('open').onclick=()=>{const t=templates[key],v=$('preview').hidden;$('editor').hidden=v;$('preview').hidden=!v;$('preview').style.background=t[5];$('previewType').textContent='Sample / '+key;$('previewName').textContent=t[2];$('previewLead').textContent=t[3];$('previewParts').replaceChildren(...t[4].split('|').map((x,i)=>{const e=document.createElement('button');e.textContent=x;e.setAttribute('aria-pressed',i===0);e.onclick=()=>{all('#previewParts button').forEach(b=>b.setAttribute('aria-pressed',e===b));$('snippet').textContent=excerpts[key][i]};return e}));$('snippet').textContent=excerpts[key][0];$('open').textContent=v?'View files':'Open preview';reveal('studio')};
+bind('templates',choose);function init(){choose('docs')}
+$('reset').onclick=()=>{cancel();init()};init();
+</script></body></html>
