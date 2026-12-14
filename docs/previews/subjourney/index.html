@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fanX5N6oh40+pTm3Y/+YjCv099VvZMxxG4yNydzR4yg='; style-src 'unsafe-inline'; img-src data:; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,"><title>Subjourney · Interactive concept by PerryZ</title>
+<style>*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);color:var(--ink);font:16px/1.5 'Segoe UI',Arial,sans-serif;-webkit-text-size-adjust:100%;scroll-padding:86px 0 44px}
+:root{--mono:Consolas,'Courier New',monospace;--ser:Georgia,serif;--line:color-mix(in srgb,var(--ink) 15%,var(--paper));--tint:color-mix(in srgb,var(--accent) 10%,var(--paper));--r:18px}
+body,h1,h2,h3,p,figure,ol,ul,pre{margin:0}body{padding-bottom:38px}
+button,a{color:inherit;font:inherit;cursor:pointer;transition:filter .16s,box-shadow .16s;max-width:100%;text-underline-offset:4px}
+button{border:0;background:none;padding:0;text-align:inherit}
+button:hover,a:hover{filter:brightness(.92);text-decoration:underline}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{line-height:1.06;letter-spacing:-.052em}
+h1{font-size:clamp(40px,4.4vw,70px);text-wrap:balance}
+h2{font-size:clamp(23px,2.1vw,36px)}h3{font-size:19px;letter-spacing:-.023em;line-height:1.25}
+p{color:var(--muted)}small,.fine{font-size:13px;color:var(--muted)}
+i{font-style:normal}svg{display:block;max-width:100%;height:auto}
+pre,.mono{font:14px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.wrap{width:min(1130px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 96%,transparent);border-bottom:1px solid var(--line)}
+header .wrap,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{flex-wrap:nowrap;padding:12px 0}
+.mark{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.36}
+.mark svg{width:34px;flex:none}
+#reset,.ghost{border-radius:99px;border:1px solid var(--line);padding:8px 15px;font-size:13px;font-weight:600;background:var(--paper);color:var(--ink)}
+#reset{white-space:nowrap;flex:none}
+.notice{font:11px var(--mono);letter-spacing:.18em;text-align:center;background:var(--ink);color:var(--bg);position:fixed;inset:auto 0 0;padding:8px;z-index:9}
+main{padding:clamp(20px,3.6vw,60px) 0 32px}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:14px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.buy,.go,.visit{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--accent);color:var(--on);border-radius:calc(var(--r)*.6);font-weight:650;line-height:1.4;text-decoration:none;text-align:center;padding:13px 20px}
+.go{font-size:16px;min-height:46px}
+.go:after{content:"→";font-size:19px}
+.visit{font-size:14px;gap:6px}
+.brand{font:700 13px var(--mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.trail{padding:0;display:flex;flex-wrap:wrap;gap:9px 16px;font-size:13px}
+.trail li{list-style:none;display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted)}
+.trail li:before{content:attr(data-num);display:grid;place-items:center;border:1px solid var(--line);width:22px;height:22px;border-radius:50%;font:12px var(--mono)}
+.trail .now,.trail .ok{color:var(--ink);font-weight:600}
+.trail .now:before,.trail .ok:before{background:var(--accent);color:var(--on)}
+.trail .ok:before{content:'✓'}
+.stack{display:flex;flex-direction:column;align-items:stretch;gap:17px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.split{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(24px,5vw,75px);align-items:center}
+.card{background:var(--paper);padding:clamp(16px,2vw,30px);border-radius:var(--r);border:1px solid var(--line)}
+.inset{background:var(--tint);border-radius:calc(var(--r)*.7);padding:15px}
+.tag{display:inline-block;padding:5px 9px;font:600 12px var(--mono);background:var(--tint);color:var(--accent);border-radius:80px;white-space:nowrap}
+.ac{color:var(--accent)}.spread{margin-top:22px}.rule{border-top:1px solid var(--line);padding-top:16px}
+.toast{color:var(--ink);padding:11px 14px;border-left:3px solid var(--accent);background:var(--tint);font-weight:550;font-size:14px}
+.big{font-size:clamp(30px,3vw,46px);line-height:1.1;letter-spacing:-.05em;font-weight:650}
+.top{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.new{animation:appear .29s ease-out both}
+@keyframes appear{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.split,.grid{grid-template-columns:1fr}.split{gap:22px}.stack{gap:14px}h1{font-size:clamp(37px,7vw,50px)}.brand{font-size:12px}.top{margin-bottom:18px}.trail{gap:8px 12px}.trail li{font-size:12px}}
+@media(max-width:600px){header .wrap{gap:8px;padding:8px 0}.mark{font-size:11px;gap:6px}.mark svg{width:26px}#reset{padding:9px 11px;font-size:12px}.wrap{width:92%}.card{padding:15px}.inset{padding:12px}body{font-size:15px}.links,footer{flex-direction:column-reverse;align-items:stretch;text-align:center}.visit,.go{width:100%;font-size:15px;padding:12px}.buy{padding:13px 9px}.trail{gap:6px 9px}.top{gap:13px}main{padding-bottom:22px}pre,.mono{font-size:12px}.row{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+:root{--bg:#f3f3ff;--ink:#1c2056;--paper:#fff;--muted:#555983;--accent:#453bc4;--on:#fff;--r:18px}
+
+.walk{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px}
+.mock{background:#fff;border:1px solid #c7c9ed;border-radius:17px;box-shadow:0 17px 30px #21155f14}
+.chrome{border-bottom:1px solid var(--line);padding:14px}
+.offer{padding:32px;background:linear-gradient(143deg,#dbddff,#f7edff);text-align:center;align-items:center;border-radius:0 0 16px 16px}
+.plan{width:min(305px,100%);position:relative}
+.dead{background:#242348;color:white;border-radius:9px;padding:12px 10px;position:relative;font-weight:600}
+.switch{display:inline-block;width:30px;height:17px;background:#8a8fa0;border-radius:10px;vertical-align:middle;border:3px solid #8a8fa0;background:radial-gradient(circle at 6px center,#fff 5px,#8a8fa0 6px)}
+.pointer{position:absolute;left:55%;top:45%;animation:travel .48s ease-out}
+.ring:after{content:"";position:absolute;border-radius:99px;border:3px solid #ec5851;left:calc(55% - 14px);top:calc(45% - 14px);width:27px;height:27px;animation:tap .25s .48s 2}
+@keyframes travel{from{transform:translate(-80px,-120px)}}@keyframes tap{to{transform:scale(1.6);opacity:.25}}
+@media(max-width:850px){.walk{grid-template-columns:1fr}.offer{padding:19px}}
+@media(min-width:1050px){main{padding-block:28px 16px}.top{margin-bottom:17px;align-items:center}.top .stack{gap:9px}.top h1{font-size:57px}.hero{gap:13px}.hero .card{padding:18px;gap:13px}.walk .stack{gap:14px}}
+</style></head>
+<body><header><div class="wrap"><div class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="white"/><g fill="#152125"><circle cx="10" cy="11" r="6"/><circle cx="30" cy="11" r="6"/><ellipse cx="20" cy="22" rx="16" ry="14"/><ellipse fill="white" cx="20" cy="22" rx="14" ry="12"/><ellipse cx="13" cy="22" rx="4" ry="5"/><ellipse cx="27" cy="22" rx="4" ry="5"/><circle fill="white" cx="14" cy="21" r="1.6"/><circle fill="white" cx="26" cy="21" r="1.6"/><path d="M17 26Q20 24 23 26Q20 32 17 26"/></g></svg><span>Concept preview by PerryZ · Synthetic sample data — not live product data · no login · no backend</span></div><button id="reset">↺ Reset</button></div></header>
+<div class="wrap"><main id="demo" aria-live="polite"></main>
+<footer><small>Independent concept for Subjourney · No affiliation</small><div class="links"><a class="flag" href="https://zhangperry.github.io/ai-micro-tools/saas-playground/" target="_blank" rel="noopener noreferrer">Flagship Demo + 30s Video</a><a class="buy" href="https://payhip.com/b/S2DnK" target="_blank" rel="noopener noreferrer">Book $295 Turnkey Build · 24h</a></div></footer></div>
+<div class="notice">SYNTHETIC SAMPLE DATA</div>
+<template id="s0"><div class="top"><div class="stack"><div class="brand">Subjourney</div><h1>Where did the buyer <span class="ac">stop?</span></h1></div><ol class="trail" aria-label="Demo progress"><li class="now" data-num="1">Run</li><li class="" data-num="2">Play</li><li class="" data-num="3">Report</li></ol></div><div class="walk"><section class="card stack"><div class="brand">Test scenario</div><p>Persona</p><h3>First-time buyer</h3><p>Goal</p><h3>Book a demo</h3>
+
+<button class="go" data-act>Run test</button></section>
+<section class="mock"><div class="chrome bar"><span class="mono">● ● ●</span><small>pricing.example &nbsp; / &nbsp; Scenario preview</small></div><div class="offer stack"><h2>Orbit Studio</h2><div class="row">Monthly <i class="switch"></i> Annual</div><div class="plan stack card"><div class="brand">Team plan</div><div class="big">$29</div><small>per seat, per month</small><div class="dead ">Book a demo</div></div><small>Simulated test surface</small></div></section></div></template>
+<template id="s1"><div class="top"><div class="stack"><div class="brand">Subjourney</div><h1>Where did the buyer <span class="ac">stop?</span></h1></div><ol class="trail" aria-label="Demo progress"><li class="ok" data-num="1">Run</li><li class="now" data-num="2">Play</li><li class="" data-num="3">Report</li></ol></div><div class="walk"><section class="card stack"><div class="brand">Test scenario</div><p>Persona</p><h3>First-time buyer</h3><p>Goal</p><h3>Book a demo</h3><div class="rule"><b>1/5 Pricing</b><div class="row spread"><i style="flex:1;height:6px;background:#5545c3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i></div></div>
+
+<button class="go" data-act>Play session</button></section>
+<section class="mock"><div class="chrome bar"><span class="mono">● ● ●</span><small>pricing.example &nbsp; / &nbsp; Sample browser</small></div><div class="offer stack"><h2>Orbit Studio</h2><div class="row">Monthly <i class="switch"></i> Annual</div><div class="plan stack card"><div class="brand">Team plan</div><div class="big">$29</div><small>per seat, per month</small><div class="dead ">Book a demo</div></div><small>Simulated test surface</small></div></section></div></template>
+<template id="s2"><div class="top"><div class="stack"><div class="brand">Subjourney</div><h1>Where did the buyer <span class="ac">stop?</span></h1></div><ol class="trail" aria-label="Demo progress"><li class="ok" data-num="1">Run</li><li class="ok" data-num="2">Play</li><li class="now" data-num="3">Report</li></ol></div><div class="walk"><section class="card stack"><div class="brand">Test scenario</div><p>Persona</p><h3>First-time buyer</h3><p>Goal</p><h3>Book a demo</h3><div class="rule"><b>1/5 Pricing</b><div class="row spread"><i style="flex:1;height:6px;background:#5545c3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i></div></div>
+<div class="toast" style="background:#fff2eb;border-color:#cb503a">Dead button - no response</div>
+<button class="go" data-act>Summarize blockers</button></section>
+<section class="mock"><div class="chrome bar"><span class="mono">● ● ●</span><small>pricing.example &nbsp; / &nbsp; Sample browser</small></div><div class="offer stack"><h2>Orbit Studio</h2><div class="row">Monthly <i class="switch"></i> Annual</div><div class="plan stack card"><div class="brand">Team plan</div><div class="big">$29</div><small>per seat, per month</small><div class="dead ring">Book a demo<svg class="pointer" aria-hidden="true" width="28" viewBox="0 0 26 32"><path d="M2 2L24 17L15 18L20 27L14 30L9 20L2 27Z" stroke="white" stroke-width="2" fill="#181827"/></svg></div></div><small>No navigation · Still on pricing</small></div></section></div></template>
+<template id="s3"><div class="top"><div class="stack"><div class="brand">Subjourney</div><h1>Where did the buyer <span class="ac">stop?</span></h1></div><ol class="trail" aria-label="Demo progress"><li class="ok" data-num="1">Run</li><li class="ok" data-num="2">Play</li><li class="ok" data-num="3">Report</li></ol></div><div class="walk"><section class="card stack"><div class="brand">Test scenario</div><p>Persona</p><h3>First-time buyer</h3><p>Goal</p><h3>Book a demo</h3><div class="rule"><b>1/5 Pricing</b><div class="row spread"><i style="flex:1;height:6px;background:#5545c3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i><i style="flex:1;height:6px;background:#dfdef3;border-radius:8px"></i></div></div>
+<div class="toast" style="background:#fff2eb;border-color:#cb503a">Dead button - no response</div>
+<article data-reveal class="inset stack new"><h3>Top blocker: CTA inert when annual toggle is off</h3><b>2 rage clicks</b><p>Suggested fix · Connect the monthly plan to the same booking form as annual billing.</p></article><a class="visit" href="https://www.subjourney.com/" rel="noopener noreferrer" target="_blank">Run your first test ↗</a></section>
+<section class="mock"><div class="chrome bar"><span class="mono">● ● ●</span><small>pricing.example &nbsp; / &nbsp; Sample browser</small></div><div class="offer stack"><h2>Orbit Studio</h2><div class="row">Monthly <i class="switch"></i> Annual</div><div class="plan stack card"><div class="brand">Team plan</div><div class="big">$29</div><small>per seat, per month</small><div class="dead ring">Book a demo<svg class="pointer" aria-hidden="true" width="28" viewBox="0 0 26 32"><path d="M2 2L24 17L15 18L20 27L14 30L9 20L2 27Z" stroke="white" stroke-width="2" fill="#181827"/></svg></div></div><small>No navigation · Still on pricing</small></div></section></div></template>
+<script>const demo=document.querySelector('#demo'),reset=document.querySelector('#reset');
+let stage=0;
+function show(n){
+ stage=n;demo.dataset.stage=n;demo.replaceChildren(document.querySelector('#s'+n).content.cloneNode(true));
+ if(n===0){window.scrollTo(0,0);return}
+ let target=demo.querySelector('[data-act]')||demo.querySelector('.visit');
+ if(target)target.focus({preventScroll:true});
+ let rect=target.getBoundingClientRect(),topEdge=document.querySelector('header').offsetHeight+16;
+ let bottomEdge=innerHeight-document.querySelector('.notice').offsetHeight-26;
+ let anchor=demo.querySelector('[data-reveal]')||target;
+ let y=scrollY+rect.bottom-bottomEdge;
+ let center=scrollY+Math.min(anchor.getBoundingClientRect().top,rect.top)-topEdge;
+ let position=scrollY;
+ if(y>0||center<scrollY||rect.top<topEdge)position=Math.max(y,Math.min(center,Math.max(0,y)+110));
+ if(y<=0&&rect.top+scrollY>=topEdge)position=0;
+ const trail=demo.querySelector('.trail').getBoundingClientRect();
+ if(position>0&&trail.bottom+scrollY-position>0&&trail.top+scrollY-position<topEdge){
+   const before=trail.top+scrollY-topEdge;
+   position=before>=y?before:trail.bottom+scrollY+3;
+ }
+ window.scrollTo(0,Math.max(0,position));
+}
+reset.onclick=()=>show(0);
+demo.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.matches('[data-act]')){
+  if(stage>=3)return;show(stage+1);
+  const output=demo.querySelector('[data-copy]');
+  if(output){
+   const toast=demo.querySelector('.toast');const copy=output.textContent;
+   try{await navigator.clipboard.writeText(copy);toast.textContent=output.dataset.copy}
+   catch{const range=document.createRange();range.selectNodeContents(output);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);toast.textContent='Text selected. Use the Copy command on your device.'}
+  }
+ }
+});
+show(0);
+</script></body></html>
