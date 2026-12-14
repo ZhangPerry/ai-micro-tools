@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SaaS 3-Step Interactive Playground + 30s Launch Video · US$295 · PerryZ</title>
+<meta name="description" content="Let buyers try one real workflow before they sign up. A branded 3-step no-login demo + silent 30s 1080p 60fps launch video delivered in 24h after scope & asset confirmation (US$295).">
+<link rel="icon" href="panda.svg"><link rel="stylesheet" href="styles.css">
+</head><body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6q0 6-8 10-8-4-8-10V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h5"/></symbol>
+</defs></svg>
+<header><nav class="bound"><a class="brand" href="./index.html" aria-label="PerryZ home"><img src="panda.svg" alt="">PerryZ</a>
+<div class="navmeta">SaaS 24h Sprint <i></i> US$295</div><button class="navlink" id="explain">How the sample works</button><a class="top-cta" href="https://payhip.com/b/S2DnK" target="_blank" rel="noopener">Book US$295 Sprint <span>↗</span></a></nav></header>
+<main class="bound">
+<section class="hero">
+<div class="copy">
+<div class="eyebrow"><span class="pulse"></span> For SaaS founders · US$295 · 24h Turnkey</div>
+<h1>Let buyers try it<br><em>before they sign up.</em></h1>
+<p class="deck">Turn one core workflow into a no-login 3-step interactive demo and a silent 30s 1080p launch video—delivered within 24 hours of written scope &amp; asset confirmation.</p>
+<div class="usecases" aria-label="Example SaaS use cases"><span>Onboarding checklist</span><span>ROI calculator</span><span>Audit score</span><span>API sandbox</span></div>
+<p class="handoff-note"><strong>You send:</strong> 1 feature + 3–10 fictional rows + logo/colors. <strong>You get:</strong> a live 3-step demo + 30s MP4. No backend, no login, no customer data.</p>
+<div class="hero-actions"><a class="primary hero-book" href="https://payhip.com/b/S2DnK" target="_blank" rel="noopener">Book 24h Sprint — US$295 <span>↗</span></a><a class="textbtn" href="#video-preview">Watch 30s silent teaser ↓</a></div>
+<ol id="steps" aria-label="Sample workflow progress">
+<li aria-current="step"><b>1</b><span>Load a CSV</span></li>
+<li><b>2</b><span>Compare rows</span></li>
+<li><b>3</b><span>Export flags</span></li>
+</ol>
+</div>
+<div class="stage">
+<div class="card" id="play">
+<div class="bar"><div class="appmark"><i></i><i></i><i></i></div><b>Sample workflow · Balance check</b><span class="stepno" id="counter">01 / 03</span><button id="reset" aria-label="Start over" title="Start over"><svg><use href="#rotate"/></svg></button></div>
+<section id="one" class="panel">
+<div class="illustration" aria-hidden="true">
+<div class="grid-paper"></div>
+<div class="slip s1"><div class="cap">INVOICES</div><strong>$12,840</strong><i></i><i></i><i></i><i></i></div>
+<div class="slip s2"><div class="cap">PAYMENTS</div><strong>$12,840</strong><i></i><i></i><i></i><i></i></div>
+<div class="equal">=</div>
+</div>
+<div class="loadrow"><div class="fileicon"><svg><use href="#file"/></svg></div><div><b>payments.csv</b><small>8 sample invoices · USD</small></div><button class="textbtn" id="custom">Use my data</button></div>
+<button class="primary" id="load">Load sample data <svg><use href="#arrow"/></svg></button>
+</section>
+<section id="two" class="panel" hidden>
+<div class="caption" id="loaded"></div><h2>What should we flag?</h2>
+<div class="metrics"><div><small>Expected</small><b id="expected"></b></div><div><small>Received</small><b id="received"></b></div></div>
+<label for="tol">Flag differences greater than</label>
+<div class="choice"><select id="tol"><option value="0">$0.00 · Every cent</option><option value="100">$1.00</option><option value="1000">$10.00</option><option value="25000">$250.00</option></select></div>
+<button class="primary" id="compare">Compare rows <svg><use href="#arrow"/></svg></button>
+</section>
+<section id="three" class="panel" hidden>
+<div class="caption">Reconciliation complete</div><div class="titlerow"><h2 id="outTitle"></h2><button class="textbtn" id="back">Edit rule</button></div>
+<div class="table-scroll"><table><thead><tr><th>Invoice</th><th>Due</th><th>Paid</th><th>Delta</th></tr></thead><tbody id="entries"></tbody></table></div>
+<p id="insight"></p>
+<button class="primary" id="save">Export flagged rows <svg><use href="#download"/></svg></button>
+<button class="textbtn" id="bookFile" hidden>Save Excel file with IDs as text</button>
+</section>
+<p id="feedback" role="status" aria-live="polite"></p>
+</div><div class="below"><svg><use href="#shield"/></svg>No login · No uploads · Runs locally</div>
+</div></section>
+<section id="video-preview" class="teaser-section">
+<div class="teaser-head">
+<div><div class="eyebrow">30-second silent launch video</div><h2>Ready for Product Hunt, X &amp; LinkedIn.</h2><p>Every sprint includes a 1920×1080, 60 fps silent MP4 recorded directly from your live 3-step demo with clean English callouts and a .vtt caption track.</p></div>
+</div>
+<div class="video-frame"><video controls muted playsinline preload="metadata" poster="saas_playground_295_cover_1280x853.png"><source src="PerryZ-SaaS-Playground-30s-Demo.mp4" type="video/mp4"><track kind="captions" src="PerryZ-SaaS-Playground-30s-Demo.vtt" srclang="en" label="English" default></video></div>
+</section>
+<section id="sprint">
+<div><div class="eyebrow">US$295 · Fixed-scope 24h Turnkey</div><h2>Ship your live demo <em>tomorrow.</em></h2><p>Checkout delivers your Kickoff Pack immediately (written scope sheet + asset checklist). We confirm scope within 4 business hours; the 24-hour delivery clock starts at the later of written scope approval and verified complete assets (UTC). Static front-end demo only—no backend, login, or live customer data.</p></div>
+<a id="book" class="primary" href="https://payhip.com/b/S2DnK" target="_blank" rel="noopener">Book a 24h Turnkey Sprint (US$295) <span>↗</span></a>
+</section>
+<footer><span>© PerryZ Studio · perryzhang6006@gmail.com</span><span>Original demonstration · Synthetic data · Not a client engagement</span></footer>
+</main>
+<dialog id="pasteBox"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2>Use your own rows</h2>
+<p>Paste three CSV columns, in USD. Use non-sensitive data and one unique ID per invoice. No commas inside numbers.</p>
+<label for="source">CSV · up to 1,000 rows</label><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row"><button class="textbtn" id="choose">Choose CSV file</button><input id="upload" hidden type="file" accept=".csv,text/csv"><button class="textbtn" id="sample">Restore example</button></div><p id="error" role="alert"></p>
+<button class="primary" id="apply">Load these rows <svg><use href="#arrow"/></svg></button></dialog>
+<dialog id="how"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<div class="caption">Sample format</div><h2>One file. Three steps.</h2>
+<p>This Balance check card is an original sample workflow built to demonstrate the 3-step format. Load the sample or your own CSV, pick a threshold, and export flagged rows locally in this tab.</p>
+<p>Amounts use integer cents. A negative delta means short payment; a positive delta means overpayment. Zero uploads, zero login.</p>
+<button class="primary" data-close>Try the sample <svg><use href="#arrow"/></svg></button></dialog>
+<script src="ledger.js"></script><script src="workbook.js"></script><script src="app.js"></script></body></html>
