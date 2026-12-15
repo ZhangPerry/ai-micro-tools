@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Edit a café menu, check prices and save a PowerPoint or print a PDF. Try it in your browser. Ask PerryZ to rebuild one existing menu page for US$39."><title>Editable café menu sample and custom rebuilds · PerryZ</title><style>
+*{box-sizing:border-box;min-width:0}html{--ink:#172e29;--muted:#526762;--accent:#135540;--line:#dce4de;--orange:#ce4c24;color:var(--ink);background:#f5f6f1;font:15px/1.48 "Segoe UI",Arial,sans-serif}
+body,h1,h2,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;background:white;border:1px solid var(--line);border-radius:10px;font-weight:620;font-size:14px;min-height:42px;padding:9px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover{border-color:#719084;background:#eff5f0}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #da732b;outline-offset:3px}
+svg{display:block;flex:none}.wrap{max-width:1360px;padding-inline:clamp(14px,4vw,68px);margin:auto}.row,.bar,header .wrap,.brand,.actions,.toolbar,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar,header .wrap,.toolbar,.meta{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line)}header .wrap{padding-block:14px}.brand{font-size:18px;font-weight:670;letter-spacing:-.045em;gap:9px}.brand i{color:#b4c1bc;font-style:normal;font-weight:400}.brand span{font-weight:500;letter-spacing:-.015em}
+#ppt{background:var(--accent);border-color:var(--accent);color:white}#ppt:hover{background:#0c422f}.quiet{font-size:13px;color:var(--muted)}.plain{background:none;border:none;font-size:13px;padding-inline:8px}
+main{display:grid;grid-template-columns:minmax(320px,.85fr) minmax(400px,1.25fr);gap:clamp(24px,5vw,74px);padding-block:30px;align-items:start}
+.kicker{font:700 11px/1.3 Consolas,monospace;letter-spacing:.14em;color:#27634e}.intro{padding:6px 0 23px}
+h1{font:normal clamp(34px,3vw,48px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:11px 0}p{color:var(--muted);max-width:54ch}h2{font-size:18px;letter-spacing:-.035em}
+.box{border:1px solid var(--line);border-radius:18px;background:white;padding:clamp(15px,2vw,24px)}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#eef2ee;border-radius:10px;padding:4px;margin:16px 0}
+#tabs button{background:none;border:none;color:var(--muted);padding:6px 3px;border-radius:8px;min-height:36px}
+#tabs button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 5px #14322919}
+.fields{display:grid;gap:14px}label{display:block;font-size:12px;font-weight:650;letter-spacing:.012em;color:#486057}
+input{margin-top:4px;padding:10px 11px;width:100%;border:1px solid #d3dfd8;border-radius:8px;background:#fcfdfb;font-size:15px;font-weight:500;color:#142e24}
+input:focus{background:#fff;border-color:#286947;outline-offset:1px}input[aria-invalid=true]{border:2px solid #ba3318}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) minmax(89px,28%);gap:8px 10px}.dish .desc{grid-column:1/-1}
+.dish+.dish{padding-top:13px;border-top:1px solid #e8ede9}.dish .desc input{font-size:14px;padding-block:8px}
+#fit{padding:11px 0 0;margin:16px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--accent)}
+#fit.warn{color:#ad3218}
+#updates{margin-top:15px}.change{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e7ebe7;padding:9px 0;flex-wrap:wrap;font-size:14px;overflow-wrap:anywhere}
+.change strong{font-weight:620}.change s{color:#7b8983}.change b{color:#235844}
+aside{position:sticky;top:12px}.stage{background:#dfe7df;border:1px solid #d8e0d9;border-radius:19px;padding:17px clamp(12px,2.4vw,34px) 15px}
+.toolbar{margin-bottom:15px}.toolbar button{padding:7px 12px;font-size:13px;min-height:35px}.toolbar button[aria-pressed=true]{background:#153b31;color:white}
+.pal{display:flex;gap:10px}.pal button{padding:3px;min-height:30px;border-radius:50%;width:30px;background:transparent;border:1px solid transparent}
+.pal button[aria-pressed=true]{border-color:#163627}.pal span{width:22px;height:22px;display:block;border-radius:50%}
+#paper{width:min(100%,max(435px,calc((100vh - 222px) * .77272727)));aspect-ratio:17 / 22;position:relative;margin:auto;box-shadow:0 9px 26px #16352b21,0 1px 3px #0d302a18}
+#paper canvas{display:block;width:100%;height:100%}
+#hot{position:absolute;inset:0}#hot button{position:absolute;border-radius:3px;min-height:0;min-width:0;opacity:0;padding:0;border:1px solid transparent}
+#hot button:hover,#hot button:focus-visible,#hot button.highlight{opacity:1;background:#eda8421a;border-color:#da702c;outline:none}
+.meta{font-size:12px;color:#425b50;margin-top:14px;gap:5px}.helper{margin-top:14px;font-size:13px}.helper summary{cursor:pointer;font-weight:650}.helper p{margin:10px 0}
+#shortcuts{display:flex;gap:8px}#shortcuts button{border:1px solid #cfdbd2;background:#fff;font-size:12px;min-height:32px;padding:7px 10px;border-radius:8px}
+#shortcuts button:hover{border-color:var(--accent)}#tip{margin:11px 0 0;font-size:13px}
+#message{color:var(--accent);padding-top:9px;font-weight:600;font-size:13px;min-height:1rem}
+@media(max-width:860px){main{grid-template-columns:1fr;gap:17px;padding-block:17px}.stage{padding:14px 17px}aside{position:static;grid-row:1}.intro{padding:2px 0 14px}.kicker{display:none}h1{font-size:32px;margin:0 0 7px}#paper{width:min(100%,425px)}header .wrap{gap:9px}input,.dish .desc input{font-size:16px}}
+@media(max-width:620px){header .wrap{padding-block:10px}.brand{font-size:17px}.actions{display:grid;width:100%;grid-template-columns:auto 1fr 1.5fr;gap:5px}.actions button{font-size:13px;padding-inline:6px;min-height:39px}.stage{padding:11px}.toolbar{gap:6px;margin-bottom:10px}.pal{gap:4px}.meta{margin-top:10px}.meta span:last-child{font-size:11px}.toolbar button{font-size:12px}.quiet{font-size:12px}#paper{width:min(100%,370px)}}
+@media(max-width:360px){.actions svg{display:none}.meta{font-size:11px}.box{padding:13px 10px}.pal button{width:26px}#shortcuts button{font-size:11px}}
+.offer{margin-top:17px;border-left:3px solid var(--accent);background:#e9efe6;padding:13px 16px;font-size:14px;border-radius:0 9px 9px 0;overflow-wrap:anywhere}.offer p{margin:4px 0 8px}.offer a{font-weight:650;color:var(--accent);text-underline-offset:3px}.offer small{display:block;color:#435b50;font-size:12px;margin-top:6px}.offer details{font-size:12px;color:#435b50}.offer summary{cursor:pointer}.actions button{white-space:nowrap}
+@page{size:letter portrait;margin:0}
+@media print{body,html,aside,main.wrap,.stage,#paper{width:8.5in;height:11in;margin:0;padding:0;border:none;border-radius:0;max-width:none;display:block;position:static;box-shadow:none}header,main>section,.toolbar,#hot,.meta,#message,.badge{display:none!important}#paper canvas{width:8.5in;height:11in;display:block}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true"><g fill="#153a30"><circle cx="9" cy="10" r="7"/><circle cx="31" cy="10" r="7"/><ellipse cx="20" cy="22" rx="18" ry="16"/><ellipse cx="20" cy="22" rx="15.5" ry="13.5" fill="#fff"/><ellipse cx="13" cy="21" rx="4.5" ry="6" transform="rotate(23 13 21)"/><ellipse cx="27" cy="21" rx="4.5" ry="6" transform="rotate(-23 27 21)"/><circle fill="#fff" cx="14" cy="20" r="1.4"/><circle fill="#fff" cx="26" cy="20" r="1.4"/><path d="M16 27Q20 24 24 27Q20 34 16 27"/></g></svg>PerryZ <i>/</i> <span>Menu Studio</span></div>
+<div class="actions"><button id="reset" class="plain">Reset</button><button id="print"><svg width="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5Z"/></svg>Print / PDF</button><button id="ppt"><svg width="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v11M5 8l5 5 5-5M2 13v5h16v-5"/></svg>Save PowerPoint</button></div></div></header>
+<main class="wrap">
+<section><div class="intro"><div class="kicker">ONE-PAGE MENU &nbsp; / &nbsp; STUDIO SAMPLE</div><h1>Change a price.<br>Keep the design.</h1><p>Click any line on the menu to edit it. Save a PowerPoint you can change again, or print a copy for the counter.</p><div class="offer"><strong>Have a menu stuck in a PDF or image?</strong><p>I can rebuild one simple page of up to eight items for <b>US$39</b>. You get an editable PowerPoint and a PDF for everyday printing.</p><a href="mailto:perryzhang6006@gmail.com?subject=Menu%20rebuild%20inquiry%20%2F%20PerryZ%20Studio&amp;body=Hello%20PerryZ%2C%0A%0AI%20have%20a%20menu%20with%20___%20items.%20I%20want%20to%20be%20able%20to%20change%20___%20myself.%20Would%20it%20fit%20the%20US%2439%20scope%3F">Ask about your menu ↗</a><small>No prepayment. Email opens in your mail app.</small><details><summary>Scope and email address</summary><p>perryzhang6006@gmail.com</p><p>Tell me the number of items and what you need to change. Please leave out personal information. We’ll confirm the fit before you share a file. Use only material you have permission to share. Complex illustration, font purchases and commercial press preparation are excluded.</p></details></div></div>
+<section class="box" id="editor"><div class="bar"><h2>Edit menu</h2><div id="shortcuts"><button id="try">Try a price change</button></div></div>
+<nav id="tabs" aria-label="Fields"><button data-tab="0">Food</button><button data-tab="1">Drinks</button><button data-tab="2">Details</button></nav>
+<div id="fields" class="fields"></div><div id="fit" role="status"></div></section>
+<section class="box" id="updates" hidden><h2>Changes to check</h2><div id="diff"></div></section>
+<details class="helper"><summary>How does this sample work?</summary><p>This is a fictional café menu rebuilt as editable fields. It does not read uploaded menus. Your changes stay in this tab until you reset or close it. Save a copy before closing.</p><p>PowerPoint keeps the wording and prices editable. The illustration and rules are fixed. Check your fonts after opening the file on another device. For a fixed layout, print to PDF on US Letter paper at 100% with headers and footers off. No bleed is included.</p></details></section>
+<aside><div class="stage"><div class="toolbar"><button id="compare" aria-pressed="false">View original</button><div class="pal" id="pal" aria-label="Color palette"></div></div>
+<div id="paper"><canvas id="art" width="2448" height="3168" aria-label="Editable sample menu"></canvas><div id="hot"></div></div>
+<div class="meta"><span id="tag">Edited menu</span><span>US Letter &nbsp; · &nbsp; 8.5 × 11 in</span></div></div>
+<div id="message" role="status"></div></aside></main>
+<script>/* Standalone single-slide PPTX writer. Input distances and font sizes are CSS pixels. */
+;(function () {
+  'use strict';
+  const enc = new TextEncoder();
+  const mime = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+  const rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const pkg = 'http://schemas.openxmlformats.org/package/2006';
+  const ns = 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="' + rel + '"';
+  const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const crcTable = Uint32Array.from({length: 256}, (_, n) => {
+    for (let j = 0; j < 8; j++) n = (n >>> 1) ^ ((n & 1) ? 0xedb88320 : 0);
+    return n >>> 0;
+  });
+
+  // STORE entries with explicit sizes, UTF-8 names and a fixed DOS date (1980-01-01).
+  function zip(files) {
+    const chunks = [], dir = [];
+    let offset = 0, dirSize = 0;
+    for (const [path, value] of files) {
+      const name = enc.encode(path);
+      const bytes = typeof value === 'string' ? enc.encode(xml + value) : value;
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 255];
+      const local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x0800, true);
+      local.setUint16(12, 33, true);
+      local.setUint32(14, ~crc, true);
+      local.setUint32(18, bytes.length, true);
+      local.setUint32(22, bytes.length, true);
+      local.setUint16(26, name.length, true);
+      const central = new DataView(new ArrayBuffer(46));
+      central.setUint32(0, 0x02014b50, true);
+      central.setUint16(4, 20, true);
+      new Uint8Array(central.buffer, 6, 26).set(new Uint8Array(local.buffer, 4));
+      central.setUint32(42, offset, true);
+      chunks.push(local.buffer, name, bytes);
+      dir.push(central.buffer, name);
+      offset += 30 + name.length + bytes.length;
+      dirSize += 46 + name.length;
+    }
+    if (files.length >= 65535 || offset + dirSize >= 0xffffffff) throw new RangeError('Menu is too large for ZIP32.');
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, dirSize, true);
+    end.setUint32(16, offset, true);
+    return new Blob([...chunks, ...dir, end.buffer], {type: mime});
+  }
+
+  function esc(s) {
+    return String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+      .replace(/[\t\r\n]+/g, ' ').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+  function fill(color) {
+    if (!/^#[0-9a-f]{6}$/i.test(color)) throw new TypeError('Expected #RRGGBB color.');
+    return '<a:solidFill><a:srgbClr val="' + color.slice(1).toUpperCase() + '"/></a:solidFill>';
+  }
+  function px(n) {
+    if (!Number.isFinite(n)) throw new TypeError('Invalid menu dimension.');
+    return Math.round(n * 9525);
+  }
+  function png(url) {
+    const prefix = 'data:image/png;base64,';
+    if (typeof url !== 'string' || !url.startsWith(prefix)) throw new TypeError('Expected PNG data URL.');
+    const raw = atob(url.slice(prefix.length));
+    if (!raw.startsWith('\x89PNG\r\n\x1a\n')) throw new TypeError('Invalid PNG signature.');
+    const data = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) data[i] = raw.charCodeAt(i);
+    return data;
+  }
+  function rels(rows) {
+    return '<Relationships xmlns="' + pkg + '/relationships">' + rows.map(([type, target], i) =>
+      '<Relationship Id="rId' + (i + 1) + '" Type="' + rel + '/' + type + '" Target="' + target + '"/>'
+    ).join('') + '</Relationships>';
+  }
+  function tree(shapes = '') {
+    return '<p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>' + shapes + '</p:spTree>';
+  }
+  function shape(e, id, rid) {
+    const props = '<p:cNvPr id="' + id + '" name="' + esc(e.id ?? ('Object ' + id)) + '"/>';
+    const geom = '<p:spPr><a:xfrm><a:off x="' + px(e.x) + '" y="' + px(e.y) + '"/><a:ext cx="' + px(e.w) + '" cy="' + px(e.h) + '"/></a:xfrm>' +
+      '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></p:spPr>';
+    if (rid) return '<p:pic><p:nvPicPr>' + props + '<p:cNvPicPr/><p:nvPr/></p:nvPicPr>' +
+      '<p:blipFill><a:blip r:embed="rId' + rid + '"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>' + geom + '</p:pic>';
+    if (e.kind !== 'text') throw new TypeError('Unknown menu object.');
+    const size = Math.round(e.size * 75);
+    if (!(size >= 100 && size <= 400000)) throw new RangeError('Invalid font size.');
+    const font = esc(e.font || 'Arial');
+    const align = e.align === 'right' ? 'r' : e.align === 'center' ? 'ctr' : 'l';
+    const style = ' lang="en-US" sz="' + size + '" b="' + (e.bold ? 1 : 0) + '" i="' + (e.italic ? 1 : 0) + '"';
+    const face = fill(e.color) + '<a:latin typeface="' + font + '"/><a:ea typeface="' + font + '"/><a:cs typeface="' + font + '"/>';
+    return '<p:sp><p:nvSpPr>' + props + '<p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>' + geom +
+      '<p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:noAutofit/></a:bodyPr><a:lstStyle/>' +
+      '<a:p><a:pPr algn="' + align + '" marL="0" marR="0" indent="0"><a:lnSpc><a:spcPct val="100000"/></a:lnSpc>' +
+      '<a:spcBef><a:spcPts val="0"/></a:spcBef><a:spcAft><a:spcPts val="0"/></a:spcAft><a:buNone/></a:pPr>' +
+      '<a:r><a:rPr' + style + '>' + face + '</a:rPr><a:t>' + esc(e.text) + '</a:t></a:r>' +
+      '<a:endParaRPr' + style + '>' + face + '</a:endParaRPr></a:p></p:txBody></p:sp>';
+  }
+  function theme() {
+    const colors = {dk1:'000000', lt1:'FFFFFF', dk2:'333333', lt2:'F5F5F5', accent1:'305342', accent2:'AA522D', accent3:'406981',
+      accent4:'AF8432', accent5:'504064', accent6:'818863', hlink:'005B9C', folHlink:'654481'};
+    const swatch = '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>';
+    return '<a:theme ' + ns + ' name="Menu"><a:themeElements><a:clrScheme name="Menu">' +
+      Object.entries(colors).map(([k,v]) => '<a:' + k + '><a:srgbClr val="' + v + '"/></a:' + k + '>').join('') +
+      '</a:clrScheme><a:fontScheme name="Menu"><a:majorFont><a:latin typeface="Georgia"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>' +
+      '<a:minorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme>' +
+      '<a:fmtScheme name="Menu"><a:fillStyleLst>' + swatch.repeat(3) + '</a:fillStyleLst><a:lnStyleLst>' +
+      [6350,12700,19050].map(w => '<a:ln w="' + w + '">' + swatch + '</a:ln>').join('') + '</a:lnStyleLst>' +
+      '<a:effectStyleLst>' + '<a:effectStyle><a:effectLst/></a:effectStyle>'.repeat(3) + '</a:effectStyleLst>' +
+      '<a:bgFillStyleLst>' + swatch.repeat(3) + '</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>';
+  }
+  window.makeMenuPptx = function (layout) {
+    const files = [], media = new Map(), links = [['slideLayout','../slideLayouts/slideLayout1.xml']];
+    const shapes = layout.elements.map((e, i) => {
+      if (e.kind === 'image' && !media.has(e.data)) {
+        const name = 'media/image' + (media.size + 1) + '.png';
+        files.push(['ppt/' + name, png(e.data)]);
+        media.set(e.data, links.push(['image', '../' + name]));
+      }
+      return shape(e, i + 2, e.kind === 'image' ? media.get(e.data) : null);
+    }).join('');
+    const types = {'presentation':'presentation.main', 'slideMasters/slideMaster1':'slideMaster',
+      'slideLayouts/slideLayout1':'slideLayout', 'slides/slide1':'slide', 'theme/theme1':'theme'};
+    files.push(
+      ['[Content_Types].xml', '<Types xmlns="' + pkg + '/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+        Object.entries(types).map(([p,t]) => '<Override PartName="/ppt/' + p + '.xml" ContentType="application/vnd.openxmlformats-officedocument.' +
+          (t === 'theme' ? t : 'presentationml.' + t) + '+xml"/>').join('') + '</Types>'],
+      ['_rels/.rels', rels([['officeDocument','ppt/presentation.xml']])],
+      ['ppt/presentation.xml', '<p:presentation ' + ns + '><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>' +
+        '<p:sldIdLst><p:sldId id="256" r:id="rId2"/></p:sldIdLst><p:sldSz cx="' + px(layout.w) + '" cy="' + px(layout.h) +
+        '" type="custom"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>'],
+      ['ppt/_rels/presentation.xml.rels', rels([['slideMaster','slideMasters/slideMaster1.xml'],['slide','slides/slide1.xml']])],
+      ['ppt/slideMasters/slideMaster1.xml', '<p:sldMaster ' + ns + '><p:cSld>' + tree() + '</p:cSld>' +
+        '<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>' +
+        '<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst></p:sldMaster>'],
+      ['ppt/slideMasters/_rels/slideMaster1.xml.rels', rels([['slideLayout','../slideLayouts/slideLayout1.xml'],['theme','../theme/theme1.xml']])],
+      ['ppt/slideLayouts/slideLayout1.xml', '<p:sldLayout ' + ns + ' type="blank" preserve="1"><p:cSld name="Blank">' + tree() + '</p:cSld></p:sldLayout>'],
+      ['ppt/slideLayouts/_rels/slideLayout1.xml.rels', rels([['slideMaster','../slideMasters/slideMaster1.xml']])],
+      ['ppt/theme/theme1.xml', theme()],
+      ['ppt/slides/slide1.xml', '<p:sld ' + ns + '><p:cSld><p:bg><p:bgPr>' + fill(layout.bg) + '</p:bgPr></p:bg>' + tree(shapes) + '</p:cSld></p:sld>'],
+      ['ppt/slides/_rels/slide1.xml.rels', rels(links)]
+    );
+    return zip(files);
+  };
+})();
+</script>
+<script>'use strict';
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const palettes=[
+ ['Citrus','#fff7e5','#163f34','#bb4325','#f07834','#f3bd46','#699454'],
+ ['Olive','#eff3e6','#183732','#7c4325','#ce6731','#ecbf59','#608663'],
+ ['Dusk','#182e39','#fff4dc','#ffb777','#ed7646','#ffd45d','#70a895']
+];
+const sections=[
+ [['Brioche toast','Whipped ricotta, orange marmalade','12.00'],['Crispy potato hash','Rosemary, sweet onion, soft eggs','15.00'],['Garden omelet','Chives, baby spinach, goat cheese','14.50'],['Almond pancakes','Roasted pears, toasted almonds','13.00']],
+ [['Blood orange spritz','Orange, rosemary, sparkling water','7.00'],['Cortado','Double espresso, steamed milk','4.50'],['Ginger iced tea','Black tea, ginger, lemon','5.00'],['House lemonade','Meyer lemons, mint, cane sugar','5.50']]
+];
+const orig={name:'Clementine',type:'KITCHEN  /  COFFEE',hours:'SAT & SUN     8 AM – 2 PM',food:'Weekend plates',drink:'At the counter',deal:'Coffee on the house',detail:'Order any plate before 10 am and enjoy a filter coffee with it.',bottom:'ALL PRICES IN USD     /     WEEKEND MENU'};
+let labels={name:'Café name',type:'Tagline',hours:'Opening hours',food:'Food heading',drink:'Drinks heading',deal:'Offer title',detail:'Offer details',bottom:'Footer'};
+const lineIds=[],priceKeys=[];
+sections.flat().forEach(([item,desc,price],i)=>{
+ orig['dish'+i]=item;orig['desc'+i]=desc;orig['price'+i]=price;
+ labels['dish'+i]='Item '+(i+1);labels['desc'+i]='Description';labels['price'+i]='Price (USD)';
+ lineIds.push('dish'+i,'price'+i,'desc'+i);priceKeys.push('price'+i)
+});
+let state={...orig},tab=0,palette=0,compare=false,lastLayout;
+const canvas=$('#art'),draw=canvas.getContext('2d'),W=816,H=1056,S=3;
+const tmp=document.createElement('canvas');tmp.width=W*S;tmp.height=H*S;
+const bg=tmp.getContext('2d');
+function backdrop(index){
+ const [_,cream,ink,red,orange,sun,leaf]=palettes[index];const c=bg;
+ c.setTransform(S,0,0,S,0,0);c.clearRect(0,0,W,H);
+ function line(x,y,b,e,t=1,col=ink){c.strokeStyle=col;c.lineWidth=t;c.beginPath();c.moveTo(x,y);c.lineTo(b,e);c.stroke()}
+ function path(s,col){c.fillStyle=col;c.fill(new Path2D(s))}
+ function disc(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ function citrus(x,y,r,ang){
+  c.save();c.translate(x,y);c.rotate(ang);c.scale(r/60,r/60);
+  disc(0,0,60,orange);disc(0,0,54,cream);disc(0,0,50,sun);
+  for(let j=0;j<9;j++){
+   c.rotate(Math.PI*2/9);c.beginPath();c.moveTo(4,1);c.arc(0,0,50,0,.66);c.closePath();c.fillStyle=j%3===0?orange:sun;c.fill();line(0,0,52,0,2.8,cream);
+   if(j%2===0)path('M23 8Q34 7 37 13Q28 16 23 8',cream)
+  }
+  disc(0,0,6,cream);c.restore()
+ }
+ line(48,51,766,51,2.5);line(48,57,766,57,1);
+ path('M675 142C655 96 597 79 533 99C568 151 626 161 675 142Z',leaf);
+ path('M663 145Q616 113 551 104Q620 121 663 150',cream);
+ path('M663 150Q674 80 751 74Q731 139 663 150',index===2?leaf:ink);
+ path('M672 139Q699 103 741 81Q709 103 672 145',cream);
+ path('M646 199Q643 131 687 97L695 101Q657 143 655 200Z',index===2?leaf:ink);
+ disc(622,200,63,orange);disc(596,177,9,sun);
+ for(let i=0;i<14;i++)disc(572+i*2.6,202+Math.sqrt(i)*11,1.4,red);
+ path('M621 146Q594 116 576 145Q600 153 624 147',index===2?ink:'#1a4936');
+ citrus(699,225,62,-.5);
+ line(48,309,766,309,2);line(48,356,766,356,1.35);
+ for(let i=0;i<4;i++)line(48,420+i*64,766,420+i*64,.65);
+ line(48,665,766,665,1.35);line(408,678,408,784,.85);
+ c.fillStyle=red;c.fillRect(48,807,718,138);
+ for(let x=57;x<760;x+=21){
+  disc(x,808,6.5,cream);disc(x,944,6.5,cream);
+ }
+ for(let j=0;j<10;j++){let x=49+j*19;c.fillStyle=j%2?orange:ink;c.fillRect(x,985,19,12)}
+ line(48,1008,766,1008,1.5)
+}
+const backgrounds={};
+const face=obj=>(obj.bold?'bold ':'')+(obj.italic?'italic ':'')+obj.size+'px '+obj.font;
+function compose(data,index){
+ const [pal,cream,ink,red]=palettes[index],elements=[],problems=[],fitted=[];
+ if(!backgrounds[index]){backdrop(index);backgrounds[index]=document.createElement('canvas');let b=backgrounds[index];b.width=tmp.width;b.height=tmp.height;b.getContext('2d').drawImage(tmp,0,0)}
+ const bitmap=backgrounds[index];
+ draw.setTransform(1,0,0,1,0,0);draw.fillStyle=cream;draw.fillRect(0,0,canvas.width,canvas.height);draw.drawImage(bitmap,0,0);draw.scale(S,S);
+ function text(id,x,y,w,h,size,opts={}){
+   let val=String(data[id]).trim();
+   const opt={kind:'text',id,x,y,w,h,size,color:ink,bold:false,italic:false,font:'Arial',align:'left',...opts};
+   if(!val||/[\u0000-\u001f\u007f\uFFFE\uFFFF]/.test(val))problems.push(id);
+   if(priceKeys.includes(id)){
+    if(!/^\d{1,3}(\.\d{1,2})?$/.test(val)){problems.push(id);val='—'}
+    else val='$'+Number(val).toFixed(2);
+   }
+   opt.text=val;draw.font=face(opt);
+   while(draw.measureText(val).width>w*.93&&opt.size>(opts.min||size)){opt.size-=.5;draw.font=face(opt)}
+   if(opt.size!==size)fitted.push(id);
+   if(draw.measureText(val).width>w*.96)problems.push(id);
+   elements.push(opt);draw.save();draw.beginPath();draw.rect(x,y,w,h);draw.clip();
+   draw.fillStyle=opt.color;draw.textBaseline='middle';draw.textAlign=opt.align;
+   draw.fillText(val,x+(opt.align==='center'?w/2:opt.align==='right'?w:0),y+h/2+1);draw.restore()
+ }
+ text('type',48,92,475,27,19,{bold:true,color:red,min:15});
+ text('name',44,126,514,110,90,{font:'Georgia',min:49});
+ text('hours',48,243,500,33,22,{min:16,bold:true});
+ text('food',48,312,718,42,30,{font:'Georgia',italic:true,color:red,min:22});
+ for(let i=0;i<4;i++){let y=360+64*i;text('dish'+i,48,y,575,31,25,{bold:true,min:20});text('price'+i,631,y,135,31,25,{bold:true,align:'right',min:19});text('desc'+i,48,y+30,701,25,18,{min:16})}
+ text('drink',48,616,718,46,30,{font:'Georgia',italic:true,min:22,color:red});
+ for(let i=4;i<8;i++){
+  const x=i%2?428:48,y=i<6?671:732;
+  text('dish'+i,x,y,245,30,22,{min:17,bold:true});
+  text('price'+i,x+248,y,90,30,20,{min:16,bold:true,align:'right'});
+  text('desc'+i,x,y+30,338,24,16,{min:14});
+ }
+ text('deal',66,827,684,54,42,{font:'Georgia',italic:true,min:28,color:cream,align:'center'});
+ text('detail',66,885,684,35,20,{min:16,color:cream,align:'center'});
+ text('bottom',260,972,506,35,16,{min:14,bold:true,align:'right'});
+ return {elements,bitmap,problems,fitted,bg:cream,w:W,h:H}
+}
+
+function fieldLabel(id){
+ return priceKeys.includes(id)?(state['dish'+id.slice(5)]||'Item')+' price':id.startsWith('desc')?'Item '+(Number(id.slice(4))+1)+' description':labels[id]
+}
+function changed(){return Object.keys(orig).filter(k=>orig[k]!==state[k])}
+function render(){
+ lastLayout=compose(compare?orig:state,compare?0:palette);
+ const bad=[...new Set(lastLayout.problems)],errors=bad.length>0;
+ const changes=changed();$('#try').hidden=!['12.00','13.50'].includes(state.price0);
+ $('#fit').textContent=compare?'Viewing the original. Return to your changes to export.':errors?'Review '+bad.map(fieldLabel).join(', ')+'. Shorten long text or fill missing fields. Prices must be 0–999.99.':lastLayout.fitted.length?'Font adjusted to fit. Review the changes below.':'✓ All eight items fit. Prices use two decimal places.';
+ $('#fit').classList.toggle('warn',errors);
+ $('#compare').textContent=compare?'Back to edits':'View original';
+ $('#compare').setAttribute('aria-pressed',compare);
+ $('#tag').textContent=compare?'Original sample':(changes.length+(palette!==0))? 'Edited · '+palettes[palette][0]:'Sample · Citrus';
+ $('#ppt').disabled=$('#print').disabled=errors||compare;
+ $('#message').textContent='';
+ $$('#fields input').forEach(e=>e.setAttribute('aria-invalid',bad.includes(e.name)));
+ $$('#pal button').forEach((e,i)=>e.setAttribute('aria-pressed',i===(compare?0:palette)));
+ $('#hot').replaceChildren();
+ if(!compare)for(let el of lastLayout.elements){
+    const h=document.createElement('button');h.dataset.ref=el.id;
+    h.style.cssText='left:'+100*el.x/W+'%;top:'+100*el.y/H+'%;width:'+100*el.w/W+'%;height:'+100*el.h/H+'%';
+    h.setAttribute('aria-label','Edit '+fieldLabel(el.id));h.title='Edit '+fieldLabel(el.id);
+    if(document.activeElement?.name===el.id||bad.includes(el.id))h.className='highlight';
+    h.onclick=()=>jump(el.id);$('#hot').append(h)
+ }
+ $('#updates').hidden=!changes.length;$('#diff').replaceChildren();
+ for(const k of changes){
+   const row=document.createElement('div'),label=document.createElement('strong'),from=document.createElement('s'),to=document.createElement('b');
+   row.className='change';label.textContent=fieldLabel(k);from.textContent=orig[k];to.textContent=state[k]||'Empty';
+   row.append(label,from,to);$('#diff').append(row)
+ }
+}
+function field(id){
+ const l=document.createElement('label'),i=document.createElement('input');
+ const price=priceKeys.includes(id);l.textContent=labels[id];i.value=state[id];i.name=id;i.autocomplete='off';i.maxLength=price?9:130;
+ if(price)i.inputMode='decimal';
+ i.addEventListener('input',()=>{state[id]=i.value;compare=false;render()});
+ i.addEventListener('focus',()=>{if(compare){compare=false;render()}$$('#hot button').forEach(b=>b.classList.toggle('highlight',b.dataset.ref===id))});
+ i.addEventListener('blur',()=>{$$('[data-ref]').forEach(b=>{if(!lastLayout.problems.includes(b.dataset.ref))b.classList.remove('highlight')})});
+ l.append(i);if(id.startsWith('desc'))l.className='desc';return l
+}
+function form(){
+ const f=$('#fields');f.replaceChildren();$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===tab));
+ if(tab===2)Object.keys(orig).filter(k=>!lineIds.includes(k)).forEach(k=>f.append(field(k)));
+ else for(let j=tab*4;j<tab*4+4;j++){let row=document.createElement('div');row.className='dish';row.append(field('dish'+j),field('price'+j),field('desc'+j));f.append(row)}
+}
+function jump(id){
+ const idx=lineIds.indexOf(id);tab=idx<0?2:idx<12?0:1;form();const i=$('input[name="'+id+'"]');i.focus({preventScroll:true});i.select();
+ if(i.getBoundingClientRect().bottom>innerHeight-25||i.getBoundingClientRect().top<30)i.scrollIntoView({block:'center'})
+}
+function dl(blob,file){
+ let a=document.createElement('a');let url=URL.createObjectURL(blob);a.href=url;a.download=file;document.body.appendChild(a);
+ a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+$('#ppt').onclick=()=>{
+ if(compare||lastLayout.problems.length)return;
+ try{
+   let o=lastLayout;
+   let layout={w:W,h:H,bg:o.bg,elements:[{kind:'image',id:'Citrus artwork and rules',x:0,y:0,w:W,h:H,data:o.bitmap.toDataURL('image/png')},...o.elements]};
+   dl(window.makeMenuPptx(layout),'PerryZ-Menu.pptx');$('#message').textContent='PowerPoint file prepared. Open it to edit the text and prices.'
+ }catch(err){$('#message').textContent='Could not prepare the file. Keep this tab open and try printing instead.';console.error(err)}
+};
+$('#print').onclick=()=>{if(!compare&&!lastLayout.problems.length)window.print()};
+$('#try').onclick=()=>{compare=false;state.price0=state.price0==='13.50'?'12.00':'13.50';tab=0;form();render();jump('price0')};
+$('#compare').onclick=()=>{compare=!compare;render()};
+$('#reset').onclick=()=>{if((changed().length||palette)&&!confirm('Restore the sample menu and discard your changes?'))return;state={...orig};palette=tab=0;compare=false;form();render()};
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>{compare=false;tab=i;form();render()});
+palettes.forEach(([name,cream,ink,red],i)=>{let b=document.createElement('button');b.setAttribute('aria-label',name+' palette');b.title=name;let s=document.createElement('span');s.style.background='linear-gradient(120deg,'+ink+' 50%,'+red+' 50%)';b.append(s);b.onclick=()=>{palette=i;compare=false;render()};$('#pal').append(b)});
+form();render();
+
+</script></body></html>
