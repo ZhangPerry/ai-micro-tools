@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QlXdAlr8h7hML0jJDlJ+f1cUD4+gmtUjW6ZLcf7efqk='; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oQqxD9TRX1+4JKDiPrvb4peK2Z8pz/274q5ybqbbwKE='; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>Free SKU checker for leading zeros and duplicate variants · PerryZ</title>
 <meta name="description" content="Paste up to 20 rows to check duplicate SKUs, missing codes and leading zeros. Compare the rows a first-match rule would hide. No uploads or sign-in.">
@@ -82,7 +82,7 @@ a{color:var(--go);text-underline-offset:4px}
 <div class="intro"><h1>Same code.<br><em>Different sizes?</em></h1><p>See which rows a spreadsheet would hide if you kept only the first item for each SKU. Test a small list without changing the original.</p></div>
 <div class="grid"><article>
 <div class="row spread"><h2><label for="input">Your sample</label></h2><span class="tiny" id="kind">Fictional data</span></div>
-<p class="help">Paste up to 20 rows. Put the SKU first, followed by a description, size or price. Use tabs or commas. Leave out private information.</p>
+<p class="help">Paste up to 20 rows separated into columns by tabs or commas. Label one column SKU or Variant SKU, or put codes first. Omit private data.</p>
 <textarea id="input" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Paste a small SKU list" aria-describedby="state"></textarea>
 <div class="row spread meta"><label><input id="head" type="checkbox" checked>First row has headers</label><span id="count"></span></div>
 <div class="tools"><button class="primary" id="run">Check rows</button><button id="reset">Example</button><button id="clear">Clear</button></div>
@@ -91,6 +91,7 @@ a{color:var(--go);text-underline-offset:4px}
 </article>
 <article id="results"><div class="summary" aria-live="polite"><span class="big" id="score"></span><div><b id="summary"></b><p id="why"></p></div></div>
 <div class="row spread"><h2>Row audit</h2><div id="switch" aria-label="Comparison"><button aria-pressed="true" id="all">All rows</button><button aria-pressed="false" id="sim">Keep first per SKU</button></div></div>
+<p class="help" id="source" hidden></p>
 <div class="table" id="out"><table><thead><tr><th aria-label="Source row">#</th><th>SKU</th><th>Details</th><th>Review</th></tr></thead><tbody id="list"></tbody></table></div>
 <div id="legend"></div>
 </article></div>
@@ -131,6 +132,17 @@ function parse(raw) {
  if(clean.length>20)throw Error('There are more than 20 data rows. Paste a smaller selection.');
  const cols=rows[first?0:clean[0].num-1].length;
  if(clean.some(r=>r.cells.length!==cols))throw Error('The column counts differ. Paste the same columns for every row.');
+ const matches=first?rows[0].flatMap((name,i)=>/^(?:variant[ _-]+)?sku$/i.test(name.trim())?[i]:[]):[];
+ if(matches.length>1)throw Error('Several SKU columns found. Keep one SKU header and rename the others before checking.');
+ const index=matches[0]??0;
+ if(index>0){
+  for(const row of clean){
+   const values=row.cells;
+   row.cells=[values[index],...values.slice(0,index),...values.slice(index+1)];
+  }
+ }
+ clean[0].source=index>0?'Using column '+(index+1)+' for SKUs. Other fields keep their original order.':
+  first&&!matches.length?'No SKU header found. Using the first column as the SKU.':'';
  return clean
 }
 function inspect(rows){
@@ -181,6 +193,8 @@ function draw(){
   tr.append(last);$('list').append(tr)
  }
  $('out').hidden=!data.length;
+ $('source').textContent=data[0]?.source||'';
+ $('source').hidden=!$('source').textContent;
 }
 function check(explicit=false){
  $('state').textContent='';data=[];simulation=false;
