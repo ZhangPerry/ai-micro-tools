@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QlXdAlr8h7hML0jJDlJ+f1cUD4+gmtUjW6ZLcf7efqk='; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Free SKU checker for leading zeros and duplicate variants · PerryZ</title>
+<meta name="description" content="Paste up to 20 rows to check duplicate SKUs, missing codes and leading zeros. Compare the rows a first-match rule would hide. No uploads or sign-in.">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#123d34;--muted:#526b64;--line:#d9e4dc;--paper:#fffefa;--base:#f5f6ef;--go:#006a4d;--coral:#af431e;--mono:Consolas,'Courier New',monospace}
+html{font:16px/1.5 'Segoe UI',Arial,sans-serif;background:var(--base);color:var(--ink)}
+body,h1,h2,p{margin:0}body{padding-bottom:26px}
+main,header,footer{width:min(1190px,92%);margin:auto}
+.row,header,footer,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.spread{justify-content:space-between}
+header{padding-block:22px;border-bottom:1px solid #cedbd2}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.04em;gap:8px}
+.logo span{font-weight:400;color:var(--muted);margin-left:10px;border-left:1px solid #bdc9bf;padding-left:16px}
+.pill{display:inline-flex;gap:8px;align-items:center;color:#375b50;font-weight:600;font-size:13px}.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:#229062}
+.intro{display:grid;grid-template-columns:1.17fr .83fr;align-items:end;gap:28px;padding:38px 0 32px}
+h1{font:normal clamp(44px,4.6vw,70px)/1.04 Georgia,serif;letter-spacing:-.055em;text-wrap:balance}
+h1 em{color:#a34728;font-weight:400}
+.intro p{font-size:18px;line-height:1.55;color:#394f47;max-width:455px}
+.grid{display:grid;grid-template-columns:.82fr 1.18fr;align-items:start;gap:20px}
+article,section{background:var(--paper);border:1px solid var(--line);border-radius:18px}
+article{padding:23px;box-shadow:0 10px 32px #17392f05}
+h2{font-size:21px;line-height:1.15;letter-spacing:-.036em;font-weight:650}
+.help,small,footer{font-size:14px;color:var(--muted)}
+.help{margin:10px 0 14px}
+button,textarea,input{font:inherit;color:inherit}
+button{font-weight:630;cursor:pointer;padding:10px 14px;min-height:42px;font-size:14px;border:1px solid #ccdad2;background:#fff;border-radius:9px}
+button:hover{border-color:var(--go);background:#eff5ed}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e5943b;outline-offset:4px}
+button:disabled{opacity:.5;cursor:default}
+button.primary{color:#fff;background:var(--go);border-color:var(--go)}button.primary:hover{background:#03543d}
+textarea{display:block;resize:vertical;width:100%;min-height:225px;border:1px solid #bdcfc4;background:#f8faf5;font:15px/1.75 var(--mono);tab-size:8;padding:13px 15px;border-radius:11px;color:#142c26;white-space:pre;overflow:auto}
+textarea:focus{outline:2px solid var(--go);outline-offset:2px}
+.meta{margin:11px 0 16px;font-size:13px;font-weight:500;color:#42645b}
+label{display:flex;gap:8px;align-items:center}input[type=checkbox]{height:17px;width:17px;accent-color:var(--go)}
+.tools{gap:9px}.tools .primary{flex:1}
+.tiny{font-size:12px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.summary{background:var(--ink);color:white;border-radius:13px;display:flex;align-items:center;gap:20px;padding:18px 21px;min-height:112px;margin:0 0 17px}
+.big{font:normal 45px/1.05 Georgia,serif;letter-spacing:-.04em;color:#d6f291;white-space:nowrap}
+.summary b{font-size:17px}.summary p{color:#d3e4da;font-size:14px;margin-top:4px}
+.table{overflow:auto;margin-inline:-5px}
+table{width:100%;border-spacing:0;border-collapse:collapse;line-height:1.32;font-size:14px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #e3e9e3;overflow-wrap:anywhere}
+th{white-space:nowrap;font-size:12px;letter-spacing:.04em;color:#476058;font-weight:650}
+td:first-child{color:#627468;width:38px}
+td:nth-child(2){font:600 15px var(--mono);min-width:80px;white-space:pre-wrap}
+td:nth-child(3){white-space:pre-wrap;width:33%}
+td:last-child{width:39%}
+.chip{display:inline-block;margin:2px 3px 2px 0;background:#f8e2d0;color:#893c1b;border-radius:6px;font-size:12px;font-weight:670;padding:5px 7px}
+.blue{color:#2b4a8c;background:#e4ebfa}.green{background:#e3f1e6;color:#205840}
+.hiding{background:#ffefdf}.hiding td:nth-child(3){text-decoration:line-through}
+#switch{background:#eef3ed;display:flex;align-items:center;padding:4px;border-radius:10px;gap:3px}
+#switch button{font-size:13px;padding:6px 11px;min-height:34px;background:none;border:1px solid transparent;color:#4c685e}
+#switch button[aria-pressed=true]{background:#fff;box-shadow:0 2px 4px #203d2815;color:var(--ink)}
+#legend{margin:15px 0 0;font-size:13px;color:#48625a}
+#state{color:#ad401a;font-weight:600;font-size:14px;margin-top:9px}
+#state:empty{display:none}
+#out{margin:15px 0 0}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:13px;color:#3e6055;font-size:14px}
+summary{cursor:pointer;font-weight:650}
+details p{margin-block:11px}
+section{margin-block:22px;padding:19px 23px;display:flex;gap:20px;justify-content:space-between;align-items:center}
+section p{margin-top:5px;color:#4c635b;font-size:14px;max-width:735px}section a{font-weight:bold;white-space:nowrap;flex:none}
+footer{padding:2px 0;font-size:13px}
+a{color:var(--go);text-underline-offset:4px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.intro{grid-template-columns:1fr;gap:16px}.intro p{max-width:710px}article{padding:19px}.intro{padding:27px 0}.summary{min-height:97px}textarea{min-height:186px}.tools .primary{flex:none}}
+@media(max-width:610px){html{font-size:15px}main,header,footer{width:94%}header{padding-block:15px}.intro p{font-size:16px}.intro{padding-block:22px}h1{font-size:40px}
+ .logo{font-size:17px}.logo span{margin-left:0;padding-left:8px}.pill{font-size:11px}article{padding:14px;border-radius:14px}h2{font-size:19px}
+ .summary{gap:10px;padding:15px;align-items:flex-start;flex-direction:column}.summary b{font-size:16px}.big{font-size:36px}td,th{padding:8px 4px}td:nth-child(2){font-size:13px;min-width:53px}td:first-child{width:26px}td:nth-child(3){width:31%}
+ .chip{font-size:11px;padding:4px 5px}.tools{gap:6px}.tools button{padding:9px;font-size:13px}.tools .primary{flex:1}section{align-items:flex-start;flex-direction:column;margin-top:16px;padding:16px}.intro h1{font-size:clamp(33px,9.8vw,45px)}.meta{gap:6px}
+ textarea{font-size:14px;padding:10px;line-height:1.6}.tiny{font-size:11px}#switch button{font-size:12px;padding-inline:8px}}
+</style></head><body>
+<header><div class="row logo"><svg width="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e4f5e9"/><g fill="#123d34"><circle cx="10" cy="10" r="6"/><circle cx="30" cy="10" r="6"/><ellipse cx="20" cy="22" rx="17" ry="15"/><ellipse cx="20" cy="22" rx="14" ry="12" fill="white"/><ellipse cx="13" cy="21" rx="4" ry="5"/><ellipse cx="27" cy="21" rx="4" ry="5"/><circle fill="white" cx="14" cy="20" r="1.5"/><circle fill="white" cx="26" cy="20" r="1.5"/><path d="M16 27Q20 24 24 27Q20 34 16 27"/></g></svg>PerryZ <span>SKU Check</span></div><div class="pill">Runs in your browser</div></header>
+<main>
+<div class="intro"><h1>Same code.<br><em>Different sizes?</em></h1><p>See which rows a spreadsheet would hide if you kept only the first item for each SKU. Test a small list without changing the original.</p></div>
+<div class="grid"><article>
+<div class="row spread"><h2><label for="input">Your sample</label></h2><span class="tiny" id="kind">Fictional data</span></div>
+<p class="help">Paste up to 20 rows. Put the SKU first, followed by a description, size or price. Use tabs or commas. Leave out private information.</p>
+<textarea id="input" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Paste a small SKU list" aria-describedby="state"></textarea>
+<div class="row spread meta"><label><input id="head" type="checkbox" checked>First row has headers</label><span id="count"></span></div>
+<div class="tools"><button class="primary" id="run">Check rows</button><button id="reset">Example</button><button id="clear">Clear</button></div>
+<div role="status" id="state"></div>
+<details><summary>What gets compared?</summary><p>Codes are case sensitive. Surrounding spaces are flagged and ignored for grouping. An exact copy matches every field, including spaces. Different text or a different price under one code deserves a second look.</p><p>Digit strings such as 00127 and 127 stay separate. The checker cannot restore digits that were already lost. Blank codes are never merged. Row numbers include the header if present.</p><p>No files or rows are sent to PerryZ. There is no local saving, tracking or account. Clear your sample before leaving a shared device.</p></details>
+</article>
+<article id="results"><div class="summary" aria-live="polite"><span class="big" id="score"></span><div><b id="summary"></b><p id="why"></p></div></div>
+<div class="row spread"><h2>Row audit</h2><div id="switch" aria-label="Comparison"><button aria-pressed="true" id="all">All rows</button><button aria-pressed="false" id="sim">Keep first per SKU</button></div></div>
+<div class="table" id="out"><table><thead><tr><th aria-label="Source row">#</th><th>SKU</th><th>Details</th><th>Review</th></tr></thead><tbody id="list"></tbody></table></div>
+<div id="legend"></div>
+</article></div>
+<section><div><b>Want to practice on two versions of a spreadsheet?</b><p>The separate SKU Guard personal learning kit includes an offline Excel and CSV checker, a guided exercise and a sample report. Use it to trace a price change across files.</p></div><a href="https://payhip.com/b/gj2Bk" target="_blank" rel="noopener noreferrer">Practice kit · US$7 ↗</a></section>
+</main>
+<footer><span>Free browser exercise by PerryZ</span><span>Inspect flags before changing any record.</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const sample=['SKU,Item,Size','00127,Oat latte,250 ml','00127,Oat latte,500 ml','127,Cocoa,300 ml','00036,Cold brew,300 ml','00036,Cold brew,300 ml','00214,Yogurt,180 g',',Iced tea,350 ml'].join('\n');
+let data=[],simulation=false;
+function parse(raw) {
+ if(!raw.trim())throw Error('Paste a list or load the example.');
+ if(raw.length>24000)throw Error('Use a smaller sample, up to 24,000 characters.');
+ raw=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ const sep=raw.includes('\t')?'\t':',';
+ const rows=[];let field='',cells=[],quoted=false,after=false;
+ for(let i=0;i<=raw.length;i++){
+  let ch=i===raw.length?'\n':raw[i];
+  if(quoted){
+   if(ch!=='"'){field+=ch;continue}
+   if(raw[i+1]==='"'){field+='"';i++;continue}
+   quoted=false;after=true;continue
+  }
+  if(ch===sep||ch==='\n'){
+   if(field.length>600)throw Error('Use at most 600 characters per cell.');
+   cells.push(field);field='';after=false;
+   if(cells.length>12)throw Error('Paste up to 12 columns, starting with the SKU.');
+   if(ch==='\n'){rows.push(cells);cells=[]}
+  }else if(ch==='"'&&field===''&&!after)quoted=true;
+  else if(ch==='"'||after)throw Error('Check the quotation marks. Excel users can paste cells directly.');
+  else field+=ch;
+ }
+ if(quoted)throw Error('A quoted field is still open. Check the closing quote.');
+ const first=$('head').checked?1:0;
+ const clean=rows.map((c,i)=>({num:i+1,cells:c})).slice(first).filter(r=>r.cells.some(s=>s.trim()));
+ if(!clean.length)throw Error('No data rows found. Check the header setting.');
+ if(clean.length>20)throw Error('There are more than 20 data rows. Paste a smaller selection.');
+ const cols=rows[first?0:clean[0].num-1].length;
+ if(clean.some(r=>r.cells.length!==cols))throw Error('The column counts differ. Paste the same columns for every row.');
+ return clean
+}
+function inspect(rows){
+ const seen=new Map,groups=new Map,digits=new Map;
+ for(let r of rows){
+  const key=r.cells[0].trim(),sig=JSON.stringify(r.cells);r.code=key;r.tags=[];
+  if(!key){r.tags.push(['Missing SKU','']);continue}
+  if(r.cells[0]!==key)r.tags.push(['Outer spaces','blue']);
+  if(!groups.has(key))groups.set(key,[]);
+  const g=groups.get(key);r.hidden=g.length>0;r.first=g[0]?.num;g.push(r);
+  if(seen.has(sig)){r.same=seen.get(sig);r.tags.push(['Copy of row '+r.same,''])}else seen.set(sig,r.num);
+  if(/^\d+$/.test(key)){
+   const k=key.replace(/^0+(?=\d)/,'');
+   if(!digits.has(k))digits.set(k,new Set);
+   digits.get(k).add(key);r.numeric=k
+  }
+ }
+ for(const g of groups.values()){
+  const several=new Set(g.map(r=>JSON.stringify(r.cells.slice(1)))).size>1;
+  for(const r of g){
+   if(several){r.tags.push(['Different details','']);r.variant=true}
+   if(r.numeric!==undefined&&digits.get(r.numeric).size>1)r.tags.push(['Check zeros','blue']);
+  }
+ }
+ return rows
+}
+function draw(){
+ $('list').replaceChildren();const lost=data.filter(r=>r.hidden);
+ const unique=lost.filter(r=>!r.same);
+ const flagged=data.filter(r=>r.tags.length);
+ $('all').setAttribute('aria-pressed',!simulation);$('sim').setAttribute('aria-pressed',simulation);
+ $('sim').disabled=$('all').disabled=!data.length;
+ $('count').textContent=data.length?data.length+' / 20 rows':'';
+ $('score').textContent=data.length?(simulation?lost.length:flagged.length)+' / '+data.length:'—';
+ $('summary').textContent=!data.length?'Ready for a list':simulation?'Rows that would disappear':'Rows worth checking';
+ $('why').textContent=!data.length?'Nothing has been sent or saved.':simulation?
+ (unique.length?unique.length+' hidden '+(unique.length===1?'row has':'rows have')+' distinct values.':'No distinct rows would be hidden.') :
+ (unique.length?'Keeping only the first row for each code would hide '+unique.length+' distinct '+(unique.length===1?'record.':'records.'):'A flag is a reason to check, not an instruction to delete.');
+ $('legend').textContent=!data.length?'':simulation?'Crossed-out rows show what the rule would hide. Your input stays intact.':'Try “Keep first per SKU” to see what a code-only comparison could miss.';
+ for(const row of data){
+  const tr=document.createElement('tr');
+  if(simulation&&row.hidden)tr.className='hiding';
+  const fields=[String(row.num),row.cells[0]||'—',row.cells.slice(1).join(' · ')||'—'];
+  for(const s of fields){const td=document.createElement('td');td.textContent=s;tr.append(td)}
+  const last=document.createElement('td'),marks=simulation?(row.hidden?[['Hidden by row '+row.first,''],[row.same?'Exact copy':'Distinct values',row.same?'blue':'']]:[[row.code?'Kept':'Kept · no SKU','green']]):row.tags;
+  if(!marks.length)last.textContent='—';
+  for(const [title,cl] of marks){const span=document.createElement('span');span.className='chip '+cl;span.textContent=title;last.append(span)}
+  tr.append(last);$('list').append(tr)
+ }
+ $('out').hidden=!data.length;
+}
+function check(explicit=false){
+ $('state').textContent='';data=[];simulation=false;
+ try{data=inspect(parse($('input').value))}catch(e){$('state').textContent=e.message}
+ draw();
+ if(explicit&&data.length&&innerWidth<=1000)$('results').scrollIntoView({block:'start'})
+}
+function stale(){
+ data=[];simulation=false;$('kind').textContent=$('input').value?'Your list':'No data';$('state').textContent=$('input').value?'Check rows to update the audit.':'';draw()
+}
+function example(){$('input').value=sample;$('head').checked=true;$('kind').textContent='Fictional data';check()}
+$('head').onchange=stale;$('input').oninput=stale;
+$('all').onclick=()=>{simulation=false;draw()};$('sim').onclick=()=>{simulation=true;draw()};
+$('clear').onclick=()=>{$('input').value='';stale();$('input').focus()};$('reset').onclick=example;
+$('run').onclick=()=>check(true);
+window.addEventListener('pagehide',()=>{$('input').value='';stale()});
+example();
+</script></body></html>
