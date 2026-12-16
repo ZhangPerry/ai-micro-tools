@@ -226,6 +226,20 @@
       text-decoration: none;
     }
     .mini-card p { margin: 6px 0 0; font-size: 0.86rem; color: var(--muted); }
+    #panel-actor .card, #panel-actor .row > * { min-width: 0; }
+    #panel-actor .actor-note, #actorFeedback { margin: 0; font-size: .87rem; color: var(--muted); line-height: 1.52; }
+    #panel-actor #actorNote[data-invalid] { color: #a3291b; }
+    #panel-actor #actorOutput { min-height: 202px; }
+    #panel-actor button:disabled { cursor: default; opacity: .52; }
+    #panel-actor summary { cursor: pointer; font-size: .9rem; color: var(--accent); font-weight: 600; }
+    #panel-actor details > * + * { margin-top: 8px; }
+    #actorEndpoint { display: block; padding: 10px; background: var(--bg); border-radius: 8px; overflow-wrap: anywhere; font-size: .86rem; }
+    #actorFeedback:empty { display: none; }
+    #actorStoreLink { text-align: center; }
+    @media (max-width: 540px) {
+      #panel-actor #actorKindWrap, #panel-actor #actorMaxWrap { flex-basis: 100%; }
+      #panel-actor select { font-family: inherit; }
+    }
   </style>
 </head>
 <body>
@@ -337,28 +351,43 @@
           <div>
             <label for="actorSelect" data-i18n="actorSelectLabel">Select Actor</label>
             <select id="actorSelect">
-              <option value="huanxi12301/ai-feed-cleaner">AI Feed &amp; Web Cleaner (From $1.33 / 1k items)</option>
-              <option value="huanxi12301/github-velocity-radar">GitHub Velocity Radar (From $2.73 / 1k repos)</option>
-              <option value="huanxi12301/llms-txt-sitemap-bundler">llms.txt &amp; Sitemap Bundler (From $1.68 / 1k docs)</option>
+              <option value="huanxi12301/ai-feed-cleaner">AI Feed &amp; Web Cleaner</option>
+              <option value="huanxi12301/github-velocity-radar">GitHub Velocity Radar</option>
+              <option value="huanxi12301/llms-txt-sitemap-bundler">llms.txt &amp; Sitemap Bundler</option>
             </select>
           </div>
-          <div>
-            <label for="actorTarget" data-i18n="actorTargetLabel">Target URL / Slug / Feed</label>
-            <input id="actorTarget" type="text" value="https://docs.apify.com/" />
+          <div class="row">
+            <div id="actorKindWrap">
+              <label for="actorKind" data-i18n="actorKindLabel">Source type</label>
+              <select id="actorKind"></select>
+            </div>
+            <div id="actorMaxWrap">
+              <label for="actorMax" id="actorLimit"></label>
+              <input id="actorMax" type="number" min="1" max="500" step="1" value="25" required />
+            </div>
           </div>
           <div>
-            <label for="actorMax" data-i18n="actorMaxLabel">Max Items</label>
-            <input id="actorMax" type="number" min="1" max="500" value="25" />
+            <label for="actorTarget" id="actorSource"></label>
+            <input id="actorTarget" type="text" autocomplete="off" spellcheck="false" required aria-describedby="actorNote" />
           </div>
+          <div id="actorNote" class="actor-note" role="status"></div>
           <button id="btnBuildActor" class="btn btn-primary" type="button" data-i18n="btnBuildPayload">Generate JSON &amp; Endpoint</button>
+          <p class="actor-note" data-i18n="actorCost">This page only prepares inputs. Running on Apify can incur start and usage charges. Check the current price before running.</p>
         </div>
         <div class="card">
-          <h2 data-i18n="actorOutTitle">Ready-to-Paste Payload &amp; Endpoint</h2>
-          <textarea id="actorOutput" readonly></textarea>
+          <h2 id="actorOutTitle" data-i18n="actorOutTitle">Actor input JSON</h2>
+          <textarea id="actorOutput" aria-labelledby="actorOutTitle" spellcheck="false" readonly></textarea>
           <div class="row">
-            <button id="btnCopyActor" class="btn" type="button" data-i18n="btnCopy">Copy Payload</button>
-            <a id="actorStoreLink" class="btn btn-teal" href="https://apify.com/huanxi12301/ai-feed-cleaner" target="_blank" rel="noopener" data-i18n="openActorBtn">Open in Apify Store</a>
+            <button id="btnCopyActor" class="btn btn-primary" type="button" data-i18n="actorCopy">Copy JSON</button>
+            <a id="actorStoreLink" class="btn btn-teal" href="https://apify.com/huanxi12301/ai-feed-cleaner" target="_blank" rel="noopener noreferrer" data-i18n="openActorBtn">Open in Apify Store</a>
           </div>
+          <details>
+            <summary data-i18n="actorApi">HTTP endpoint for n8n or an API client</summary>
+            <div class="actor-note">POST · application/json</div>
+            <code id="actorEndpoint"></code>
+            <p class="actor-note" data-i18n="actorAuth">Use a Bearer credential in your HTTP client. Never put a token in the URL or the input JSON.</p>
+          </details>
+          <div id="actorFeedback" role="status"></div>
         </div>
       </div>
     </section>
@@ -427,7 +456,7 @@
     <div class="cta-box">
       <div>
         <h3 data-i18n="ctaTitle">Need Scheduled Batch Runs, n8n Automation, or Offline Windows Packs?</h3>
-        <p data-i18n="ctaDesc">Run cloud schedules via Apify Pay-Per-Event (from $1.33/1k items on Business tier) or check our zero-Docker Windows utilities.</p>
+        <p data-i18n="ctaDesc">Check the current rates in Apify Store before starting a paid cloud run. You can also explore our Windows utilities.</p>
       </div>
       <a class="btn btn-teal" href="https://www.fiverr.com/s/YLeB4Da" target="_blank" rel="noopener" data-i18n="ctaBtn">Hire PerryZ (n8n / AI Agents)</a>
     </div>
@@ -526,13 +555,24 @@
         btnDownloadCsv: "Download UTF-8 CSV",
         actorInTitle: "Configure Apify / n8n Actor Payload",
         actorSelectLabel: "Select Actor",
-        actorTargetLabel: "Target URL / Repo Slug",
-        actorMaxLabel: "Max Items",
         btnBuildPayload: "Generate JSON & Endpoint",
-        actorOutTitle: "Ready-to-Paste Payload & Endpoint",
+        actorOutTitle: "Actor input JSON",
+        actorKindLabel: "Source type", actorCopy: "Copy JSON",
+        actorApi: "HTTP endpoint for n8n or an API client",
+        actorCost: "This page only prepares inputs. Running on Apify can incur start and usage charges. Check the current price before running.",
+        actorAuth: "Use a Bearer credential in your HTTP client. Never put a token in the URL or the input JSON.",
+        actorMessages: {
+          web: "Web page", feed: "RSS / Atom", repo: "Single repo", search: "Search", docs: "Documentation",
+          pageInput: "Public page URL", feedInput: "Public RSS or Atom feed URL", docsInput: "Documentation URL",
+          repoInput: "GitHub repository URL or owner/repo", searchInput: "GitHub search query", limit: "Item limit",
+          ready: "Ready to paste into the Actor input in Apify or n8n.", draft: "Input changed. Generate the JSON again.",
+          empty: "Enter a target first.", range: "Enter a whole number within the range shown.",
+          badRepo: "Enter owner/repo or a GitHub repository URL.", badUrl: "Enter a public HTTP or HTTPS URL without login details.",
+          copied: "JSON copied.", manual: "JSON selected. Use your device’s copy command."
+        },
         openActorBtn: "Open in Apify Store",
         ctaTitle: "Need Scheduled Batch Runs, n8n Automation, or Offline Windows Packs?",
-        ctaDesc: "Run cloud schedules via Apify Pay-Per-Event (from $1.33/1k items on Business tier) or check our zero-Docker Windows utilities.",
+        ctaDesc: "Check the current rates in Apify Store before starting a paid cloud run. You can also explore our Windows utilities.",
         ctaBtn: "Hire PerryZ (n8n / AI Agents)"
       },
       zh: {
@@ -585,13 +625,24 @@
         btnDownloadCsv: "导出 UTF-8-BOM CSV",
         actorInTitle: "配置 Apify / n8n 组件参数",
         actorSelectLabel: "选择组件",
-        actorTargetLabel: "目标网址 / 仓库名（owner/repo）",
-        actorMaxLabel: "最大条数",
         btnBuildPayload: "生成 JSON 与调用地址",
-        actorOutTitle: "可直接粘贴的请求体与接口",
-        openActorBtn: "前往 Apify 商店运行",
+        actorOutTitle: "组件输入 JSON",
+        actorKindLabel: "来源类型", actorCopy: "复制 JSON",
+        actorApi: "n8n 或 HTTP 客户端调用地址",
+        actorCost: "本页只在本地生成参数。到 Apify 运行可能收取启动费和用量费，请先核对当前价格。",
+        actorAuth: "在 HTTP 客户端配置 Bearer 凭据。请勿把密钥放在网址或输入 JSON 中。",
+        actorMessages: {
+          web: "网页", feed: "RSS / Atom 订阅", repo: "单个仓库", search: "搜索仓库", docs: "文档",
+          pageInput: "公开网页地址", feedInput: "公开 RSS 或 Atom 订阅源地址", docsInput: "文档网址",
+          repoInput: "GitHub 仓库网址或 owner/repo", searchInput: "GitHub 搜索词", limit: "数量上限",
+          ready: "可将 JSON 粘贴到 Apify 或 n8n 的组件输入框。", draft: "输入已变，请重新生成 JSON。",
+          empty: "请先填写目标。", range: "请输入所示范围内的整数。",
+          badRepo: "请输入 owner/repo 或 GitHub 仓库首页网址。", badUrl: "请填写不含登录信息的公开 HTTP 或 HTTPS 网址。",
+          copied: "已复制 JSON。", manual: "已选中 JSON，请用设备的复制功能。"
+        },
+        openActorBtn: "查看 Apify 商店",
         ctaTitle: "需要全自动定时采集、n8n 工作流模板或离线批量工具？",
-        ctaDesc: "云端批量抓取出自 Apify Pay-Per-Event（Business 折后低至 $1.33 / 千条），也欢迎查看开源模板仓。",
+        ctaDesc: "在 Apify 商店核对实时费用后再运行云端任务，也可以查看开源模板仓。",
         ctaBtn: "雇佣 PerryZ（n8n / AI Agent）"
       }
     };
@@ -615,6 +666,7 @@
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
       });
+      syncSourceLabels();
     }
 
     document.getElementById("langBtn").addEventListener("click", () => {
@@ -798,33 +850,127 @@
       a.click();
     });
 
-    function buildActorPayload() {
-      const actor = document.getElementById("actorSelect").value;
-      const target = document.getElementById("actorTarget").value.trim();
-      const maxItems = Math.max(1, Number(document.getElementById("actorMax").value) || 25);
-      let inputObj = {};
-      if (actor.endsWith("ai-feed-cleaner")) {
-        inputObj = { pageUrls: [target || "https://docs.apify.com/"], maxPages: maxItems, fastMode: true, outputFormat: "markdown_and_json" };
-      } else if (actor.endsWith("github-velocity-radar")) {
-        inputObj = target.includes("/") && !target.startsWith("http")
-          ? { repositories: [target], lookbackDays: 14, includePainPoints: true }
-          : { searchQuery: target || "mcp server", maxSearchRepos: Math.min(maxItems, 20), lookbackDays: 14 };
-      } else {
-        inputObj = { startUrl: target || "https://docs.apify.com/", maxDocs: maxItems, outputMode: "per_doc_items" };
-      }
-      const slugForUrl = actor.split("/")[1];
-      document.getElementById("actorStoreLink").href = `https://apify.com/huanxi12301/${slugForUrl}`;
-      const apiEndpoint = `https://api.apify.com/v2/acts/${actor.replace("/", "~")}/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN`;
-      document.getElementById("actorOutput").value =
-        `// Actor Input JSON (paste into Apify Console or n8n @apify/n8n-nodes-apify)\n` +
-        JSON.stringify(inputObj, null, 2) +
-        `\n\n// Sync Dataset Endpoint\nPOST ${apiEndpoint}`;
+    const actorUI = Object.fromEntries([
+      "actorSelect", "actorKind", "actorKindWrap", "actorMax", "actorMaxWrap", "actorLimit",
+      "actorTarget", "actorSource", "actorOutput", "actorNote", "actorFeedback", "actorStoreLink",
+      "actorEndpoint", "btnCopyActor"
+    ].map(id => [id, document.getElementById(id)]));
+    const sources = {
+      page:   { label: "web", example: "https://docs.apify.com/", cap: 500 },
+      feed:   { label: "feed", example: "https://openai.com/news/rss.xml", cap: 500 },
+      repo:   { label: "repo", example: "ZhangPerry/ai-micro-tools" },
+      search: { label: "search", example: "mcp server", cap: 25 },
+      docs:   { label: "docs", example: "https://docs.apify.com/", cap: 200 }
+    };
+    const kinds = {
+      "ai-feed-cleaner": ["page", "feed"],
+      "github-velocity-radar": ["repo", "search"],
+      "llms-txt-sitemap-bundler": ["docs"]
+    };
+    const actorDrafts = new Map();
+    const actorText = () => I18N[currentLang].actorMessages;
+    function syncSourceLabels() {
+      const ui = actorUI, copy = actorText();
+      for (const opt of ui.actorKind.options) opt.textContent = copy[sources[opt.value].label];
+      const kind = ui.actorKind.value;
+      if (!kind) return;
+      const cfg = sources[kind];
+      ui.actorSource.textContent = copy[kind + "Input"];
+      ui.actorLimit.textContent = cfg.cap ? copy.limit + " (1–" + cfg.cap + ")" : "";
+      ui.actorNote.textContent = copy[ui.actorNote.dataset.message || "draft"];
+      ui.actorFeedback.textContent = "";
     }
-
+    function chooseSource() {
+      const ui = actorUI, kind = ui.actorKind.value, cfg = sources[kind];
+      const saved = actorDrafts.get(kind);
+      ui.actorTarget.value = saved?.target ?? cfg.example;
+      ui.actorTarget.placeholder = cfg.example;
+      ui.actorMaxWrap.hidden = !cfg.cap;
+      ui.actorMax.disabled = !cfg.cap;
+      ui.actorMax.max = cfg.cap || 1;
+      ui.actorMax.value = saved?.limit ?? Math.min(25, cfg.cap || 1);
+      syncSourceLabels();
+      buildActorPayload();
+    }
+    function chooseActor() {
+      const ui = actorUI, id = ui.actorSelect.value;
+      const modes = kinds[id.split("/")[1]];
+      ui.actorKind.replaceChildren(...modes.map(k => new Option("", k)));
+      ui.actorKindWrap.hidden = modes.length === 1;
+      ui.actorStoreLink.href = "https://apify.com/" + id;
+      ui.actorEndpoint.textContent = "https://api.apify.com/v2/actors/" + id.replace("/", "~") + "/run-sync-get-dataset-items";
+      chooseSource();
+    }
+    function actorStatus(key, invalid = false) {
+      const ui = actorUI;
+      ui.actorNote.textContent = actorText()[key];
+      ui.actorNote.dataset.message = key;
+      ui.actorNote.toggleAttribute("data-invalid", invalid);
+      ui.actorFeedback.textContent = "";
+      ui.btnCopyActor.disabled = key !== "ready";
+      if (ui.btnCopyActor.disabled) ui.actorOutput.value = "";
+    }
+    function actorEdited() {
+      const ui = actorUI;
+      actorDrafts.set(ui.actorKind.value, {target: ui.actorTarget.value, limit: ui.actorMax.value});
+      actorStatus("draft");
+    }
+    function buildActorPayload() {
+      const ui = actorUI, kind = ui.actorKind.value, cfg = sources[kind];
+      const target = ui.actorTarget.value.trim();
+      const limit = ui.actorMax.valueAsNumber;
+      if (!target) return actorStatus("empty", true);
+      if (cfg.cap && (!Number.isInteger(limit) || limit < 1 || limit > cfg.cap)) return actorStatus("range", true);
+      let input;
+      if (kind === "repo") {
+        let slug = target;
+        if (/^https?:\/\//i.test(slug)) {
+          let parsed;
+          try { parsed = new URL(slug); } catch { return actorStatus("badRepo", true); }
+          if (!/^(www\.)?github\.com$/i.test(parsed.hostname) || parsed.username || parsed.password)
+            return actorStatus("badRepo", true);
+          slug = parsed.pathname.replace(/^\/|\/$/g, "");
+        }
+        slug = slug.replace(/\.git$/i, "");
+        if (!/^[a-z\d][a-z\d-]*\/[\w.-]+$/i.test(slug) || slug.includes("..") || slug.endsWith("/."))
+          return actorStatus("badRepo", true);
+        input = { repositories: [slug], lookbackDays: 14, includePainPoints: true };
+      } else if (kind === "search") {
+        input = { searchQuery: target, maxSearchRepos: limit, lookbackDays: 14 };
+      } else {
+        let parsed;
+        try { parsed = new URL(target); } catch { return actorStatus("badUrl", true); }
+        if (!/^https?:\/\//i.test(target) || parsed.username || parsed.password || !parsed.hostname.includes(".")
+            || /\s/.test(target) || /^(?:127\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|169\.254\.|0\.)/.test(parsed.hostname)
+            || /\.(?:local|localhost|internal)$/i.test(parsed.hostname))
+          return actorStatus("badUrl", true);
+        if (kind === "docs") {
+          input = { startUrl: target, maxDocs: limit, outputMode: "per_doc_items" };
+        } else {
+          const addresses = kind === "feed" ? {feedUrls: [target]} : {urls: [{url: target}]};
+          input = { ...addresses, maxPages: limit, fastMode: true, outputFormat: "markdown_and_json" };
+        }
+      }
+      ui.actorOutput.value = JSON.stringify(input, null, 2);
+      actorStatus("ready");
+    }
+    actorUI.actorSelect.addEventListener("change", chooseActor);
+    actorUI.actorKind.addEventListener("change", chooseSource);
+    actorUI.actorTarget.addEventListener("input", actorEdited);
+    actorUI.actorMax.addEventListener("input", actorEdited);
     document.getElementById("btnBuildActor").addEventListener("click", buildActorPayload);
-    document.getElementById("actorSelect").addEventListener("change", buildActorPayload);
-    document.getElementById("btnCopyActor").addEventListener("click", () => {
-      navigator.clipboard?.writeText(document.getElementById("actorOutput").value);
+    actorUI.btnCopyActor.addEventListener("click", async () => {
+      const json = actorUI.actorOutput.value;
+      if (!json) return;
+      try {
+        await navigator.clipboard.writeText(json);
+        if (actorUI.actorOutput.value === json) actorUI.actorFeedback.textContent = actorText().copied;
+      } catch {
+        if (actorUI.actorOutput.value === json) {
+          actorUI.actorOutput.select();
+          actorUI.actorFeedback.textContent = actorText().manual;
+        }
+      }
     });
 
     function parseGraphBlocks(rawText) {
@@ -963,9 +1109,8 @@
     document.getElementById("feePrice").addEventListener("input", calcCreatorFees);
     document.getElementById("feeOrders").addEventListener("input", calcCreatorFees);
 
-    buildActorPayload();
+    chooseActor();
     calcCreatorFees();
   </script>
 </body>
 </html>
-
