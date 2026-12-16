@@ -147,6 +147,11 @@
       color: var(--ink);
     }
     textarea { min-height: 240px; resize: vertical; }
+    .md-source { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .md-source label { color:inherit; font:inherit; }
+    .md-source select { width:auto; max-width:100%; padding:6px 10px; font:inherit; font-size:.88rem; }
+    #panel-md .card, #panel-md .row > * { min-width:0; }
+    #panel-md .row > div { flex-wrap:wrap; }
     .row {
       display: flex;
       flex-wrap: wrap;
@@ -253,7 +258,14 @@
     <section id="panel-md" class="panel active">
       <div class="grid-2">
         <div class="card">
-          <h2 data-i18n="mdInTitle">Paste Raw HTML or Messy Text</h2>
+          <div class="md-source">
+            <h2><label for="mdInput" data-i18n="mdInTitle">Paste Raw HTML or Messy Text</label></h2>
+            <select id="mdMode" aria-label="Input format">
+              <option value="auto" data-i18n="mdAuto">Auto-detect</option>
+              <option value="text" data-i18n="mdText">Plain text</option>
+              <option value="html">HTML</option>
+            </select>
+          </div>
           <textarea id="mdInput" placeholder="Paste article HTML or noisy notes here..."></textarea>
           <div class="row">
             <div>
@@ -499,6 +511,8 @@
         edgeCardTitle: "Edge Add-on: AI Markdown Clipper",
         edgeCardDesc: "One-click clean web pages to LLM-ready Markdown inside Microsoft Edge (Free).",
         mdInTitle: "Paste Raw HTML or Messy Text",
+        mdAuto: "Auto-detect",
+        mdText: "Plain text",
         chunkLabel: "Chunk Limit (chars, 0 = full)",
         btnConvert: "Clean & Split",
         btnSample: "Sample",
@@ -556,6 +570,8 @@
         edgeCardTitle: "微软 Edge 免费扩展：AI Markdown Clipper",
         edgeCardDesc: "一键将任意网页正文洗成大模型友好 Markdown（官网免费安装）。",
         mdInTitle: "粘贴原始 HTML 或杂乱正文",
+        mdAuto: "自动识别",
+        mdText: "纯文本",
         chunkLabel: "每块最大字符数（0 为不分块）",
         btnConvert: "一键清洗与分块",
         btnSample: "填入示例",
@@ -614,25 +630,52 @@
       });
     });
 
-    function htmlToMarkdown(raw) {
-      let text = String(raw || "");
-      text = text.replace(/<script[\s\S]*?<\/script>/gi, "");
-      text = text.replace(/<style[\s\S]*?<\/style>/gi, "");
-      text = text.replace(/<(h[1-6])[^>]*>([\s\S]*?)<\/\1>/gi, (_, h, inner) => {
-        const level = "#".repeat(Number(h[1]));
-        return "\n\n" + level + " " + inner.replace(/<[^>]+>/g, "").trim() + "\n\n";
+    function htmlToMarkdown(raw, mode = "auto") {
+      const source = String(raw || "");
+      if (mode === "text") return source;
+      const normalize = value => value.replace(/\r\n?/g, "\n")
+        .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+
+      // A comparison or a literal placeholder alone is not evidence of HTML.
+      const paired = new Set(Array.from(source.matchAll(/<\/([a-z][\w:-]*)\s*>/gi), m => m[1].toLowerCase()));
+      const standalone = /^(?:br|hr|img|input|meta|link|wbr|source|area|base|col|embed|param|track)$/;
+      const blocks = /^(?:p|div|section|article|h[1-6]|ul|ol|li|table|tr|th|td|pre|blockquote|header|footer|main|nav|script|style)$/;
+      let markup = false;
+      const html = source.replace(/<!--[\s\S]*?-->|<!doctype\s[^>]*>|<\/?[a-z][\w:-]*(?=\s*\/?>|\s+[a-z_:])|</gi, (token, offset) => {
+        if (token.startsWith("<!")) { markup = true; return ""; }
+        if (token.startsWith("</")) return token;
+        const tag = token.slice(1).toLowerCase();
+        const atBoundary = offset === 0 || /[\s>]/.test(source[offset - 1]);
+        if (tag && (paired.has(tag) || standalone.test(tag) || (atBoundary && (mode === "html" || blocks.test(tag))))) {
+          markup = true;
+          return token;
+        }
+        return "&lt;" + token.slice(1);
       });
-      text = text.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, "\n- $1");
-      text = text.replace(/<(p|div|br|tr)[^>]*>/gi, "\n");
-      text = text.replace(/<a[^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, "[$2]($1)");
-      text = text.replace(/<[^>]+>/g, "");
-      const decoded = document.createElement("textarea");
-      decoded.innerHTML = text;
-      return decoded.value
-        .replace(/\r\n/g, "\n")
-        .replace(/[ \t]+\n/g, "\n")
-        .replace(/\n{3,}/g, "\n\n")
-        .trim();
+      if (mode === "auto" && !markup) return normalize(source);
+
+      // The fragment stays inert. Only text is written to the output.
+      const fragment = document.createElement("template");
+      fragment.innerHTML = html;
+      const out = [];
+      function walk(node) {
+        if (node.nodeType === Node.TEXT_NODE) { out.push(node.data); return; }
+        const tag = node.localName;
+        if (!tag || /^(script|style|noscript|template|head|title)$/.test(tag)) return;
+        if (tag === "br") { out.push("\n"); return; }
+        const heading = /^h[1-6]$/.test(tag);
+        const block = blocks.test(tag);
+        if (block && !out.at(-1)?.endsWith("\n")) out.push("\n");
+        if (heading) out.push("\n" + "#".repeat(Number(tag[1])) + " ");
+        if (tag === "li") out.push("- ");
+        const href = tag === "a" && node.getAttribute("href");
+        if (href) out.push("[");
+        node.childNodes.forEach(walk);
+        if (href) out.push("](" + href + ")");
+        if (block) out.push(heading ? "\n\n" : "\n");
+      }
+      fragment.content.childNodes.forEach(walk);
+      return normalize(out.join(""));
     }
 
     function splitChunks(md, maxChars) {
@@ -640,8 +683,10 @@
       const chunks = [];
       let idx = 0;
       while (idx < md.length) {
-        chunks.push(md.slice(idx, idx + maxChars));
-        idx += maxChars;
+        let end = Math.min(idx + maxChars, md.length);
+        if (end < md.length && md.codePointAt(end - 1) > 0xffff) end += end - idx > 1 ? -1 : 1;
+        chunks.push(md.slice(idx, end));
+        idx = end;
       }
       return chunks;
     }
@@ -649,7 +694,7 @@
     function runMdCleaner() {
       const raw = document.getElementById("mdInput").value;
       const limit = Number(document.getElementById("chunkSize").value) || 0;
-      const md = htmlToMarkdown(raw);
+      const md = htmlToMarkdown(raw, document.getElementById("mdMode").value);
       const chunks = splitChunks(md, limit);
       const tokens = Math.ceil(md.length / 4);
       const out = chunks.length > 1
@@ -659,11 +704,13 @@
       document.getElementById("mdStats").innerHTML =
         `<span class="pill">${md.length} chars</span>` +
         `<span class="pill">~${tokens} tokens</span>` +
-        `<span class="pill">${chunks.length} chunks</span>`;
+        `<span class="pill">${chunks.length} ${chunks.length === 1 ? "chunk" : "chunks"}</span>`;
     }
 
+    document.getElementById("mdMode").addEventListener("change", runMdCleaner);
     document.getElementById("btnRunMd").addEventListener("click", runMdCleaner);
     document.getElementById("btnSampleMd").addEventListener("click", () => {
+      document.getElementById("mdMode").value = "auto";
       document.getElementById("mdInput").value =
         "<article><h1>Q4 Product Launch Notes</h1><p>Automate daily <a href='https://apify.com/huanxi12301/ai-feed-cleaner'>AI feeds</a> &amp; docs cleanly.</p><ul><li>Strip scripts and boilerplate</li><li>Estimate LLM token budget</li></ul></article>";
       runMdCleaner();
@@ -921,3 +968,4 @@
   </script>
 </body>
 </html>
+
