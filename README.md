@@ -1,10 +1,33 @@
-# AI Micro-Tools Hub (by PerryZ)
+# AI Micro-Tools & Offline Data Utilities (by PerryZ)
 
-100% browser-local developer utilities — clean HTML/text into token-chunked LLM Markdown, deduplicate & mask CSV PII offline, bundle codebase dependency graphs, and build n8n/Apify payloads with zero server uploads.
+100% browser-local utilities for **AI engineers, e-commerce sellers, and data analysts** — zero server uploads, zero login walls, zero tracking.
 
-- **Live Toolkit**: https://zhangperry.github.io/ai-micro-tools/
-- **Companion Daily AI & MCP Radar**: https://zhangperry.github.io/ai-automation-radar/
-- **Microsoft Edge Add-on**: https://microsoftedge.microsoft.com/addons/detail/lbgmihclkieahahhjjedjdgbdpejncmn
-- **Custom Turnkey n8n / Python / AI Agent Builds**: https://www.fiverr.com/s/YLeB4Da
+| Pain Point | Free Instant Browser Tool (Zero Login) | Offline Pro / Companion |
+|---|---|---|
+| **Web pages -> Clean LLM Context** (strips navbars/ads, keeps headings/code/tables, counts tokens) | [HTML / Plain-Text to LLM Markdown](https://zhangperry.github.io/ai-micro-tools/) | [Microsoft Edge Extension (v1.1.0)](https://microsoftedge.microsoft.com/addons/detail/lbgmihclkieahahhjjedjdgbdpejncmn) · [Pro Lifetime Key ($9)](https://payhip.com/b/kS2Es) |
+| **Excel eats leading-zero SKUs (`00127` -> `127`) & dedup hides variants** | [Interactive SKU & Leading-Zero Checker](https://zhangperry.github.io/ai-micro-tools/sku-check/) | [SKU Guard Offline Checker + Practice Kit ($7)](https://payhip.com/b/gj2Bk) |
+| **Messy CSV PII scrubbing & Apify / n8n Actor JSON payloads** | [Offline CSV Scrubber & Apify Input Builder](https://zhangperry.github.io/ai-micro-tools/) | [Apify Clean AI Feed Actor](https://apify.com/huanxi12301/ai-feed-cleaner) |
+| **Multi-platform creator fee comparison (Etsy / Gumroad / Payhip / Fiverr)** | [2026 Creator Fee & Net Profit Simulator](https://zhangperry.github.io/ai-micro-tools/) | [Excel & Sheets Profit Tracker ($24)](https://payhip.com/b/lKh1G) |
+| **Restaurant menu price edits without layout rebuilds** | [Offline Menu Studio Prototype](https://zhangperry.github.io/ai-micro-tools/menu-studio/) | [PerryZ Digital Storefront](https://payhip.com/Huanxijiuhao) |
+
+---
+
+## Featured Open Utilities
+
+### 1. AI Markdown Clipper — Clean Web Pages for Claude, ChatGPT & Obsidian
+- **Browser Extension (Microsoft Edge)**: [Install Free on Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/lbgmihclkieahahhjjedjdgbdpejncmn)
+- **Why users switch**: Extracts clean main article content or highlighted text locally with live CJK + English token estimation.
+- **Optional One-Time Pro Key (`$9`, no subscription)**: Unlocks Claude XML (`<document><content>`), Obsidian frontmatter notes, RAG JSONL chunking, and unlimited multi-page research bundles — verified 100% offline.
+
+### 2. SKU Check — Stop Excel from Corrupting `00127` Product Codes
+- **Try live in browser**: [SKU & Duplicate Variant Checker](https://zhangperry.github.io/ai-micro-tools/sku-check/)
+- **Real problem**: Opening a supplier CSV directly in Excel silently strips leading zeros (`00127` becomes `127`), and naive "Remove Duplicates by SKU" deletes distinct sizes/variants sharing the same base code.
+- **What it does**: Runs entirely in your browser, detects `SKU` / `Variant SKU` columns (Shopify & WooCommerce headers supported), flags leading-zero collisions, and simulates which rows naive dedup would hide before you touch your sheet.
+
+### 3. Companion Live Resources
+- **Live Micro-Tools Hub**: https://zhangperry.github.io/ai-micro-tools/
+- **Daily AI & MCP Velocity Radar**: https://zhangperry.github.io/ai-automation-radar/
+- **All PerryZ Self-Serve Kits**: https://payhip.com/Huanxijiuhao
+- **Privacy Policy**: Zero data leaves your browser. See [privacy.html](https://zhangperry.github.io/ai-micro-tools/privacy.html).
 
 Released under the [MIT License](./LICENSE).
