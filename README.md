@@ -2,10 +2,11 @@
 
 100% browser-local utilities for **AI engineers, e-commerce sellers, and data analysts** — zero server uploads, zero login walls, zero tracking.
 
-| Pain Point | Free Instant Browser Tool (Zero Login) | Offline Pro / Companion |
+| Pain Point | Free Instant Browser Tool (Zero Login) | Offline Pro / IDE & Storefront Companion |
 |---|---|---|
 | **Web pages -> Clean LLM Context** (strips navbars/ads, keeps headings/code/tables, counts tokens) | [HTML / Plain-Text to LLM Markdown](https://zhangperry.github.io/ai-micro-tools/) | [Microsoft Edge Extension (v1.1.0)](https://microsoftedge.microsoft.com/addons/detail/lbgmihclkieahahhjjedjdgbdpejncmn) · [Pro Lifetime Key ($9)](https://payhip.com/b/kS2Es) |
-| **Excel eats leading-zero SKUs (`00127` -> `127`) & dedup hides variants** | [Interactive SKU & Leading-Zero Checker](https://zhangperry.github.io/ai-micro-tools/sku-check/) | [SKU Guard Offline Checker + Practice Kit ($7)](https://payhip.com/b/gj2Bk) |
+| **Excel eats leading-zero SKUs (`00127` -> `127`) & dedup hides variants** | [Interactive SKU & Leading-Zero Checker](https://zhangperry.github.io/ai-micro-tools/sku-check/) | **[VS Code / Cursor Extension (Free 1-Click Install)](https://marketplace.visualstudio.com/items?itemName=PerryZ.perryz-sku-llm-craft)** · [SKU Guard Offline Checker + Practice Kit ($7)](https://payhip.com/b/gj2Bk) |
+| **Catch generic AI purple gradients & buzzwords before shipping** | [SlopGuard 3s Local HTML Auditor + MCP](https://zhangperry.github.io/slopguard/) | [CleanSheet Lite Free Swiss SaaS Template](https://zhangperry.github.io/cleansheet-saas-template/) · [Pro 6-Page Kit ($29 on itch.io)](https://perryzhang.itch.io/cleansheet-saas-template) · [Payhip ($29)](https://payhip.com/b/iJVte) |
 | **Messy CSV PII scrubbing & Apify / n8n Actor JSON payloads** | [Offline CSV Scrubber & Apify Input Builder](https://zhangperry.github.io/ai-micro-tools/) | [Apify Clean AI Feed Actor](https://apify.com/huanxi12301/ai-feed-cleaner) |
 | **Multi-platform creator fee comparison (Etsy / Gumroad / Payhip / Fiverr)** | [2026 Creator Fee & Net Profit Simulator](https://zhangperry.github.io/ai-micro-tools/) | [Excel & Sheets Profit Tracker ($24)](https://payhip.com/b/lKh1G) |
 | **Restaurant menu price edits without layout rebuilds** | [Offline Menu Studio Prototype](https://zhangperry.github.io/ai-micro-tools/menu-studio/) | [PerryZ Digital Storefront](https://payhip.com/Huanxijiuhao) |
