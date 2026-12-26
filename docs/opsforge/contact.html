@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Ops Audit — OpsForge AI Automation Agency</title>
+  <meta name="description" content="Submit your operational bottleneck brief to scope a 14-day OpsForge automation sprint." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><span></span></span><span>OpsForge</span></a>
+      <nav class="nav-links" data-nav-links>
+        <a href="solutions.html">Solutions</a>
+        <a href="cases.html">Case Studies</a>
+        <a href="pricing.html">Pricing &amp; ROI</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <div class="nav-actions"><a class="btn btn-dark btn-sm" href="contact.html">Book Ops Audit</a></div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container grid-2" style="align-items:start;gap:40px">
+        <div class="hero-copy">
+          <span class="pill pill-green"><span class="dot"></span>Response SLA: &lt; 1 Business Day</span>
+          <h1>Scope your first 14-day automation sprint.</h1>
+          <p class="lead">Share your highest-friction operational queue and current stack. We reply with a concrete architecture sketch and fixed-price estimate—no sales fluff.</p>
+          <div class="card" style="width:100%">
+            <span class="eyebrow">WHAT HAPPENS NEXT</span>
+            <ul class="check-list">
+              <li>We review your workflow volume &amp; failure modes</li>
+              <li>You receive a 1-page architecture &amp; ROI memo</li>
+              <li>Optional 25-min technical walkthrough with a principal engineer</li>
+            </ul>
+          </div>
+        </div>
+
+        <form class="card" id="opsAuditForm">
+          <h3>Ops Audit Brief</h3>
+          <div class="field">
+            <label for="fName">Your Name</label>
+            <input id="fName" type="text" placeholder="Alex Rivera" required />
+          </div>
+          <div class="field">
+            <label for="fCompany">Company &amp; Role</label>
+            <input id="fCompany" type="text" placeholder="Meridian Freight — VP Operations" required />
+          </div>
+          <div class="field">
+            <label for="fTrack">Primary Engagement Track</label>
+            <select id="fTrack">
+              <option value="Ops Audit Sprint ($4,800)">Ops Audit Sprint ($4,800 · 14 Days)</option>
+              <option value="Dedicated AI Ops Pod ($9,500/mo)">Dedicated AI Ops Pod ($9,500 / mo)</option>
+              <option value="Enterprise Autonomy ($22,000)">Enterprise Autonomy ($22,000 · VPC)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fNotes">Highest-Volume Manual Bottleneck</label>
+            <textarea id="fNotes" rows="4" placeholder="e.g. 800+ monthly vendor invoices reconciled manually between email PDFs and NetSuite..." required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Send Audit Brief →</button>
+          <div class="form-confirm" id="formConfirm"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:0;padding-top:0">
+        <span>© 2026 OpsForge — Template by PerryZ Studio.</span>
+        <span>Zürich · Austin · Remote Worldwide</span>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
