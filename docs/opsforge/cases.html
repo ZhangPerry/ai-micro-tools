@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case Studies — OpsForge AI Automation Agency</title>
+  <meta name="description" content="Filterable production case studies showing measured ROI across FinOps, DevOps, RevOps, and Support Triage deployments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><span></span></span><span>OpsForge</span></a>
+      <nav class="nav-links" data-nav-links>
+        <a href="solutions.html">Solutions</a>
+        <a href="cases.html" class="active">Case Studies</a>
+        <a href="pricing.html">Pricing &amp; ROI</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions"><a class="btn btn-dark btn-sm" href="contact.html">Book Ops Audit</a></div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy" style="max-width:760px">
+          <span class="eyebrow">PRODUCTION ARCHIVE · 2025–2026</span>
+          <h1>Measured outcomes across real operational queues.</h1>
+          <p class="lead">Filter by operational track to inspect architecture constraints, guardrails, and verified payback timelines.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-top:0;padding-bottom:84px">
+      <div class="container">
+        <div class="filter-bar">
+          <button class="chip active" type="button" data-filter="all">All Tracks (4)</button>
+          <button class="chip" type="button" data-filter="finops">FinOps</button>
+          <button class="chip" type="button" data-filter="devops">DevOps</button>
+          <button class="chip" type="button" data-filter="revops">RevOps</button>
+          <button class="chip" type="button" data-filter="support">Support Ops</button>
+        </div>
+
+        <div class="grid-2">
+          <article class="card" data-category="finops">
+            <div class="card-meta">
+              <span class="eyebrow">FINOPS · MERIDIAN FREIGHT</span>
+              <span class="pill pill-green">-84% Triage Time</span>
+            </div>
+            <h3>Multi-Currency Carrier Invoice Engine</h3>
+            <p class="muted"><strong>Challenge:</strong> 6 finance analysts manually keyed 4,200 monthly freight PDFs across USD and EUR ledgers with a 3.8% duplicate rate.</p>
+            <p class="muted"><strong>Outcome:</strong> Deployed deterministic PDF extraction + PO matching + Slack approval gates over $2,500. Cut close cycle from 9 days to 36 hours.</p>
+          </article>
+
+          <article class="card" data-category="devops">
+            <div class="card-meta">
+              <span class="eyebrow">DEVOPS · HELIOS CLOUD</span>
+              <span class="pill pill-blue">-52% Incident MTTR</span>
+            </div>
+            <h3>Automated Alert Correlation &amp; Rollback Briefs</h3>
+            <p class="muted"><strong>Challenge:</strong> On-call engineers lost 25+ minutes per incident cross-referencing Datadog alerts, recent deploys, and status logs.</p>
+            <p class="muted"><strong>Outcome:</strong> Built a Temporal + GitHub + Datadog triage bot posting unified root-cause briefs in Slack within 18 seconds of every P1 alert.</p>
+          </article>
+
+          <article class="card" data-category="revops">
+            <div class="card-meta">
+              <span class="eyebrow">REVOPS · VANTASCALE</span>
+              <span class="pill pill-green">+41% Qualified Pipeline</span>
+            </div>
+            <h3>Sub-Minute Enterprise Lead Enrichment</h3>
+            <p class="muted"><strong>Challenge:</strong> High-intent inbound enterprise leads waited 14 hours for manual territory assignment and firmographic research.</p>
+            <p class="muted"><strong>Outcome:</strong> Automated enrichment, CRM deduplication, and AE Slack deal-room creation in 38 seconds median time.</p>
+          </article>
+
+          <article class="card" data-category="support">
+            <div class="card-meta">
+              <span class="eyebrow">SUPPORT OPS · KRONO HEALTH</span>
+              <span class="pill pill-amber">64% Auto-Resolved</span>
+            </div>
+            <h3>Citation-Verified Runbook Support Agent</h3>
+            <p class="muted"><strong>Challenge:</strong> Tier-1 support backlog exceeded 900 weekly tickets with strict compliance rules forbidding hallucinated answers.</p>
+            <p class="muted"><strong>Outcome:</strong> Deployed strict citation-gated retrieval with confidence routing; 64% of repetitive queries resolved with 98.9% CSAT.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:0;padding-top:0">
+        <span>© 2026 OpsForge — Template by PerryZ Studio. Demo profiles included for preview.</span>
+        <a href="contact.html" style="color:#93c5fd">Book Ops Audit →</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
