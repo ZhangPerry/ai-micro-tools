@@ -36,3 +36,5 @@ Released under the [MIT License](./LICENSE).
 ### New Templates & Commercial Source Packs (PerryZ Studio)
 - **[VectorKit — Swiss AI & Dev-Tool Framer Template ($49)](https://www.framer.com/marketplace/templates/vectorkit/)** — Live on Framer Marketplace (0% commission direct checkout via [Payhip](https://payhip.com/b/PfXlh) with Single Commercial License).
 - **[Hexa Forge — Commercial HTML5 Puzzle Game Source Code ($24)](https://payhip.com/b/pLM6d)** — Clean 6-file vanilla HTML5/Canvas/JS source pack with commercial publishing license (live demo on [itch.io](https://perryzhang.itch.io/hexa-forge)).
+
+- **OpsForge — Swiss B2B AI Agency 5-Page Commercial HTML5 Template**: [Live Interactive Preview (ROI Calculator + Case Filters)](https://zhangperry.github.io/ai-micro-tools/opsforge/) · [Commercial HTML5 Pack ( on Payhip)](https://payhip.com/b/gOL1U) · [Web Template ( on itch.io)](https://perryzhang.itch.io/opsforge-swiss-b2b-ai-agency-html5-web-template)
