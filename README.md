@@ -34,7 +34,7 @@
 Released under the [MIT License](./LICENSE).
 
 ### New Templates & Commercial Source Packs (PerryZ Studio)
-- **[VectorKit — Swiss AI & Dev-Tool Framer Template ($49)](https://www.framer.com/marketplace/templates/vectorkit/)** — Live on Framer Marketplace (0% commission direct checkout via [Payhip](https://payhip.com/b/PfXlh) with Single Commercial License).
+- **[VectorKit — Swiss AI & Dev-Tool Framer Template ($49)](https://payhip.com/b/PfXlh)** — [Live Preview](https://mighty-requests-637488.framer.app/) · Direct checkout via [Payhip](https://payhip.com/b/PfXlh) with Single Commercial License.
 - **[Hexa Forge — Commercial HTML5 Puzzle Game Source Code ($24)](https://payhip.com/b/pLM6d)** — Clean 6-file vanilla HTML5/Canvas/JS source pack with commercial publishing license (live demo on [itch.io](https://perryzhang.itch.io/hexa-forge)).
 
 - **PromptPack — Repo-to-LLM Context Bundler & Secret Redactor (VS Code / Cursor)**: [Pro Offline Key ( on Payhip)](https://payhip.com/b/v6hQY) (100% offline, auto-redacts 7 secret families, Claude XML/Markdown & git diff export)
