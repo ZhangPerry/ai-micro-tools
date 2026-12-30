@@ -1,6 +1,17 @@
 # AI Micro-Tools & Offline Data Utilities (by PerryZ)
 
-100% browser-local utilities for **AI engineers, e-commerce sellers, and data analysts** — zero server uploads, zero login walls, zero tracking.
+100% browser-local utilities for **indie game devs, AI engineers, e-commerce sellers, and data analysts** — zero server uploads, zero login walls, zero tracking.
+
+## Free Browser Game Dev Tools (100% No AI · Godot 4 · Ren'Py 8 · Ink)
+
+| Indie Dev Pain Point | Free Instant Browser Sandbox | Offline Full Edition (50% OFF Winter Launch) |
+|---|---|---|
+| **Branching dialogue trees for Godot 4, Ren'Py 8 & Ink** (visual SVG nodes + live playtester) | **[DialogueGraph Studio Lite (Try Live in Browser)](https://zhangperry.github.io/ai-micro-tools/dialoguegraph-lite/)** | **[Full Offline Tool ($4.50 on Payhip — reg. $9.00)](https://payhip.com/b/hbef3)** |
+| **47-Tile Blob autotiles + pre-wired Godot 4 `.tres` peering bits** (live paint sandbox) | **[TileForge 47 Studio Lite (Browser Sandbox)](https://perryzhang.itch.io/tileforge-47-studio-lite-free-godot-4-autotile-sandbox-in-browser-no-ai)** | **[Full Offline Tool ($4.00 in Winter Sale — 50% OFF)](https://perryzhang.itch.io/tileforge-47-studio-godot-4-autotile-tileset-tres-generator-no-ai)** |
+| **Static PNG -> 12 procedural 2D animations + GIF89a + Godot 4 `SpriteFrames`** | **[SpritePulse Studio Lite (Browser Animator)](https://perryzhang.itch.io/spritepulse-studio-lite-free-2d-sprite-animator-in-browser-no-ai)** | **[Full Offline Tool ($3.50 in Winter Sale — 50% OFF)](https://perryzhang.itch.io/spritepulse-studio-2d-sprite-animator-godot-4-spriteframes-exporter-no-ai)** |
+| **All 10 PerryZ Godot 4 Tools, Shaders, SFX, VFX & UI Kits** | **[Winter Sale 2026 Bundle (50% OFF All 10 Packs)](https://itch.io/s/251602/winter-sale-2026)** | **[Browse Full Storefront](https://perryzhang.itch.io)** |
+
+---
 
 | Pain Point | Free Instant Browser Tool (Zero Login) | Offline Pro / IDE & Storefront Companion |
 |---|---|---|
